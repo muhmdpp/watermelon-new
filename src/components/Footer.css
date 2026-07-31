@@ -1,0 +1,123 @@
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--wm-white);
+  color: var(--wm-black);
+  padding: clamp(80px, 10vw, 140px) 0 clamp(30px, 4vw, 50px) 0;
+  border-top: 1px solid #eaeaea;
+}
+
+.footer__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* ---- Left Columns ---- */
+.footer__columns {
+  display: flex;
+  gap: clamp(40px, 6vw, 100px);
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer__col-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888888;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer__list a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wm-black);
+  text-decoration: none;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.footer__list a:hover {
+  color: var(--wm-red);
+}
+
+/* ---- Right Copyright & Badge ---- */
+.footer__copyright {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__copyright-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.footer__brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wm-black);
+}
+
+.footer__rights {
+  font-size: 11px;
+  font-weight: 500;
+  color: #777777;
+}
+
+.footer__badge {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--wm-black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--wm-black);
+  flex-shrink: 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .footer__container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 60px;
+  }
+
+  .footer__columns {
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .footer__copyright {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .footer__copyright-text {
+    align-items: flex-start;
+  }
+}
