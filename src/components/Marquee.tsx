@@ -15,8 +15,6 @@ const row2Logos = [
   { name: 'Wonderbee',      file: 'wonderbee.png' },
 ]
 
-const totalCount = row1Logos.length + row2Logos.length
-
 // Each row duplicated for seamless infinite loop
 const row1 = [...row1Logos, ...row1Logos]
 const row2 = [...row2Logos, ...row2Logos]
