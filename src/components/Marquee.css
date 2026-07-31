@@ -1,0 +1,147 @@
+/* ===== CLIENT LOGO MARQUEE ===== */
+
+.marquee-section {
+  background: var(--wm-white);
+  padding: clamp(48px, 6vw, 80px) 0;
+  border-top: 1px solid #E0E0DE;
+}
+
+/* ---- Header row ---- */
+.marquee-section__header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 clamp(20px, 3vw, 60px);
+  margin-bottom: clamp(28px, 3.5vw, 48px);
+}
+
+.marquee-section__label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #999;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.marquee-section__line {
+  flex: 1;
+  height: 1px;
+  background: #E0E0DE;
+}
+
+.marquee-section__count {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #BFBFBF;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- Outer wrapper — clips overflow, holds fade overlays ---- */
+.marquee-section__wrapper {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* rows share borders */
+}
+
+/* ---- Gradient fade overlays on left/right ---- */
+.marquee-section__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(80px, 10vw, 180px);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.marquee-section__fade--left {
+  left: 0;
+  background: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0) 100%);
+}
+
+.marquee-section__fade--right {
+  right: 0;
+  background: linear-gradient(to left, #ffffff 0%, rgba(255,255,255,0) 100%);
+}
+
+/* ---- Each row ---- */
+.marquee-section__row {
+  overflow: hidden;
+  border-top: 1px solid #E0E0DE;
+  border-bottom: 1px solid #E0E0DE;
+  /* Collapse double borders between rows */
+  margin-top: -1px;
+}
+
+/* ---- Scrolling track ---- */
+.marquee-section__track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+}
+
+.marquee-section__track--left {
+  animation: marqueeLeft 30s linear infinite;
+}
+
+.marquee-section__track--right {
+  animation: marqueeRight 30s linear infinite;
+}
+
+.marquee-section__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ---- Individual logo box ---- */
+.marquee-section__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Fixed box size */
+  width: clamp(120px, 12vw, 180px);
+  height: clamp(70px, 7vw, 100px);
+  /* Right border creates the vertical dividers between boxes */
+  border-right: 1px solid #E0E0DE;
+  padding: clamp(16px, 1.8vw, 24px);
+  background: #FFFFFF;
+  transition: background 0.3s ease;
+  cursor: default;
+}
+
+.marquee-section__item:hover {
+  background: #F7F7F5;
+}
+
+/* ---- Logo image ---- */
+.marquee-section__logo {
+  height: clamp(22px, 2.4vw, 36px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  /* Greyscale + dimmed at rest */
+  filter: grayscale(1) opacity(1);
+  transition: filter 0.4s ease, transform 0.3s ease;
+  user-select: none;
+}
+
+.marquee-section__item:hover .marquee-section__logo {
+  filter: grayscale(0) opacity(1);
+  transform: scale(1.06);
+}

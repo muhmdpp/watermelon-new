@@ -1,0 +1,139 @@
+/* ===== NAVBAR — Floating style ===== */
+
+.navbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, calc(100% - clamp(40px, 8vw, 200px)));
+  z-index: 100;
+
+  /* Always-on card look */
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #E8E8E6;
+  border-radius: 14px;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.07);
+
+  transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar--scrolled {
+  top: 10px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* 3-column grid: logo | nav (centered) | cta */
+.navbar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 10px clamp(16px, 2vw, 28px);
+}
+
+/* ---- Logo (left) ---- */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--wm-black);
+  justify-self: start;
+  transition: opacity 0.2s;
+}
+
+.navbar__logo:hover {
+  opacity: 0.7;
+}
+
+.navbar__logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ---- Nav (center) ---- */
+.navbar__nav {
+  justify-self: center;
+}
+
+.navbar__nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  list-style: none;
+}
+
+.navbar__link {
+  color: #555;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--wm-black);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar__link:hover {
+  color: var(--wm-black);
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+}
+
+/* ---- Right side ---- */
+.navbar__right {
+  justify-self: end;
+}
+
+/* ---- CTA Pill ---- */
+.navbar__cta {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: var(--wm-red);
+  padding: 8px 20px;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  box-shadow: 0 2px 12px rgba(232, 39, 42, 0.25);
+}
+
+.navbar__cta:hover {
+  background: #C91F22;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(232, 39, 42, 0.35);
+}
+
+.navbar__cta:active {
+  transform: translateY(0);
+}
+
+/* ---- Responsive: hide nav items on small screens ---- */
+@media (max-width: 640px) {
+  .navbar__nav {
+    display: none;
+  }
+  .navbar__inner {
+    grid-template-columns: 1fr auto;
+  }
+}
