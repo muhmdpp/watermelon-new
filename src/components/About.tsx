@@ -1,13 +1,6 @@
 import { useEffect, useRef } from 'react'
 import './About.css'
 
-const stats = [
-  { value: '4+',   label: 'Years of Growth' },
-  { value: '50+',  label: 'Brands Transformed' },
-  { value: '3×',   label: 'Avg. Revenue Lift' },
-  { value: '100%', label: 'Strategy-led' },
-]
-
 export default function About() {
   const imgWrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -20,7 +13,7 @@ export default function About() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    let cells: { x: number; y: number; order: number }[] = []
+    let cells: { x: number; y: number; normY: number; order: number }[] = []
     let width = 0
     let height = 0
     
@@ -157,7 +150,7 @@ export default function About() {
           {/* Right — body text (bottom aligned) */}
           <div className="about__right">
             <p className="about__body">
-              Since 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deck.Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do Since 2020, we have operated with a singular focus. We don't do 
+              Since 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deck.
             </p>
           </div>
 
