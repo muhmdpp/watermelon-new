@@ -150,7 +150,7 @@ export default function About() {
           {/* Right — body text (bottom aligned) */}
           <div className="about__right">
             <p className="about__body">
-              Since 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deck.
+              Since 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deckSince 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deckSince 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deck.
             </p>
           </div>
 
