@@ -195,6 +195,39 @@
 @media (max-width: 868px) {
   .contact__container {
     grid-template-columns: 1fr;
-    gap: 60px;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__subtext {
+    margin-bottom: 32px;
+  }
+
+  .contact__submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact__success {
+    padding: 32px 20px;
+  }
+
+  .contact__form {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact__heading {
+    font-size: clamp(28px, 8vw, 40px);
+  }
+
+  .contact__direct-links {
+    gap: 20px;
+  }
+
+  .contact__form {
+    gap: 24px;
   }
 }

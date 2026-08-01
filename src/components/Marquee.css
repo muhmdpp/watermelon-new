@@ -145,3 +145,17 @@
   filter: grayscale(0) opacity(1);
   transform: scale(1.06);
 }
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .marquee-section__fade {
+    width: 36px;
+  }
+
+  .marquee-section__item {
+    width: 110px;
+    height: 64px;
+    padding: 12px;
+  }
+}
+

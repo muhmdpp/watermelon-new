@@ -1,4 +1,4 @@
-/* ===== HERO ===== */
+/* ===== HERO SECTION ===== */
 
 .hero {
   position: relative;
@@ -11,11 +11,33 @@
   padding: 80px clamp(20px, 3vw, 60px) 0;
 }
 
-/* ---- Headline ---- */
+/* ---- Fullscreen Overlay Image ---- */
+.hero__fullscreen-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0;
+  will-change: top, left, width, height, border-radius, opacity;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.hero__fullscreen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Headline Container ---- */
 .hero__text-container {
   width: 100%;
-  overflow: hidden;
-  /* vertical centering with slight upward offset */
+  overflow: visible;
+  padding-bottom: 0.2em;
   margin-top: clamp(-20px, -3vw, -40px);
 }
 
@@ -23,13 +45,15 @@
   display: flex;
   align-items: center;
   white-space: nowrap;
-  line-height: 0.88;
-  font-size: 100px; /* JS will override this */
+  line-height: 1.05;
+  font-size: 100px; /* Overridden dynamically by fitText() */
   font-weight: 900;
   letter-spacing: -0.025em;
   color: var(--wm-black);
   font-family: var(--font-sans);
-  /* Entrance animation */
+  column-gap: 0.22em; /* Normal gap when image wrap width is collapsed to 0 */
+  padding-bottom: 0.12em;
+  padding-right: 0.05em;
   animation: heroReveal 1s var(--ease-out) both;
 }
 
@@ -46,30 +70,28 @@
 
 .hero__word {
   display: inline-block;
+  flex-shrink: 0;
+  padding-bottom: 0.1em;
 }
 
-/* ---- Inline image ---- */
+/* ---- Inline Image Wrapper ---- */
 .hero__image-wrap {
   display: inline-flex;
   align-items: center;
-  margin: 0 0.04em;
-  /* Height matches cap-height of the font (≈ 72% of font-size) */
+  justify-content: center;
   height: 0.72em;
+  width: 1.1em;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 4px;
   flex-shrink: 0;
-  /* Subtle lift on hover */
-  transition: transform 0.4s var(--ease-out);
-  cursor: default;
-}
-
-.hero__image-wrap:hover {
-  transform: scale(1.03);
+  margin: 0 0.02em;
+  transform-origin: center center;
+  will-change: width, margin, opacity, scale;
 }
 
 .hero__inline-img {
   height: 100%;
-  width: auto;
+  width: 100%;
   object-fit: cover;
   display: block;
   filter: grayscale(0.1);
@@ -80,7 +102,7 @@
   filter: grayscale(0);
 }
 
-/* ---- Bottom row ---- */
+/* ---- Bottom Row ---- */
 .hero__bottom {
   position: absolute;
   bottom: clamp(28px, 4vw, 48px);
@@ -89,6 +111,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+  z-index: 90;
   animation: heroReveal 1.2s 0.3s var(--ease-out) both;
 }
 
@@ -120,11 +143,55 @@
   opacity: 0.6;
 }
 
-/* ---- Responsive ---- */
+/* ---- Responsive Adjustments ---- */
 @media (max-width: 640px) {
+  .hero {
+    min-height: 85svh;
+    padding-top: 100px;
+    padding-bottom: 40px;
+    justify-content: space-between;
+  }
+
+  .hero__text-container {
+    margin-top: 20px;
+  }
+
   .hero__bottom {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: 40px;
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
+  }
+
+  .hero__tagline {
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  .hero__image-wrap {
+    width: 1.0em;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding-top: 90px;
+    padding-bottom: 32px;
+  }
+
+  .hero__text-container {
+    margin-top: 12px;
+  }
+
+  .hero__tagline {
+    font-size: 13px;
+  }
+
+  .hero__cta {
+    font-size: 12px;
   }
 }

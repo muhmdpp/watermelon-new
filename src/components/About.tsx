@@ -147,10 +147,30 @@ export default function About() {
             </h2>
           </div>
 
-          {/* Right — body text (bottom aligned) */}
+          {/* Right — 4 Data Points Stacked 2x2 Above Paragraph */}
           <div className="about__right">
+
+            <div className="about__stats-grid">
+              <div className="about__stat-card">
+                <span className="about__stat-num">06</span>
+                <span className="about__stat-label">Years Experience</span>
+              </div>
+              <div className="about__stat-card">
+                <span className="about__stat-num">50+</span>
+                <span className="about__stat-label">Global Clients</span>
+              </div>
+              <div className="about__stat-card">
+                <span className="about__stat-num">100+</span>
+                <span className="about__stat-label">Projects Built</span>
+              </div>
+              <div className="about__stat-card">
+                <span className="about__stat-num">4.9★</span>
+                <span className="about__stat-label">Client Rating</span>
+              </div>
+            </div>
+
             <p className="about__body">
-              Since 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deckSince 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deckSince 2020, we have operated with a singular focus. We don't do fluff. We don't do trends. We do structure. We help leadership teams translate complex business goals into clear, high-impact brand identities that grow with you — not just look good on a deck.
+              Since 2020, Watermelon has operated with a singular focus: transforming ambitious brands into market leaders. We discard unnecessary fluff and fleeting trends in favor of disciplined design architecture. By bridging high-end visual aesthetics with real-world business objectives, we empower forward-thinking companies to build iconic identities that resonate, command attention, and drive long-term commercial value.
             </p>
           </div>
 

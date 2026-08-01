@@ -8,6 +8,11 @@
   padding: 0;
 }
 
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
 :root {
   /* Brand Colors */
   --wm-red: #E8272A;
@@ -65,6 +70,9 @@ body {
   color: var(--wm-black);
   overflow-x: hidden;
   line-height: 1.6;
+  /* Improve touch tap behavior on mobile */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
 }
 
 #root {

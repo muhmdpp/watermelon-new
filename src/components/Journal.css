@@ -185,11 +185,27 @@
 @media (max-width: 640px) {
   .journal__grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .journal__header {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+
+  .journal-card__top {
+    padding: 20px;
+    min-height: 160px;
+  }
+
+  .journal-card__day {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 400px) {
+  .journal-card__top {
+    min-height: 140px;
   }
 }

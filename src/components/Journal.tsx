@@ -1,7 +1,9 @@
-import { blogPosts } from '../content/blogs'
+import { useDataContext } from '../context/DataContext'
 import './Journal.css'
 
 export default function Journal() {
+  const { blogPosts } = useDataContext()
+
   return (
     <section className="journal" id="journal">
       <div className="journal__container">
@@ -10,7 +12,7 @@ export default function Journal() {
         <div className="journal__header">
           <div className="journal__header-left">
             <span className="journal__label">// Journal</span>
-            <h2 className="journal__heading">Insights & Events</h2>
+            <h2 className="journal__heading">Insights &amp; Events</h2>
           </div>
           <a href="#journal" className="journal__view-all">
             View All Posts →
@@ -25,7 +27,7 @@ export default function Journal() {
               {/* Top White Section: Title & Massive Date */}
               <div className="journal-card__top">
                 <h3 className="journal-card__title">
-                  <a href="#">{post.title}</a>
+                  <a href={post.link || "#"}>{post.title}</a>
                 </h3>
 
                 <div className="journal-card__date">
