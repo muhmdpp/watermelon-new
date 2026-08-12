@@ -15,19 +15,13 @@ const row2Logos = [
   { name: 'Wonderbee',      file: 'wonderbee.png' },
 ]
 
-// Each row duplicated for seamless infinite loop
-const row1 = [...row1Logos, ...row1Logos]
-const row2 = [...row2Logos, ...row2Logos]
+// Duplicated 3x for seamless infinite marquee loop
+const row1 = [...row1Logos, ...row1Logos, ...row1Logos]
+const row2 = [...row2Logos, ...row2Logos, ...row2Logos]
 
 export default function Marquee() {
   return (
     <section className="marquee-section" id="clients" aria-label="Our clients">
-
-      <div className="marquee-section__header">
-        <span className="marquee-section__label">Trusted By</span>
-        <div className="marquee-section__line" aria-hidden="true" />
-       
-      </div>
 
       {/* Wrapper that clips overflow and holds the gradient fade overlays */}
       <div className="marquee-section__wrapper">
@@ -73,3 +67,6 @@ export default function Marquee() {
     </section>
   )
 }
+
+
+

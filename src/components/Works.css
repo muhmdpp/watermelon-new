@@ -166,104 +166,52 @@
   transform: rotate(45deg);
 }
 
-/* ---- Responsive: Clean vertical grid for small screens ---- */
+/* ---- Responsive: Sticky Horizontal Scroll Track for Small Screens ---- */
 @media (max-width: 768px) {
   .works {
-    height: auto;
-    padding: 60px clamp(20px, 4vw, 40px);
-    border-top: 1px solid #E0E0DE;
+    height: 280vh;
   }
 
   .works__sticky {
-    position: relative;
-    top: auto;
-    height: auto;
-    overflow: visible;
-    background: transparent;
+    position: sticky;
+    top: 0;
+    height: 75vh;
+    overflow: hidden;
   }
 
   .works__lines {
-    display: none;
-  }
-
-  .works__label {
-    position: relative;
-    top: auto;
-    left: auto;
-    margin-bottom: 24px;
-    font-size: 11px;
-  }
-
-  .works__track {
-    position: relative;
-    top: auto;
-    left: auto;
-    height: auto;
-    width: 100% !important;
-    transform: none !important;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  .works__item {
-    position: relative;
-    top: auto !important;
-    left: auto !important;
-    width: 100% !important;
-    height: auto !important;
+    display: block;
   }
 
   .works__item-img {
     filter: grayscale(0);
-    aspect-ratio: 4 / 3;
-    border-radius: 8px;
-    width: 100%;
-    height: auto;
-    flex: none;
+    border-radius: 6px;
   }
 
   .works__item-title {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
   }
 
   .works__item-cat {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .works__item-num {
-    font-size: 11px;
-  }
-
-  .works__end {
-    position: relative;
-    top: auto;
-    left: auto !important;
-    transform: none;
-    margin-top: 40px;
-    padding: 30px 0;
-    display: flex;
-    justify-content: center;
-    border-top: 1px solid #E0E0DE;
+    font-size: 10px;
   }
 }
 
 @media (max-width: 480px) {
-  .works__track {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .works {
+    height: 300vh;
   }
 
-  .works__item-img {
-    aspect-ratio: 16 / 10;
+  .works__sticky {
+    height: 78vh;
   }
 
-  .works__item-title {
-    font-size: 15px;
-  }
-
-  .works__item-cat {
-    font-size: 12px;
+  .works__label {
+    font-size: 10px;
   }
 }

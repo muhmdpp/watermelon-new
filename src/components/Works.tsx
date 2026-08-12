@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDataContext } from '../context/DataContext'
 import './Works.css'
 
-const LAYOUT_POSITIONS = [
+const DESKTOP_POSITIONS = [
   { left: '3vw', top: '9%', width: '15vw', height: '33%' },
   { left: '20vw', top: '13%', width: '21vw', height: '52%' },
   { left: '43vw', top: '7%', width: '15vw', height: '31%' },
@@ -14,7 +14,17 @@ const LAYOUT_POSITIONS = [
   { left: '104vw', top: '12%', width: '17.5vw', height: '42%' },
 ]
 
-const TRACK_VW = 154
+const MOBILE_POSITIONS = [
+  { left: '4vw', top: '8%', width: '56vw', height: '40%' },
+  { left: '46vw', top: '50%', width: '62vw', height: '42%' },
+  { left: '102vw', top: '9%', width: '54vw', height: '39%' },
+  { left: '142vw', top: '51%', width: '60vw', height: '41%' },
+  { left: '194vw', top: '8%', width: '55vw', height: '40%' },
+  { left: '238vw', top: '50%', width: '62vw', height: '42%' },
+  { left: '292vw', top: '10%', width: '54vw', height: '39%' },
+  { left: '334vw', top: '48%', width: '58vw', height: '41%' },
+]
+
 const STICKY_RATIO = 0.7
 
 export default function Works() {
@@ -24,6 +34,20 @@ export default function Works() {
   const rafRef = useRef<number>(0)
   const currentX = useRef(0)
   const targetX = useRef(0)
+  
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768)
+    }
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  const trackVw = isMobile ? 395 : 154
+  const layoutPositions = isMobile ? MOBILE_POSITIONS : DESKTOP_POSITIONS
 
   useEffect(() => {
     const section = sectionRef.current
@@ -35,22 +59,21 @@ export default function Works() {
       const sectionHeight = section.offsetHeight
       const vh = window.innerHeight
       const vw = window.innerWidth
+      const currentTrackVw = vw <= 768 ? 395 : 154
 
       const stickyHeight = vh * STICKY_RATIO
       const scrollProgress = (window.scrollY - sectionTop) / (sectionHeight - stickyHeight)
       const clamped = Math.max(0, Math.min(1, scrollProgress))
-      const maxTranslate = (TRACK_VW / 100) * vw - vw
+      const maxTranslate = (currentTrackVw / 100) * vw - vw
       targetX.current = clamped * maxTranslate
     }
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
     const tick = () => {
-      if (window.innerWidth > 768) {
-        currentX.current = lerp(currentX.current, targetX.current, 0.075)
-        if (trackRef.current) {
-          trackRef.current.style.transform = `translateX(-${currentX.current}px)`
-        }
+      currentX.current = lerp(currentX.current, targetX.current, 0.08)
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translateX(-${currentX.current}px)`
       }
       rafRef.current = requestAnimationFrame(tick)
     }
@@ -65,7 +88,7 @@ export default function Works() {
   }, [])
 
   const works = projects.slice(0, 8).map((project, index) => {
-    const pos = LAYOUT_POSITIONS[index % LAYOUT_POSITIONS.length]
+    const pos = layoutPositions[index % layoutPositions.length]
     return {
       ...project,
       ...pos,
@@ -91,7 +114,7 @@ export default function Works() {
         <div
           className="works__track"
           ref={trackRef}
-          style={{ width: `${TRACK_VW}vw` }}
+          style={{ width: `${trackVw}vw` }}
         >
           {works.map((work) => (
             <Link
@@ -123,7 +146,7 @@ export default function Works() {
           ))}
 
           {/* End CTA */}
-          <div className="works__end" style={{ left: `${TRACK_VW - 10}vw` }}>
+          <div className="works__end" style={{ left: `${trackVw - (isMobile ? 35 : 10)}vw` }}>
             <Link to="/works" className="works__end-link">
               <span className="works__end-text">View</span>
               <span className="works__end-text">Our Work</span>
@@ -139,3 +162,4 @@ export default function Works() {
     </section>
   )
 }
+

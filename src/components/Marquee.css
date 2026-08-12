@@ -1,52 +1,23 @@
-/* ===== CLIENT LOGO MARQUEE ===== */
+/* ===== CLIENT LOGO MARQUEE — Evident Grid Dividers & Solid Black Logos ===== */
 
 .marquee-section {
-  background: var(--wm-white);
-  padding: clamp(48px, 6vw, 80px) 0;
-  border-top: 1px solid #E0E0DE;
+  background: var(--wm-white, #FFFFFF);
+  padding: clamp(36px, 4vw, 60px) 0;
+  border-top: 1px solid #CCCCCC;
+  border-bottom: 1px solid #CCCCCC;
+  position: relative;
+  overflow: hidden;
 }
 
-/* ---- Header row ---- */
-.marquee-section__header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 0 clamp(20px, 3vw, 60px);
-  margin-bottom: clamp(28px, 3.5vw, 48px);
-}
-
-.marquee-section__label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #999;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.marquee-section__line {
-  flex: 1;
-  height: 1px;
-  background: #E0E0DE;
-}
-
-.marquee-section__count {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: #BFBFBF;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* ---- Outer wrapper — clips overflow, holds fade overlays ---- */
+/* ---- Outer wrapper ---- */
 .marquee-section__wrapper {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0; /* rows share borders */
+  gap: 0;
+  border-top: 1px solid #CCCCCC;
+  border-bottom: 1px solid #CCCCCC;
 }
 
 /* ---- Gradient fade overlays on left/right ---- */
@@ -54,28 +25,27 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: clamp(80px, 10vw, 180px);
+  width: clamp(80px, 12vw, 200px);
   z-index: 10;
   pointer-events: none;
 }
 
 .marquee-section__fade--left {
   left: 0;
-  background: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(to right, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .marquee-section__fade--right {
   right: 0;
-  background: linear-gradient(to left, #ffffff 0%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(to left, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 /* ---- Each row ---- */
 .marquee-section__row {
   overflow: hidden;
-  border-top: 1px solid #E0E0DE;
-  border-bottom: 1px solid #E0E0DE;
-  /* Collapse double borders between rows */
-  margin-top: -1px;
+  border-top: 1px solid #CCCCCC;
+  border-bottom: 1px solid #CCCCCC;
+  margin-top: -1px; /* collapse double borders */
 }
 
 /* ---- Scrolling track ---- */
@@ -86,11 +56,11 @@
 }
 
 .marquee-section__track--left {
-  animation: marqueeLeft 30s linear infinite;
+  animation: marqueeLeft 18s linear infinite;
 }
 
 .marquee-section__track--right {
-  animation: marqueeRight 30s linear infinite;
+  animation: marqueeRight 18s linear infinite;
 }
 
 .marquee-section__track:hover {
@@ -99,63 +69,73 @@
 
 @keyframes marqueeLeft {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to   { transform: translateX(-33.333%); }
 }
 
 @keyframes marqueeRight {
-  from { transform: translateX(-50%); }
+  from { transform: translateX(-33.333%); }
   to   { transform: translateX(0); }
 }
 
-/* ---- Individual logo box ---- */
+/* ---- Grid Box Item (Crisp Evident Dividers & Top Line) ---- */
 .marquee-section__item {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  /* Fixed box size */
-  width: clamp(120px, 12vw, 180px);
-  height: clamp(70px, 7vw, 100px);
-  /* Right border creates the vertical dividers between boxes */
-  border-right: 1px solid #E0E0DE;
-  padding: clamp(16px, 1.8vw, 24px);
+  width: clamp(170px, 16vw, 230px);
+  height: clamp(90px, 8.5vw, 120px);
+  border-top: 1px solid #CCCCCC;
+  border-bottom: 1px solid #CCCCCC;
+  border-right: 1px solid #CCCCCC;
+  padding: clamp(18px, 2vw, 32px);
   background: #FFFFFF;
   transition: background 0.3s ease;
-  cursor: default;
+  cursor: pointer;
 }
 
 .marquee-section__item:hover {
-  background: #F7F7F5;
+  background: #F5F5F3;
 }
 
-/* ---- Logo image ---- */
+/* ---- High-Contrast Solid Black Monochrome Logos ---- */
 .marquee-section__logo {
-  height: clamp(22px, 2.4vw, 36px);
+  height: clamp(28px, 3vw, 44px);
+  max-height: 48px;
   width: auto;
-  max-width: 100%;
+  max-width: 82%;
   object-fit: contain;
   display: block;
-  /* Greyscale + dimmed at rest */
-  filter: grayscale(1) opacity(1);
-  transition: filter 0.4s ease, transform 0.3s ease;
+  /* Converts any logo PNG into solid, crisp 100% black for maximum legibility */
+  filter: brightness(0) opacity(0.85);
+  transition: filter 0.3s ease, transform 0.3s ease;
   user-select: none;
 }
 
 .marquee-section__item:hover .marquee-section__logo {
-  filter: grayscale(0) opacity(1);
+  filter: brightness(0) opacity(1);
   transform: scale(1.06);
 }
 
-/* ---- Responsive ---- */
-@media (max-width: 640px) {
-  .marquee-section__fade {
-    width: 36px;
+/* ---- Responsive Adjustments ---- */
+@media (max-width: 768px) {
+  .marquee-section {
+    padding: 28px 0;
   }
 
   .marquee-section__item {
-    width: 110px;
-    height: 64px;
-    padding: 12px;
+    width: 140px;
+    height: 76px;
+    padding: 12px 18px;
+  }
+
+  .marquee-section__logo {
+    height: 28px;
+    max-height: 32px;
+    filter: brightness(0) opacity(0.95) !important;
+  }
+
+  .marquee-section__fade {
+    width: 40px;
   }
 }
-

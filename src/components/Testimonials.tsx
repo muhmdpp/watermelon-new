@@ -16,11 +16,11 @@ export default function Testimonials() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Pin the section cleanly when it reaches top of viewport
+      // Pin the section cleanly when it reaches the center of viewport
       ScrollTrigger.create({
         trigger: containerRef.current,
-        start: "top top",       // Pin when section reaches top of screen after Services
-        end: "+=1600",          // Scroll distance to cycle through all reviews
+        start: "center center", // Pin when section center aligns with viewport center
+        end: "+=1400",          // Scroll distance to cycle through all reviews
         pin: true,              // Lock screen in place
         pinSpacing: true,       // Maintain spacing so page doesn't jump
         onUpdate: (self) => {

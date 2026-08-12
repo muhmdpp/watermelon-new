@@ -1,135 +1,118 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import AsciiBackground from './AsciiBackground'
 import './Hero.css'
 
-gsap.registerPlugin(ScrollTrigger)
+const servicesList = [
+  'Brand Strategists',
+  'Web Architects',
+  'Creative Studio',
+  'Growth Partners',
+  'Digital Creators'
+]
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLDivElement>(null)
-  const imageWrapRef = useRef<HTMLSpanElement>(null)
-  const inlineImgRef = useRef<HTMLImageElement>(null)
-  const fullscreenWrapRef = useRef<HTMLDivElement>(null)
+  const wordsRef = useRef<HTMLSpanElement>(null)
+  
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [animationClass, setAnimationClass] = useState('word-active')
 
+  const currentService = servicesList[currentIndex]
+  const [part1, part2] = currentService.split(' ')
+
+  // Responsive Auto-fit function for headline text
   useEffect(() => {
-    const hero = heroRef.current
-    const fullscreenWrap = fullscreenWrapRef.current
-    const imageWrap = imageWrapRef.current
-    const inlineImg = inlineImgRef.current
     const container = containerRef.current
     const text = textRef.current
+    const words = wordsRef.current
 
-    if (!hero || !fullscreenWrap || !imageWrap || !inlineImg || !container || !text) return
+    if (!container || !text || !words) return
 
-    // Auto-fit function for full-bleed headline text
     const fitText = () => {
-      text.style.fontSize = '100px'
-      const scale = container.clientWidth / text.scrollWidth
-      text.style.fontSize = `${100 * scale}px`
+      const isMobile = window.innerWidth <= 768
+
+      if (isMobile) {
+        text.style.fontSize = ''
+        words.style.fontSize = '100px'
+        
+        const containerWidth = container.clientWidth
+        const subwordSpans = words.querySelectorAll('.hero__subword')
+        let maxWordWidth = 0
+        
+        subwordSpans.forEach((span) => {
+          const w = span.getBoundingClientRect().width || (span as HTMLElement).scrollWidth
+          if (w > maxWordWidth) maxWordWidth = w
+        })
+
+        if (maxWordWidth > 0) {
+          const scale = containerWidth / maxWordWidth
+          const calculatedFontSize = Math.min(72, Math.max(32, 100 * scale * 0.92))
+          words.style.fontSize = `${calculatedFontSize}px`
+        }
+      } else {
+        words.style.fontSize = ''
+        text.style.fontSize = '100px'
+        
+        const containerWidth = container.clientWidth
+        const textWidth = text.scrollWidth || text.getBoundingClientRect().width
+        
+        if (textWidth > 0) {
+          const scale = containerWidth / textWidth
+          const calculatedFontSize = Math.min(130, Math.max(36, 100 * scale * 0.98))
+          text.style.fontSize = `${calculatedFontSize}px`
+        }
+      }
     }
 
     fitText()
     window.addEventListener('resize', fitText)
 
-    const ctx = gsap.context(() => {
-      // Initially hide the inline image (fullscreen overlay is visible first)
-      gsap.set(inlineImg, { opacity: 0 })
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: '+=1600',
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: () => {
-            fitText()
-          }
-        }
-      })
-
-      // PHASE 1: Shrink full-screen overlay image into the inline headline slot
-      tl.to(fullscreenWrap, {
-        top: () => {
-          const rect = imageWrap.getBoundingClientRect()
-          return rect.top
-        },
-        left: () => {
-          const rect = imageWrap.getBoundingClientRect()
-          return rect.left
-        },
-        width: () => {
-          const rect = imageWrap.getBoundingClientRect()
-          return rect.width
-        },
-        height: () => {
-          const rect = imageWrap.getBoundingClientRect()
-          return rect.height
-        },
-        borderRadius: '6px',
-        ease: 'power2.inOut',
-        duration: 1,
-      })
-
-      // Seamless cross-fade from fullscreen overlay element to inline img
-      tl.to(fullscreenWrap, {
-        opacity: 0,
-        duration: 0.15,
-      })
-      .to(inlineImg, {
-        opacity: 1,
-        duration: 0.15,
-      }, '<')
-
-      // PHASE 2: Collapse the image wrapper width & gap to 0
-      // so "Watermelon" and "Branding" come together with standard word spacing!
-      tl.to(imageWrap, {
-        width: 0,
-        minWidth: 0,
-        margin: 0,
-        opacity: 0,
-        scale: 0,
-        ease: 'power2.inOut',
-        duration: 1,
-      })
-
-    }, heroRef)
-
     return () => {
       window.removeEventListener('resize', fitText)
-      ctx.revert()
     }
+  }, [currentIndex])
+
+  // Rotating words interval animation
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setAnimationClass('word-exit')
+
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 1) % servicesList.length)
+        setAnimationClass('word-enter')
+
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            setAnimationClass('word-active')
+          }, 20)
+        })
+      }, 300)
+    }, 3200)
+
+    return () => clearInterval(timer)
   }, [])
 
   return (
     <section className="hero" ref={heroRef} id="hero">
-      {/* Full-screen Overlay Image (active on initial page load) */}
-      <div className="hero__fullscreen-wrap" ref={fullscreenWrapRef}>
-        <img
-          src="/hero-img.png"
-          alt="Watermelon Hero Visual"
-          className="hero__fullscreen-img"
-        />
-      </div>
+      {/* Interactive ASCII matrix background */}
+      <AsciiBackground />
 
-      {/* Full-bleed headline */}
+      {/* Full-bleed headline with dynamic rotating services */}
       <div className="hero__text-container" ref={containerRef}>
         <div className="hero__text" ref={textRef}>
-          <span className="hero__word">Watermelon</span>
-          <span className="hero__image-wrap" ref={imageWrapRef} aria-hidden="true">
-            <img
-              src="/hero-img.png"
-              alt="Branding visual"
-              className="hero__inline-img"
-              ref={inlineImgRef}
-              draggable="false"
-            />
+          <span className="hero__word hero__prefix">We're</span>
+          <span className="hero__rotating-wrap">
+            <span
+              ref={wordsRef}
+              className={`hero__rotating-words ${animationClass}`}
+            >
+              <span className="hero__subword">{part1}</span>
+              {part2 && <span className="hero__subword">{part2}</span>}
+            </span>
           </span>
-          <span className="hero__word">Branding</span>
         </div>
       </div>
 
@@ -141,6 +124,7 @@ export default function Hero() {
             that makes you impossible to ignore.
           </p>
         </div>
+
         <div className="hero__bottom-right">
           <Link to="/works" className="hero__cta">
             <span>View Our Work</span>
@@ -153,3 +137,9 @@ export default function Hero() {
     </section>
   )
 }
+
+
+
+
+
+

@@ -18,6 +18,12 @@ import Footer from '../components/Footer'
 
 export default function HomePage() {
   useEffect(() => {
+    // Disable native scroll restoration on refresh/reload
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+    window.scrollTo(0, 0)
+
     // Initialize Lenis for heavy, fluid, viscous scrolling momentum
     const lenis = new Lenis({
       duration: 1.4, // Viscous inertia duration (1.4s)
@@ -26,6 +32,8 @@ export default function HomePage() {
       wheelMultiplier: 0.9,
       touchMultiplier: 1.5,
     })
+
+    lenis.scrollTo(0, { immediate: true })
 
     // Connect Lenis scroll events to GSAP ScrollTrigger for seamless pinning
     lenis.on('scroll', ScrollTrigger.update)
