@@ -164,6 +164,10 @@
 }
 
 @media (max-width: 768px) {
+  .hero__ascii-bg-canvas {
+    opacity: 0.55;
+  }
+
   .hero__text-container {
     margin-top: 10px;
   }

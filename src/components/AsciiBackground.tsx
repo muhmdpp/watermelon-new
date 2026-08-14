@@ -51,7 +51,6 @@ export default function AsciiBackground() {
     let wmX = width * 0.7
     let wmY = height * 0.45
 
-    const fontSize = 14
     let time = 0
 
     // Character set emphasizing W and M (Watermelon Branding)
@@ -59,16 +58,23 @@ export default function AsciiBackground() {
 
     const render = () => {
       time += 0.015
+      const isMobile = width < 768
+      const fontSize = isMobile ? 12 : 14
 
       // Smooth lerp mouse position
       mouse.x += (mouse.targetX - mouse.x) * 0.08
       mouse.y += (mouse.targetY - mouse.y) * 0.08
 
-      // Watermelon position smoothly sways and responds to cursor
-      const targetWmX = mouse.isHovered
+      // Watermelon position smoothly sways and responds to cursor (centered on mobile)
+      const targetWmX = isMobile
+        ? width * 0.5 + Math.cos(time * 0.5) * 25
+        : mouse.isHovered
         ? mouse.x * 0.4 + width * 0.45
         : width * 0.72 + Math.cos(time * 0.6) * 50
-      const targetWmY = mouse.isHovered
+
+      const targetWmY = isMobile
+        ? height * 0.42 + Math.sin(time * 0.7) * 20
+        : mouse.isHovered
         ? mouse.y * 0.4 + height * 0.3
         : height * 0.42 + Math.sin(time * 0.8) * 35
 
@@ -86,6 +92,10 @@ export default function AsciiBackground() {
       // Watermelon rotation
       const sliceRot = time * 0.25
 
+      // Mobile scales down the wedge dimensions so it doesn't crowd small screens
+      const maxRadius = isMobile ? 135 : 240
+      const rindInner = isMobile ? 110 : 195
+
       for (let r = 0; r < currentRows; r++) {
         for (let c = 0; c < currentCols; c++) {
           const x = c * fontSize + fontSize / 2
@@ -95,9 +105,9 @@ export default function AsciiBackground() {
           const mdx = x - mouse.x
           const mdy = y - mouse.y
           const mDist = Math.sqrt(mdx * mdx + mdy * mdy)
-          const mMaxDist = 180
+          const mMaxDist = isMobile ? 100 : 180
           let mInfluence = 0
-          if (mDist < mMaxDist) {
+          if (mDist < mMaxDist && !isMobile) {
             mInfluence = Math.pow(1 - mDist / mMaxDist, 2)
           }
 
@@ -113,8 +123,6 @@ export default function AsciiBackground() {
 
           // 130-degree watermelon wedge arc
           const inSliceWedge = Math.abs(angle) < Math.PI * 0.68
-          const maxRadius = 240
-          const rindInner = 195
 
           let isWatermelonRind = false
           let isWatermelonSeed = false
@@ -127,43 +135,46 @@ export default function AsciiBackground() {
               isWatermelonCore = true
               // Seed pattern mathematical distribution
               const seedVal = Math.sin(wDist * 0.075) * Math.cos(angle * 7)
-              if (seedVal > 0.52 && wDist > 50 && wDist < rindInner - 20) {
+              if (seedVal > 0.52 && wDist > 35 && wDist < rindInner - 15) {
                 isWatermelonSeed = true
               }
             }
           }
 
-          // 3. Character Selection & Styling
+          // 3. Character Selection & Shading (Much softer/lighter on mobile)
           let char = '.'
-          let color = 'rgba(180, 180, 180, 0.12)'
+          let color = isMobile ? 'rgba(180, 180, 180, 0.04)' : 'rgba(180, 180, 180, 0.12)'
 
           if (isWatermelonRind) {
-            // Outer rind made of W and M in solid dark monochrome
             char = (c + r) % 2 === 0 ? 'W' : 'M'
-            color = `rgba(17, 17, 17, ${0.75 + mInfluence * 0.25})`
+            color = isMobile
+              ? 'rgba(25, 25, 25, 0.22)'
+              : `rgba(17, 17, 17, ${0.75 + mInfluence * 0.25})`
           } else if (isWatermelonSeed) {
-            // Seeds made of bold solid black 'W' and 'M'
             char = (c * 7 + r * 13) % 2 === 0 ? 'W' : 'M'
-            color = `rgba(0, 0, 0, ${0.95 + mInfluence * 0.05})`
+            color = isMobile
+              ? 'rgba(10, 10, 10, 0.32)'
+              : `rgba(0, 0, 0, ${0.95 + mInfluence * 0.05})`
           } else if (isWatermelonCore) {
-            // Flesh zone with monochrome W/M/w/m characters
             const coreVal = (Math.sin(time * 2 + c * 0.2 + r * 0.2) + 1) / 2
             const coreChars = ['w', 'm', 'W', 'M', '*', '+']
             char = coreChars[Math.floor(coreVal * (coreChars.length - 1))]
-            color = `rgba(35, 35, 35, ${0.32 + mInfluence * 0.45})`
+            color = isMobile
+              ? 'rgba(40, 40, 40, 0.10)'
+              : `rgba(35, 35, 35, ${0.32 + mInfluence * 0.45})`
           } else {
-            // Background wave matrix
             const wave = Math.sin(time * 1.5 + c * 0.12 + r * 0.12) * 0.5 + 0.5
             const combinedVal = Math.min(1, Math.max(0, wave * 0.4 + mInfluence * 0.75))
 
-            if (mInfluence > 0.15) {
-              // Mouse ripple characters highlight 'W' and 'M' in crisp monochrome
+            if (mInfluence > 0.15 && !isMobile) {
               const rippleChars = ['.', ':', '*', 'w', 'm', 'W', 'M']
               char = rippleChars[Math.floor(combinedVal * (rippleChars.length - 1))]
               color = `rgba(17, 17, 17, ${0.25 + mInfluence * 0.6})`
             } else {
               char = baseChars[Math.floor(combinedVal * (baseChars.length - 1))]
-              color = `rgba(180, 180, 180, ${0.08 + wave * 0.12})`
+              color = isMobile
+                ? `rgba(200, 200, 200, ${0.03 + wave * 0.05})`
+                : `rgba(180, 180, 180, ${0.08 + wave * 0.12})`
             }
           }
 
