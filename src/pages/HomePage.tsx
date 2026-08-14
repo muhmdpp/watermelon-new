@@ -66,9 +66,10 @@ export default function HomePage() {
       <About />
       <Services />
       <Testimonials />
+      <Contact />
       <Journal />
       <FAQ />
-      <Contact />
+      
       <Footer />
     </main>
   )
