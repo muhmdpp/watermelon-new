@@ -1,27 +1,120 @@
 import './Marquee.css'
 
-const row1Logos = [
-  { name: 'Asli Malabari',  file: 'asli-malabari.png' },
-  { name: 'Emara',          file: 'emara.png' },
-  { name: 'Govt',           file: 'govt.png' },
-  { name: 'Granite',        file: 'granite.png' },
-  { name: 'Infonete',       file: 'infonete.png' },
-]
+// Automatically load any image added to public/brand_logos/
+const logoModules = import.meta.glob(
+  '../../public/brand_logos/*.{png,jpg,jpeg,svg,webp,PNG,JPG,JPEG,SVG,WEBP}',
+  { eager: true }
+)
 
-const row2Logos = [
-  { name: 'Orama',          file: 'orama.png' },
-  { name: 'RB Logo',        file: 'rb-logo.png' },
-  { name: 'Teacheristic',   file: 'teacheristic.png' },
-  { name: 'Wonderbee',      file: 'wonderbee.png' },
-]
+const formatBrandName = (fileName: string) => {
+  const base = fileName.replace(/\.[^/.]+$/, '')
+  return base
+    .split(/[-_]+/)
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+}
+
+const allLogos = Object.entries(logoModules).map(([filePath, mod]) => {
+  const file = filePath.split('/').pop() || ''
+  const resolvedSrc = (mod as { default?: string })?.default || `/brand_logos/${file}`
+  return {
+    name: formatBrandName(file),
+    file,
+    src: resolvedSrc,
+  }
+})
+
+type LogoEntry = {
+  type: 'logo'
+  name: string
+  file: string
+  src: string
+}
+
+type CtaEntry = {
+  type: 'cta'
+  title: string
+  subtitle: string
+  href: string
+}
+
+type MarqueeItem = LogoEntry | CtaEntry
+
+const featureCta: CtaEntry = {
+  type: 'cta',
+  title: 'Want to feature here?',
+  subtitle: 'Click here →',
+  href: '#contact',
+}
+
+const logoEntries: LogoEntry[] = allLogos.map(l => ({ ...l, type: 'logo' }))
+
+// Distribute logos: Row 1 has logos only, Row 2 (bottom row) includes the CTA card
+const row1Items: MarqueeItem[] = logoEntries.filter((_, idx) => idx % 2 === 0)
+const row2Items: MarqueeItem[] = [...logoEntries.filter((_, idx) => idx % 2 !== 0), featureCta]
 
 // Duplicated 3x for seamless infinite marquee loop
-const row1 = [...row1Logos, ...row1Logos, ...row1Logos]
-const row2 = [...row2Logos, ...row2Logos, ...row2Logos]
+const row1 = [...row1Items, ...row1Items, ...row1Items]
+const row2 = [...row2Items, ...row2Items, ...row2Items]
+
+const XL_LOGOS = ['granite.png', 'matco.png', 'aislar.png']
+const LARGE_LOGOS = ['govt.png', 'infonete.png', 'wonderbee.png', 'hikq.png', 'nicecream.png', 'suyog.png', 'remal.png']
+
+const getLogoClass = (file: string) => {
+  const lower = file.toLowerCase()
+  if (XL_LOGOS.some(item => lower.includes(item.replace('.png', '')))) return 'marquee-section__logo marquee-section__logo--xl'
+  if (LARGE_LOGOS.some(item => lower.includes(item.replace('.png', '')))) return 'marquee-section__logo marquee-section__logo--lg'
+  return 'marquee-section__logo'
+}
 
 export default function Marquee() {
+  const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const contactEl = document.getElementById('contact')
+    if (contactEl) {
+      e.preventDefault()
+      contactEl.scrollIntoView({ behavior: 'smooth' })
+      window.history.pushState(null, '', '#contact')
+    }
+  }
+
+  const renderMarqueeItem = (item: MarqueeItem, key: string) => {
+    if (item.type === 'cta') {
+      return (
+        <a
+          href={item.href}
+          onClick={handleCtaClick}
+          className="marquee-section__item marquee-section__item--cta"
+          key={key}
+          aria-label="Want to feature your brand here? Contact Watermelon Branding"
+        >
+          <div className="marquee-cta">
+            <span className="marquee-cta__badge">+ YOUR BRAND</span>
+            <span className="marquee-cta__title">{item.title}</span>
+            <span className="marquee-cta__action">{item.subtitle}</span>
+          </div>
+        </a>
+      )
+    }
+
+    return (
+      <div className="marquee-section__item" key={key}>
+        <img
+          src={item.src}
+          alt={item.name}
+          className={getLogoClass(item.file)}
+          draggable="false"
+        />
+      </div>
+    )
+  }
+
   return (
     <section className="marquee-section" id="clients" aria-label="Our clients">
+
+      {/* Section label above logo grid */}
+      <div className="marquee-section__header container">
+        <span className="marquee-section__label">// TRUSTED BY FORWARD-THINKING BRANDS</span>
+      </div>
 
       {/* Wrapper that clips overflow and holds the gradient fade overlays */}
       <div className="marquee-section__wrapper">
@@ -33,32 +126,17 @@ export default function Marquee() {
         {/* Row 1 — scrolls left */}
         <div className="marquee-section__row">
           <div className="marquee-section__track marquee-section__track--left">
-            {row1.map((logo, i) => (
-              <div className="marquee-section__item" key={`r1-${logo.file}-${i}`}>
-                <img
-                  src={`/brand_logos/${logo.file}`}
-                  alt={logo.name}
-                  className="marquee-section__logo"
-                  draggable="false"
-                />
-              </div>
-            ))}
+            {row1.map((item, i) => renderMarqueeItem(item, `r1-${item.type === 'logo' ? item.file : 'cta'}-${i}`))}
           </div>
         </div>
+
+        {/* Divider line between row 1 and row 2 */}
+        <div className="marquee-section__divider" aria-hidden="true" />
 
         {/* Row 2 — scrolls right */}
         <div className="marquee-section__row">
           <div className="marquee-section__track marquee-section__track--right">
-            {row2.map((logo, i) => (
-              <div className="marquee-section__item" key={`r2-${logo.file}-${i}`}>
-                <img
-                  src={`/brand_logos/${logo.file}`}
-                  alt={logo.name}
-                  className="marquee-section__logo"
-                  draggable="false"
-                />
-              </div>
-            ))}
+            {row2.map((item, i) => renderMarqueeItem(item, `r2-${item.type === 'logo' ? item.file : 'cta'}-${i}`))}
           </div>
         </div>
 

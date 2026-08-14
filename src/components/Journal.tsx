@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useDataContext } from '../context/DataContext'
 import './Journal.css'
 
@@ -12,11 +13,11 @@ export default function Journal() {
         <div className="journal__header">
           <div className="journal__header-left">
             <span className="journal__label">// Journal</span>
-            <h2 className="journal__heading">Insights &amp; Events</h2>
+            <h2 className="journal__heading">Tech &amp; Design Insights</h2>
           </div>
-          <a href="#journal" className="journal__view-all">
+          <Link to="/journal" className="journal__view-all">
             View All Posts →
-          </a>
+          </Link>
         </div>
 
         {/* 4-Column Cards Grid */}
@@ -27,7 +28,7 @@ export default function Journal() {
               {/* Top White Section: Title & Massive Date */}
               <div className="journal-card__top">
                 <h3 className="journal-card__title">
-                  <a href={post.link || "#"}>{post.title}</a>
+                  <Link to={`/journal/${post.slug}`}>{post.title}</Link>
                 </h3>
 
                 <div className="journal-card__date">
@@ -40,14 +41,14 @@ export default function Journal() {
               </div>
 
               {/* Bottom Section: Image + Category Badge */}
-              <div className="journal-card__image-container">
+              <Link to={`/journal/${post.slug}`} className="journal-card__image-container">
                 <img 
                   src={post.image} 
                   alt={post.title} 
                   className="journal-card__image" 
                 />
                 <span className="journal-card__badge">{post.category}</span>
-              </div>
+              </Link>
 
             </article>
           ))}

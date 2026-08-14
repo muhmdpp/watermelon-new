@@ -3,10 +3,21 @@
 .marquee-section {
   background: var(--wm-white, #FFFFFF);
   padding: clamp(36px, 4vw, 60px) 0;
-  border-top: 1px solid #CCCCCC;
-  border-bottom: 1px solid #CCCCCC;
   position: relative;
   overflow: hidden;
+}
+
+/* ---- Section Header Label ---- */
+.marquee-section__header {
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+}
+
+.marquee-section__label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #999999;
 }
 
 /* ---- Outer wrapper ---- */
@@ -16,8 +27,17 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-top: 1px solid #CCCCCC;
-  border-bottom: 1px solid #CCCCCC;
+  border-top: 1px solid var(--wm-gray-200, #E0E0DE);
+  border-bottom: 1px solid var(--wm-gray-200, #E0E0DE);
+}
+
+/* ---- Horizontal divider line between rows ---- */
+.marquee-section__divider {
+  height: 1px;
+  background: var(--wm-gray-200, #E0E0DE);
+  width: 100%;
+  flex-shrink: 0;
+  z-index: 5;
 }
 
 /* ---- Gradient fade overlays on left/right ---- */
@@ -43,9 +63,6 @@
 /* ---- Each row ---- */
 .marquee-section__row {
   overflow: hidden;
-  border-top: 1px solid #CCCCCC;
-  border-bottom: 1px solid #CCCCCC;
-  margin-top: -1px; /* collapse double borders */
 }
 
 /* ---- Scrolling track ---- */
@@ -77,7 +94,7 @@
   to   { transform: translateX(0); }
 }
 
-/* ---- Grid Box Item (Crisp Evident Dividers & Top Line) ---- */
+/* ---- Grid Box Item (Single 1px Even Dividers) ---- */
 .marquee-section__item {
   display: flex;
   align-items: center;
@@ -85,9 +102,8 @@
   flex-shrink: 0;
   width: clamp(170px, 16vw, 230px);
   height: clamp(90px, 8.5vw, 120px);
-  border-top: 1px solid #CCCCCC;
-  border-bottom: 1px solid #CCCCCC;
-  border-right: 1px solid #CCCCCC;
+  border: none;
+  border-right: 1px solid var(--wm-gray-200, #E0E0DE);
   padding: clamp(18px, 2vw, 32px);
   background: #FFFFFF;
   transition: background 0.3s ease;
@@ -98,7 +114,75 @@
   background: #F5F5F3;
 }
 
-/* ---- High-Contrast Solid Black Monochrome Logos ---- */
+/* ---- Feature CTA Box ---- */
+.marquee-section__item--cta {
+  text-decoration: none;
+  background: #FAF9F6;
+  border-right: 1px solid var(--wm-gray-200, #E0E0DE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 1.4vw, 20px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.marquee-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.marquee-cta__badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wm-red, #E8272A);
+  transition: color 0.3s ease;
+}
+
+.marquee-cta__title {
+  font-size: clamp(11.5px, 1.1vw, 13px);
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+}
+
+.marquee-cta__action {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #777777;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.marquee-section__item--cta:hover {
+  background: #0D0D0D !important;
+}
+
+.marquee-section__item--cta:hover .marquee-cta__badge {
+  color: #00E599;
+}
+
+.marquee-section__item--cta:hover .marquee-cta__title {
+  color: #FFFFFF;
+}
+
+.marquee-section__item--cta:hover .marquee-cta__action {
+  color: #DDDDDD;
+  transform: translateX(2px);
+}
+
+/* ---- High-Contrast Solid Black Monochrome Logos in resting state ---- */
 .marquee-section__logo {
   height: clamp(28px, 3vw, 44px);
   max-height: 48px;
@@ -106,15 +190,39 @@
   max-width: 82%;
   object-fit: contain;
   display: block;
-  /* Converts any logo PNG into solid, crisp 100% black for maximum legibility */
   filter: brightness(0) opacity(0.85);
   transition: filter 0.3s ease, transform 0.3s ease;
   user-select: none;
 }
 
+/* Larger scale for complex/detailed logos (Govt of Kerala, Infonet, Wonderbee, HIKQ) */
+.marquee-section__logo--lg {
+  height: clamp(44px, 4.8vw, 68px);
+  max-height: 72px;
+  max-width: 92%;
+}
+
+/* Extra large scale for logos with wide margins / high detail (Granite India & Matco) */
+.marquee-section__logo--xl {
+  height: clamp(52px, 5.8vw, 82px);
+  max-height: 86px;
+  max-width: 96%;
+  transform: scale(1.22);
+}
+
 .marquee-section__item:hover .marquee-section__logo {
   filter: brightness(0) opacity(1);
   transform: scale(1.06);
+}
+
+.marquee-section__item:hover .marquee-section__logo--lg {
+  filter: brightness(0) opacity(1);
+  transform: scale(1.08);
+}
+
+.marquee-section__item:hover .marquee-section__logo--xl {
+  filter: brightness(0) opacity(1);
+  transform: scale(1.28);
 }
 
 /* ---- Responsive Adjustments ---- */
@@ -133,6 +241,38 @@
     height: 28px;
     max-height: 32px;
     filter: brightness(0) opacity(0.95) !important;
+  }
+
+  .marquee-section__logo--lg {
+    height: 38px;
+    max-height: 44px;
+  }
+
+  .marquee-section__logo--xl {
+    height: 46px;
+    max-height: 52px;
+    transform: scale(1.25);
+  }
+
+  .marquee-section__item:hover .marquee-section__logo--xl {
+    filter: brightness(0) opacity(1);
+    transform: scale(1.3);
+  }
+
+  .marquee-section__item--cta {
+    padding: 8px 10px;
+  }
+
+  .marquee-cta__title {
+    font-size: 11px;
+  }
+
+  .marquee-cta__badge {
+    font-size: 7.5px;
+  }
+
+  .marquee-cta__action {
+    font-size: 9.5px;
   }
 
   .marquee-section__fade {

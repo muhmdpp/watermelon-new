@@ -35,10 +35,11 @@ export default function Contact() {
 
             <div className="contact__info-block">
               <span className="contact__info-label">WhatsApp</span>
-              <a href="https://wa.me/919000000000" target="_blank" rel="noreferrer" className="contact__info-value">
-                +91 90000 00000
+              <a href="https://wa.me/916282021848" target="_blank" rel="noreferrer" className="contact__info-value">
+                +91 6282 021 848
               </a>
             </div>
+
           </div>
         </div>
 

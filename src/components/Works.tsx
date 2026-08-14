@@ -3,7 +3,17 @@ import { Link } from 'react-router-dom'
 import { useDataContext } from '../context/DataContext'
 import './Works.css'
 
-const DESKTOP_POSITIONS = [
+const TWO_DESKTOP_POSITIONS = [
+  { left: '5vw', top: '12%', width: '34vw', height: '64%' },
+  { left: '43vw', top: '12%', width: '34vw', height: '64%' },
+]
+
+const TWO_MOBILE_POSITIONS = [
+  { left: '5vw', top: '10%', width: '72vw', height: '52%' },
+  { left: '82vw', top: '10%', width: '72vw', height: '52%' },
+]
+
+const FULL_DESKTOP_POSITIONS = [
   { left: '3vw', top: '9%', width: '15vw', height: '33%' },
   { left: '20vw', top: '13%', width: '21vw', height: '52%' },
   { left: '43vw', top: '7%', width: '15vw', height: '31%' },
@@ -12,9 +22,11 @@ const DESKTOP_POSITIONS = [
   { left: '64vw', top: '8%', width: '20vw', height: '46%' },
   { left: '84vw', top: '50%', width: '14vw', height: '32%' },
   { left: '104vw', top: '12%', width: '17.5vw', height: '42%' },
+  { left: '124vw', top: '48%', width: '16vw', height: '36%' },
+  { left: '143vw', top: '10%', width: '19vw', height: '44%' },
 ]
 
-const MOBILE_POSITIONS = [
+const FULL_MOBILE_POSITIONS = [
   { left: '4vw', top: '8%', width: '56vw', height: '40%' },
   { left: '46vw', top: '50%', width: '62vw', height: '42%' },
   { left: '102vw', top: '9%', width: '54vw', height: '39%' },
@@ -23,6 +35,8 @@ const MOBILE_POSITIONS = [
   { left: '238vw', top: '50%', width: '62vw', height: '42%' },
   { left: '292vw', top: '10%', width: '54vw', height: '39%' },
   { left: '334vw', top: '48%', width: '58vw', height: '41%' },
+  { left: '388vw', top: '9%', width: '55vw', height: '40%' },
+  { left: '430vw', top: '50%', width: '60vw', height: '41%' },
 ]
 
 const STICKY_RATIO = 0.7
@@ -46,8 +60,14 @@ export default function Works() {
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
-  const trackVw = isMobile ? 395 : 154
-  const layoutPositions = isMobile ? MOBILE_POSITIONS : DESKTOP_POSITIONS
+  const isTwoOrLess = projects.length <= 2
+  const trackVw = isTwoOrLess
+    ? (isMobile ? 185 : 112)
+    : (isMobile ? 480 : 190)
+
+  const layoutPositions = isTwoOrLess
+    ? (isMobile ? TWO_MOBILE_POSITIONS : TWO_DESKTOP_POSITIONS)
+    : (isMobile ? FULL_MOBILE_POSITIONS : FULL_DESKTOP_POSITIONS)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -59,7 +79,9 @@ export default function Works() {
       const sectionHeight = section.offsetHeight
       const vh = window.innerHeight
       const vw = window.innerWidth
-      const currentTrackVw = vw <= 768 ? 395 : 154
+      const currentTrackVw = isTwoOrLess
+        ? (vw <= 768 ? 185 : 112)
+        : (vw <= 768 ? 480 : 190)
 
       const stickyHeight = vh * STICKY_RATIO
       const scrollProgress = (window.scrollY - sectionTop) / (sectionHeight - stickyHeight)
@@ -87,7 +109,7 @@ export default function Works() {
     }
   }, [])
 
-  const works = projects.slice(0, 8).map((project, index) => {
+  const works = projects.map((project, index) => {
     const pos = layoutPositions[index % layoutPositions.length]
     return {
       ...project,
@@ -104,7 +126,6 @@ export default function Works() {
           <div className="works__hline" style={{ top: 0 }} />
           <div className="works__hline" style={{ top: '33.33%' }} />
           <div className="works__hline" style={{ top: '66.66%' }} />
-          <div className="works__hline" style={{ top: '100%', marginTop: '-1px' }} />
         </div>
 
         {/* Section label */}

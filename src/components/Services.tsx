@@ -1,4 +1,4 @@
-import { ArrowRight, Image as ImageIcon, Terminal, Video, Edit3 } from 'lucide-react'
+import { ArrowRight, Image as ImageIcon, Terminal, Video, TrendingUp } from 'lucide-react'
 import './Services.css'
 
 const servicesData = [
@@ -22,9 +22,9 @@ const servicesData = [
   },
   {
     id: '04',
-    title: 'Content Creation',
-    description: 'We craft compelling narratives and visual assets that resonate with your target demographic.',
-    icon: Edit3,
+    title: 'Digital Marketing & Social',
+    description: 'We execute data-driven performance campaigns, social media growth strategies, and conversion funnels.',
+    icon: TrendingUp,
   }
 ]
 
@@ -63,8 +63,8 @@ export default function Services() {
                     </div>
                     <h3 className="service-card__title">{item.title}</h3>
                     <p className="service-card__desc">{item.description}</p>
-                    <a href="#" className="service-card__link">
-                      Learn more <ArrowRight size={14} />
+                    <a href="#contact" className="service-card__link">
+                      Get in touch <ArrowRight size={14} />
                     </a>
                   </div>
                 )
