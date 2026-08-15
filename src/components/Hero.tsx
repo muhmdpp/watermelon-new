@@ -126,8 +126,8 @@ export default function Hero() {
         </div>
 
         <div className="hero__bottom-right">
-          <Link to="/works" className="hero__cta">
-            <span>View Our Work</span>
+          <Link to="/portfolio" className="hero__cta">
+            <span>View Portfolio</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="footer__col">
             <span className="footer__col-label">LINKS</span>
             <ul className="footer__list">
-              <li><a href="#works">Works</a></li>
+              <li><a href="/portfolio">Portfolio</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#about">About</a></li>
               <li><a href="#journal">Journal</a></li>

@@ -168,9 +168,9 @@ export default function Works() {
 
           {/* End CTA */}
           <div className="works__end" style={{ left: `${trackVw - (isMobile ? 35 : 10)}vw` }}>
-            <Link to="/works" className="works__end-link">
+            <Link to="/portfolio" className="works__end-link">
               <span className="works__end-text">View</span>
-              <span className="works__end-text">Our Work</span>
+              <span className="works__end-text">Portfolio</span>
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
                 <circle cx="20" cy="20" r="19.5" stroke="currentColor" />
                 <path d="M14 20h12M22 15l5 5-5 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />

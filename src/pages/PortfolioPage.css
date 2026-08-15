@@ -1,0 +1,385 @@
+/* ==========================================================================
+   PORTFOLIO PAGE (PHOTO GALLERY) - MINIMAL EDITORIAL DESIGN
+   ========================================================================== */
+
+.portfolio-page {
+  min-height: 100vh;
+  background-color: var(--wm-white, #FFFFFF);
+  color: var(--wm-black, #0D0D0D);
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-page__main {
+  flex: 1;
+  padding-top: clamp(100px, 14vh, 150px);
+  padding-bottom: clamp(60px, 10vw, 120px);
+}
+
+.portfolio-page__container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 50px);
+}
+
+/* --------------------------------------------------------------------------
+   HEADER SECTION
+   -------------------------------------------------------------------------- */
+
+.portfolio-page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.portfolio-page__header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Minimal pill badge */
+.portfolio-page__tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #555555;
+  background-color: #F1F0EC;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Big editorial title */
+.portfolio-page__title {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--wm-black, #0D0D0D);
+  margin: 0;
+}
+
+/* Header right small description */
+.portfolio-page__header-right {
+  display: flex;
+  align-items: flex-end;
+  max-width: 340px;
+  padding-bottom: 0.5rem;
+}
+
+.portfolio-page__description {
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #333333;
+  text-align: right;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   PHOTO GALLERY GRID (SEAMLESS FIT & NO EXCESS GAPS)
+   -------------------------------------------------------------------------- */
+
+.portfolio-page__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+.portfolio-page__row {
+  display: grid;
+  gap: clamp(16px, 1.8vw, 24px);
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Row 1: Large landscape (left) + Portrait card (right) */
+.portfolio-page__row--top {
+  grid-template-columns: 1.6fr 1fr;
+  height: clamp(380px, 36vw, 540px);
+}
+
+/* Row 2: 3-column asymmetric layout */
+.portfolio-page__row--mid {
+  grid-template-columns: 1fr 1fr 1fr;
+  height: clamp(320px, 30vw, 460px);
+}
+
+/* Row 3: Horizontal card (left) + Wide landscape (right) */
+.portfolio-page__row--bot {
+  grid-template-columns: 1fr 1.65fr;
+  height: clamp(280px, 26vw, 400px);
+}
+
+/* --------------------------------------------------------------------------
+   GALLERY CARDS
+   -------------------------------------------------------------------------- */
+
+.portfolio-page__card {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background-color: #F4F3EF;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-page__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.portfolio-page__card-anchor {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   EMPTY / STORY PLACEHOLDER STATE
+   -------------------------------------------------------------------------- */
+
+.portfolio-page__card-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 2vw, 24px);
+  background: radial-gradient(circle at 50% 50%, #FAF9F6 0%, #EFEFEA 100%);
+  border: 1.5px dashed rgba(0, 0, 0, 0.08);
+  border-radius: inherit;
+  user-select: none;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.portfolio-page__card:hover .portfolio-page__card-empty {
+  border-color: rgba(0, 0, 0, 0.18);
+  background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #EBEAE4 100%);
+}
+
+.portfolio-page__empty-corner {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.portfolio-page__empty-index {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #888888;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+}
+
+.portfolio-page__empty-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #888888;
+}
+
+.portfolio-page__empty-icon {
+  opacity: 0.45;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.portfolio-page__card:hover .portfolio-page__empty-icon {
+  transform: scale(1.08);
+  opacity: 0.75;
+}
+
+.portfolio-page__empty-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   IMAGE CONTAINER
+   -------------------------------------------------------------------------- */
+
+.portfolio-page__card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-page__card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-page__card:hover .portfolio-page__card-image {
+  transform: scale(1.035);
+}
+
+/* --------------------------------------------------------------------------
+   CARD HOVER OVERLAY (BOTTOM GRADIENT ONLY - NO BLUR)
+   -------------------------------------------------------------------------- */
+
+.portfolio-page__card-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.65) 40%,
+    rgba(0, 0, 0, 0.25) 75%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 2.2vw, 1.85rem);
+  color: #FFFFFF;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.portfolio-page__card:hover .portfolio-page__card-overlay {
+  opacity: 1;
+}
+
+.portfolio-page__card-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  transform: translateY(8px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-page__card:hover .portfolio-page__card-overlay-content {
+  transform: translateY(0);
+}
+
+.portfolio-page__card-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.2rem;
+}
+
+.portfolio-page__card-overlay-index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.portfolio-page__card-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.portfolio-page__card-title {
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.portfolio-page__card-desc {
+  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  max-width: 95%;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .portfolio-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .portfolio-page__header-right {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .portfolio-page__description {
+    text-align: left;
+  }
+
+  .portfolio-page__row--top,
+  .portfolio-page__row--mid,
+  .portfolio-page__row--bot {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .portfolio-page__card {
+    height: 320px;
+  }
+
+  /* On mobile, keep bottom gradient overlay visible for tap readability */
+  .portfolio-page__card-overlay {
+    opacity: 0.95;
+    height: 55%;
+  }
+
+  .portfolio-page__card-overlay-content {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-page__title {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  .portfolio-page__card {
+    height: 280px;
+    border-radius: 0;
+  }
+}

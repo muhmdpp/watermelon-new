@@ -57,7 +57,7 @@ export default function Navbar() {
           <nav className="navbar__nav" aria-label="Main navigation">
             <ul>
               <li>
-                <a href={pathname === '/' ? '#work' : '/#work'} className="navbar__link">Work</a>
+                <Link to="/portfolio" className="navbar__link">Portfolio</Link>
               </li>
               <li>
                 <a href={pathname === '/' ? '#services' : '/#services'} className="navbar__link">Services</a>
@@ -101,7 +101,7 @@ export default function Navbar() {
         <div className={`navbar__mobile-menu${mobileMenuOpen ? ' navbar__mobile-menu--open' : ''}`}>
           <ul className="navbar__mobile-links">
             <li>
-              <a href={pathname === '/' ? '#work' : '/#work'} className="navbar__mobile-link" onClick={closeMobileMenu}>Work</a>
+              <Link to="/portfolio" className="navbar__mobile-link" onClick={closeMobileMenu}>Portfolio</Link>
             </li>
             <li>
               <a href={pathname === '/' ? '#services' : '/#services'} className="navbar__mobile-link" onClick={closeMobileMenu}>Services</a>
