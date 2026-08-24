@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, MessageSquare } from 'lucide-react'
 import './Contact.css'
 
 export default function Contact() {
@@ -9,6 +9,23 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!formData.name || !formData.email) return
+
+    // Construct structured text message for WhatsApp
+    const messageLines = [
+      `*New Project Inquiry — Watermelon Branding*`,
+      ``,
+      `*Name:* ${formData.name}`,
+      `*Email:* ${formData.email}`,
+      `*Project Details:*`,
+      `${formData.message || 'N/A'}`,
+    ]
+
+    const fullMessage = messageLines.join('\n')
+    const encodedMessage = encodeURIComponent(fullMessage)
+    const whatsappUrl = `https://wa.me/916282021848?text=${encodedMessage}`
+
+    // Open WhatsApp URL with formatted pre-filled text
+    window.open(whatsappUrl, '_blank')
     setSubmitted(true)
   }
 
@@ -50,13 +67,25 @@ export default function Contact() {
               <div className="contact__success-icon">
                 <Check size={24} />
               </div>
-              <h3>Message Sent</h3>
-              <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+              <h3>Redirected to WhatsApp</h3>
+              <p>Your details have been formatted and loaded into WhatsApp. If it didn't open automatically, click below:</p>
+              <a
+                href={`https://wa.me/916282021848?text=${encodeURIComponent(
+                  `*New Project Inquiry — Watermelon Branding*\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Project Details:*\n${formData.message || 'N/A'}`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="contact__submit-btn"
+                style={{ marginTop: '20px', display: 'inline-flex' }}
+              >
+                <span>Continue in WhatsApp</span>
+                <MessageSquare size={18} />
+              </a>
             </div>
           ) : (
             <form className="contact__form" onSubmit={handleSubmit}>
               <div className="contact__field">
-                <label htmlFor="name">Your Name</label>
+                <label htmlFor="name">YOUR NAME</label>
                 <input 
                   type="text" 
                   id="name" 
@@ -68,7 +97,7 @@ export default function Contact() {
               </div>
 
               <div className="contact__field">
-                <label htmlFor="email">Email Address</label>
+                <label htmlFor="email">EMAIL ADDRESS</label>
                 <input 
                   type="email" 
                   id="email" 
@@ -80,7 +109,7 @@ export default function Contact() {
               </div>
 
               <div className="contact__field">
-                <label htmlFor="message">Project Details</label>
+                <label htmlFor="message">PROJECT DETAILS</label>
                 <textarea 
                   id="message" 
                   rows={4}
@@ -92,7 +121,7 @@ export default function Contact() {
               </div>
 
               <button type="submit" className="contact__submit-btn">
-                <span>Send Message</span>
+                <span>Continue in WhatsApp</span>
                 <ArrowRight size={18} />
               </button>
             </form>

@@ -60,28 +60,28 @@ export default function Navbar() {
                 <Link to="/portfolio" className="navbar__link">Portfolio</Link>
               </li>
               <li>
-                <a href={pathname === '/' ? '#services' : '/#services'} className="navbar__link">Services</a>
+                <Link to="/#services" className="navbar__link">Services</Link>
               </li>
               <li>
-                <a href={pathname === '/' ? '#about' : '/#about'} className="navbar__link">About</a>
+                <Link to="/#about" className="navbar__link">About</Link>
               </li>
               <li>
-                <a href={pathname === '/' ? '#faq' : '/#faq'} className="navbar__link">FAQ</a>
+                <Link to="/#faq" className="navbar__link">FAQ</Link>
               </li>
               <li>
-                <a href={pathname === '/' ? '#journal' : '/#journal'} className="navbar__link">Journal</a>
+                <Link to="/#journal" className="navbar__link">Journal</Link>
               </li>
               <li>
-                <a href={pathname === '/' ? '#contact' : '/#contact'} className="navbar__link">Contact</a>
+                <Link to="/#contact" className="navbar__link">Contact</Link>
               </li>
             </ul>
           </nav>
 
           {/* Right — CTA & Mobile Hamburger Toggle */}
           <div className="navbar__right">
-            <a href={pathname === '/' ? '#contact' : '/#contact'} className="navbar__cta" id="navbar-cta">
+            <Link to="/#contact" className="navbar__cta" id="navbar-cta">
               Let's Talk
-            </a>
+            </Link>
 
             <button
               className={`navbar__toggle${mobileMenuOpen ? ' navbar__toggle--active' : ''}`}
@@ -104,25 +104,25 @@ export default function Navbar() {
               <Link to="/portfolio" className="navbar__mobile-link" onClick={closeMobileMenu}>Portfolio</Link>
             </li>
             <li>
-              <a href={pathname === '/' ? '#services' : '/#services'} className="navbar__mobile-link" onClick={closeMobileMenu}>Services</a>
+              <Link to="/#services" className="navbar__mobile-link" onClick={closeMobileMenu}>Services</Link>
             </li>
             <li>
-              <a href={pathname === '/' ? '#about' : '/#about'} className="navbar__mobile-link" onClick={closeMobileMenu}>About</a>
+              <Link to="/#about" className="navbar__mobile-link" onClick={closeMobileMenu}>About</Link>
             </li>
             <li>
-              <a href={pathname === '/' ? '#faq' : '/#faq'} className="navbar__mobile-link" onClick={closeMobileMenu}>FAQ</a>
+              <Link to="/#faq" className="navbar__mobile-link" onClick={closeMobileMenu}>FAQ</Link>
             </li>
             <li>
-              <a href={pathname === '/' ? '#journal' : '/#journal'} className="navbar__mobile-link" onClick={closeMobileMenu}>Journal</a>
+              <Link to="/#journal" className="navbar__mobile-link" onClick={closeMobileMenu}>Journal</Link>
             </li>
             <li>
-              <a href={pathname === '/' ? '#contact' : '/#contact'} className="navbar__mobile-link" onClick={closeMobileMenu}>Contact</a>
+              <Link to="/#contact" className="navbar__mobile-link" onClick={closeMobileMenu}>Contact</Link>
             </li>
           </ul>
           <div className="navbar__mobile-cta-wrap">
-            <a href={pathname === '/' ? '#contact' : '/#contact'} className="navbar__mobile-cta" onClick={closeMobileMenu}>
+            <Link to="/#contact" className="navbar__mobile-cta" onClick={closeMobileMenu}>
               Let's Talk
-            </a>
+            </Link>
           </div>
         </div>
       </header>

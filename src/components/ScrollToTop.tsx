@@ -2,32 +2,31 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    // Disable browser automatic scroll restoration on reload/refresh
+    // Disable browser automatic scroll restoration
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
     }
 
-    // Instantly scroll window to top
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (hash) {
+      const elementId = hash.replace('#', '')
+      // Small timeout to allow DOM/route rendering to settle
+      const timer = setTimeout(() => {
+        const element = document.getElementById(elementId)
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' })
+        } else {
+          window.scrollTo(0, 0)
+        }
+      }, 100)
 
-  useEffect(() => {
-    const handleReset = () => {
+      return () => clearTimeout(timer)
+    } else {
       window.scrollTo(0, 0)
     }
-
-    window.addEventListener('beforeunload', handleReset)
-    window.addEventListener('load', handleReset)
-
-    return () => {
-      window.removeEventListener('beforeunload', handleReset)
-      window.removeEventListener('load', handleReset)
-    }
-  }, [])
+  }, [pathname, hash])
 
   return null
 }
-

@@ -1,9 +1,9 @@
 import './Marquee.css'
 
 // Automatically load any image added to public/brand_logos/
-const logoModules = import.meta.glob(
+const logoModules = import.meta.glob<string>(
   '../../public/brand_logos/*.{png,jpg,jpeg,svg,webp,PNG,JPG,JPEG,SVG,WEBP}',
-  { eager: true }
+  { query: '?url', import: 'default', eager: true }
 )
 
 const formatBrandName = (fileName: string) => {
@@ -14,13 +14,12 @@ const formatBrandName = (fileName: string) => {
     .join(' ')
 }
 
-const allLogos = Object.entries(logoModules).map(([filePath, mod]) => {
+const allLogos = Object.entries(logoModules).map(([filePath, resolvedSrc]) => {
   const file = filePath.split('/').pop() || ''
-  const resolvedSrc = (mod as { default?: string })?.default || `/brand_logos/${file}`
   return {
     name: formatBrandName(file),
     file,
-    src: resolvedSrc,
+    src: resolvedSrc || `/brand_logos/${file}`,
   }
 })
 
@@ -57,7 +56,7 @@ const row2Items: MarqueeItem[] = [...logoEntries.filter((_, idx) => idx % 2 !== 
 const row1 = [...row1Items, ...row1Items, ...row1Items]
 const row2 = [...row2Items, ...row2Items, ...row2Items]
 
-const XL_LOGOS = ['granite.png', 'matco.png', 'aislar.png']
+const XL_LOGOS = ['granite.png', 'matco.png', 'aislar.png', 'akonia.png']
 const LARGE_LOGOS = ['govt.png', 'infonete.png', 'wonderbee.png', 'hikq.png', 'nicecream.png', 'suyog.png', 'remal.png']
 
 const getLogoClass = (file: string) => {

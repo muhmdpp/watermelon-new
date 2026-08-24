@@ -40,20 +40,6 @@
   align-items: flex-start;
 }
 
-/* Minimal pill badge */
-.portfolio-page__tag {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #555555;
-  background-color: #F1F0EC;
-  padding: 0.4rem 1rem;
-  border-radius: 9999px;
-  margin-bottom: 1.25rem;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
 /* Big editorial title */
 .portfolio-page__title {
   font-size: clamp(3rem, 7vw, 6.5rem);
@@ -79,6 +65,57 @@
   color: #333333;
   text-align: right;
   margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   CATEGORY FILTER CHIPS
+   -------------------------------------------------------------------------- */
+
+.portfolio-page__filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 1.2vw, 0.75rem);
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.portfolio-page__filter-chip {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #666666;
+  background-color: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.portfolio-page__filter-chip:hover {
+  color: #111111;
+  background-color: transparent;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-page__filter-chip.is-active {
+  color: #0D0D0D;
+  background-color: transparent;
+  border: 1.5px solid #0D0D0D;
+  box-shadow: none;
+}
+
+/* Filtered Category Grid */
+.portfolio-page__filtered-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+  width: 100%;
+}
+
+.portfolio-page__filtered-grid .portfolio-page__card {
+  height: clamp(320px, 28vw, 420px);
 }
 
 /* --------------------------------------------------------------------------

@@ -60,10 +60,6 @@ export default function CaseStudyPage() {
               <span className="case-study__meta-value">{project.category}</span>
             </div>
             <div className="case-study__meta-item">
-              <span className="case-study__meta-label">Year</span>
-              <span className="case-study__meta-value">{project.year}</span>
-            </div>
-            <div className="case-study__meta-item">
               <span className="case-study__meta-label">Services</span>
               <span className="case-study__meta-value">{project.services.join(' • ')}</span>
             </div>

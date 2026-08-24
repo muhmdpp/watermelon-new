@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 export default function Footer() {
@@ -12,11 +13,21 @@ export default function Footer() {
           <div className="footer__col">
             <span className="footer__col-label">LINKS</span>
             <ul className="footer__list">
-              <li><a href="/portfolio">Portfolio</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#journal">Journal</a></li>
-              <li><a href="#contact">Contact Us</a></li>
+              <li>
+                <Link to="/portfolio">Portfolio</Link>
+              </li>
+              <li>
+                <Link to="/#services">Services</Link>
+              </li>
+              <li>
+                <Link to="/#about">About</Link>
+              </li>
+              <li>
+                <Link to="/blog">Journal</Link>
+              </li>
+              <li>
+                <Link to="/#contact">Contact Us</Link>
+              </li>
             </ul>
           </div>
 
@@ -34,11 +45,33 @@ export default function Footer() {
           <div className="footer__col">
             <span className="footer__col-label">FOLLOW</span>
             <ul className="footer__list">
-              <li><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></li>
-              <li><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
-              <li><a href="https://twitter.com" target="_blank" rel="noreferrer">Twitter/X</a></li>
-              <li><a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube</a></li>
-              <li><a href="https://spotify.com" target="_blank" rel="noreferrer">Spotify</a></li>
+              <li>
+                <a
+                  href="https://www.instagram.com/watermlonbranding.in"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.behance.net/watermelonbranding"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Behance
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/90711949/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </li>
             </ul>
           </div>
 
