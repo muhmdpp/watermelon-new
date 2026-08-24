@@ -11,7 +11,7 @@ export interface GalleryItem {
   slug: string
   title: string
   description: string
-  category: 'branding' | 'brochure'
+  category: 'branding' | 'brochure' | 'app'
   image?: string
 }
 

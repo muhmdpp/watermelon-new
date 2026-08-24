@@ -3,7 +3,7 @@ export interface Project {
   id: string
   title: string
   category: string
-  tag: 'branding' | 'brochure' | 'logo'
+  tag: 'branding' | 'brochure' | 'logo' | 'app'
   year: string
   client: string
   img: string
