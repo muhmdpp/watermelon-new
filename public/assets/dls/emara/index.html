@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emara Logistics — Design Language System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Prosto+One&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap');
+
+:root{
+  --purple:#6A1FAD;
+  --deep:#350F65;
+  --yellow:#FBDE04;
+  --white:#FFFFFF;
+  --light-gray:#F5F6F8;
+  --dark-gray:#1A1A1A;
+  --muted:#726C7D;
+  --border:#E7E3ED;
+  --success:#1F9D64;
+  --warn:#C97B2E;
+  --error:#C33A3A;
+  --info:#2E5C9E;
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:22px;
+  --sidebar-w:260px;
+  --disp:'Prosto One', system-ui, sans-serif;
+  --body:'DM Sans', system-ui, sans-serif;
+  --mono:'JetBrains Mono', monospace;
+  /* Watermelon Branding house colors — the presentation frame this deliverable sits in */
+  --wm-red:#E8272A;
+  --wm-green:#2D5A27;
+  --wm-cream:#F5F0E8;
+  --wm-black:#0D0D0D;
+  --wm-offwhite:#FAFAF8;
+  --wm-line:#E8E8E6;
+  --wm-font:'Inter', 'DM Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--body);
+  color:var(--dark-gray);
+  background:var(--wm-cream);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.shell{display:flex;min-height:100vh;}
+
+/* ---------- SIDEBAR (Watermelon Branding presentation frame) ---------- */
+.sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:var(--wm-offwhite);
+  color:var(--wm-black);
+  border-right:1px solid var(--wm-line);
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:32px 26px;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+}
+.agency-tag{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
+.agency-tag .rule{width:14px;height:2px;border-radius:2px;background:var(--wm-red);}
+.agency-tag span{font-family:var(--wm-font);font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--wm-red);}
+.logo-mark{width:44px;height:44px;flex-shrink:0;}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.logo-word{font-family:var(--disp);font-size:20px;line-height:1;letter-spacing:.5px;}
+.logo-sub{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:2.5px;color:var(--purple);margin-left:56px;margin-top:2px;margin-bottom:28px;}
+.dls-title{font-family:var(--wm-font);font-weight:800;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:6px 0 10px;color:var(--wm-black);}
+.dls-version{display:inline-block;font-family:var(--wm-font);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--wm-offwhite);background:var(--wm-black);padding:5px 12px;border-radius:100px;margin-bottom:26px;}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;flex:1;}
+.nav-list a{
+  display:flex;gap:10px;align-items:baseline;
+  text-decoration:none;color:#555;
+  font-family:var(--wm-font);font-size:13px;font-weight:500;padding:8px 12px;
+  border-radius:100px;
+  transition:background .15s ease,color .15s ease;
+}
+.nav-list a .n{font-family:var(--mono);font-size:10px;color:#AAAAAA;width:18px;}
+.nav-list a:hover{color:var(--wm-black);}
+.nav-list a.active{background:rgba(232,39,42,.08);color:var(--wm-red);}
+.nav-list a.active .n{color:var(--wm-red);}
+.sidebar-footer{margin-top:24px;padding-top:20px;border-top:1px solid var(--wm-line);font-family:var(--disp);font-size:12px;color:#666;line-height:1.6;}
+.sidebar-footer strong{color:var(--wm-black);font-weight:700;}
+.agency-credit{margin-top:18px;padding-top:16px;border-top:1px solid var(--wm-line);font-family:var(--wm-font);font-size:10px;line-height:1.7;color:#999;}
+.agency-credit b{color:var(--wm-black);font-weight:700;}
+
+/* ---------- MAIN ---------- */
+.main{flex:1;min-width:0;background:var(--white);}
+section{padding:72px 64px;border-bottom:1px solid var(--wm-line);}
+section:last-child{border-bottom:none;}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--wm-font);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--wm-red);text-transform:uppercase;margin-bottom:18px;}
+.eyebrow .dot{width:14px;height:2px;border-radius:2px;background:var(--wm-red);}
+h2.section-title{font-family:var(--disp);font-size:30px;margin:0 0 34px;}
+p.lede{font-size:17px;line-height:1.7;color:var(--muted);max-width:640px;}
+
+/* ---- Foundation ---- */
+#foundation{padding-top:64px;background:var(--light-gray);}
+.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+.hero-headline{font-family:var(--disp);font-size:54px;line-height:1.12;margin:0 0 20px;text-transform:uppercase;}
+.hero-headline .accent{color:var(--purple);}
+.hero-headline .dot-accent{color:var(--yellow);}
+.hero-desc{font-size:16px;line-height:1.75;color:var(--muted);max-width:480px;margin-bottom:36px;}
+.principle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.principle{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 16px;}
+.principle svg{width:26px;height:26px;stroke:var(--purple);margin-bottom:12px;}
+.principle h4{font-size:13px;letter-spacing:.5px;margin:0 0 6px;text-transform:uppercase;}
+.principle p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5;}
+.hero-visual{
+  position:relative;aspect-ratio:1/1.05;border-radius:var(--radius-lg);overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(251,222,4,.35), transparent 45%),
+    linear-gradient(150deg,var(--purple), var(--deep) 70%);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-visual svg{width:62%;height:62%;opacity:.95;}
+.hero-visual::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 34px);
+}
+
+/* ---- Colors ---- */
+.swatch-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:32px;}
+.swatch{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;cursor:pointer;background:var(--white);}
+.swatch .chip{height:96px;position:relative;}
+.swatch .chip .copy-hint{position:absolute;bottom:8px;right:10px;font-size:10px;font-family:var(--mono);opacity:0;transition:opacity .15s;}
+.swatch:hover .copy-hint{opacity:.7;}
+.swatch .meta{padding:10px 12px 14px;}
+.swatch .name{font-size:12.5px;font-weight:700;margin-bottom:2px;}
+.swatch .hex{font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+.usage-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-bottom:10px;}
+.usage-bar span{height:100%;}
+.usage-labels{display:flex;gap:22px;font-size:11.5px;color:var(--muted);flex-wrap:wrap;}
+.usage-labels b{color:var(--dark-gray);}
+.semantic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;}
+.semantic{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-size:12.5px;}
+.semantic .dot{width:14px;height:14px;border-radius:5px;flex-shrink:0;}
+
+/* ---- Typography ---- */
+.type-showcase{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:40px;}
+.type-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;}
+.type-card .big{font-size:56px;line-height:1;margin-bottom:14px;}
+.type-card.disp .big{font-family:var(--disp);}
+.type-card.body .big{font-family:var(--body);font-weight:700;}
+.type-card h5{margin:0 0 4px;font-size:14px;letter-spacing:1px;text-transform:uppercase;}
+.type-card p{margin:0;font-size:12.5px;color:var(--muted);}
+table.scale{width:100%;border-collapse:collapse;font-size:14px;}
+table.scale th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--border);}
+table.scale td{padding:14px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+table.scale td.sample{font-family:var(--disp);}
+table.scale td.spec{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap;}
+table.scale tr:last-child td{border-bottom:none;}
+
+/* ---- Layout ---- */
+.layout-cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+.container-row{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+.container-row .label{width:60px;font-family:var(--mono);font-size:12px;color:var(--muted);flex-shrink:0;}
+.container-row .track{flex:1;background:var(--light-gray);border-radius:999px;height:10px;overflow:hidden;}
+.container-row .track span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--yellow));border-radius:999px;}
+.container-row .px{width:64px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted);}
+.grid-demo{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:140px;}
+.grid-demo span{background:rgba(106,31,173,.12);border:1px dashed rgba(106,31,173,.35);border-radius:6px;}
+.spacing-row{display:flex;align-items:flex-end;gap:14px;margin-top:36px;}
+.spacing-item{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);}
+.spacing-item .bar{width:20px;background:var(--purple);border-radius:4px;}
+
+/* ---- Components ---- */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;}
+.comp-block h5{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 16px;}
+.btn-stack{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.btn{font-family:var(--body);font-weight:700;font-size:14px;border-radius:999px;padding:12px 22px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--purple);color:var(--white);}
+.btn-secondary{background:var(--yellow);color:var(--deep);}
+.btn-ghost{background:transparent;color:var(--purple);border:1.5px solid var(--purple);}
+.btn-text{background:none;color:var(--purple);padding:6px 0;}
+.badge-stack{display:flex;flex-wrap:wrap;gap:10px;}
+.badge{font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;}
+.badge .dot{width:6px;height:6px;border-radius:50%;}
+.badge.transit{background:#EAF0FB;color:var(--info);}
+.badge.delivered{background:#E7F7EE;color:var(--success);}
+.badge.delayed{background:#FBF0E2;color:var(--warn);}
+.badge.pending{background:var(--light-gray);color:var(--muted);}
+.badge.cancelled{background:#FBEAEA;color:var(--error);}
+.card-demo{border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;background:var(--white);}
+.card-demo .icon-box{width:44px;height:44px;border-radius:12px;background:var(--purple);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.card-demo .icon-box svg{width:22px;height:22px;stroke:var(--yellow);}
+.card-demo h4{font-family:var(--disp);font-size:16px;margin:0 0 8px;}
+.card-demo p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px;}
+.card-demo .link{font-size:13px;font-weight:700;color:var(--purple);}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.field input,.field select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;font-family:var(--body);font-size:14px;color:var(--dark-gray);background:var(--white);}
+.field input:focus,.field select:focus{outline:none;border-color:var(--purple);}
+.field.error input{border-color:var(--error);}
+.field .helper{font-size:11.5px;color:var(--muted);margin-top:5px;}
+.field.error .helper{color:var(--error);}
+
+/* ---- Icons ---- */
+.icon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+.icon-tile{border:1px solid var(--border);border-radius:var(--radius-md);padding:20px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.icon-tile svg{width:26px;height:26px;stroke:var(--purple);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.icon-tile span{font-size:10.5px;color:var(--muted);font-family:var(--mono);}
+
+/* ---- Imagery ---- */
+.imagery-hero{
+  border-radius:var(--radius-lg);overflow:hidden;position:relative;height:220px;margin-bottom:20px;
+  background:linear-gradient(120deg,var(--deep) 0%,var(--purple) 55%, #8B3FD1 100%);
+  display:flex;align-items:flex-end;padding:28px;
+}
+.imagery-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(60deg, rgba(255,255,255,.05) 0 2px, transparent 2px 40px);}
+.imagery-hero span{position:relative;font-family:var(--disp);color:var(--white);font-size:26px;text-transform:uppercase;}
+.imagery-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
+.imagery-strip .tile{height:130px;border-radius:var(--radius-md);position:relative;overflow:hidden;}
+.imagery-strip .tile svg{position:absolute;width:44%;opacity:.85;}
+.dos-donts{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.dos-donts .col h5{font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:0 0 12px;}
+.dos-donts .col.do h5{color:var(--success);}
+.dos-donts .col.dont h5{color:var(--error);}
+.dos-donts ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.9;}
+
+/* ---- Data viz ---- */
+.dataviz-row{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;}
+.donut-wrap{position:relative;width:200px;height:200px;flex-shrink:0;}
+.donut-wrap .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.donut-wrap .center .num{font-family:var(--disp);font-size:26px;color:var(--dark-gray);}
+.donut-wrap .center .lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+.legend{display:flex;flex-direction:column;gap:14px;}
+.legend-row{display:flex;align-items:center;gap:12px;font-size:14px;}
+.legend-row .sw{width:14px;height:14px;border-radius:4px;}
+.legend-row .val{margin-left:auto;font-family:var(--mono);font-weight:500;}
+
+/* ---- Motion ---- */
+.motion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.motion-card{padding:24px;border:1px solid var(--border);border-radius:var(--radius-lg);}
+.motion-card svg{width:28px;height:28px;stroke:var(--purple);margin-bottom:16px;}
+.motion-card h4{font-family:var(--disp);font-size:15px;margin:0 0 8px;}
+.motion-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0;}
+
+/* ---- Applications ---- */
+.app-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.app-card{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;}
+.app-card .cap{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-top:1px solid var(--border);}
+.app-preview{height:150px;position:relative;overflow:hidden;}
+.app-preview.website{background:linear-gradient(135deg,var(--deep),var(--purple));padding:14px;}
+.app-preview.website .t{font-family:var(--disp);color:var(--white);font-size:13px;line-height:1.3;text-transform:uppercase;margin-bottom:10px;}
+.app-preview.website .btn-mini{display:inline-block;background:var(--yellow);color:var(--deep);font-size:9px;font-weight:700;padding:5px 10px;border-radius:999px;}
+.app-preview.mobile{background:var(--light-gray);padding:12px;}
+.app-preview.mobile .bar{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:9px;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.app-preview.mobile .bar .d{width:6px;height:6px;border-radius:50%;background:var(--info);}
+.app-preview.dashboard{background:var(--white);padding:12px;}
+.app-preview.dashboard .stat{font-family:var(--disp);font-size:16px;color:var(--purple);}
+.app-preview.dashboard .stat-lbl{font-size:9px;color:var(--muted);margin-bottom:10px;}
+.app-preview.dashboard svg{width:100%;height:50px;}
+.app-preview.document{background:var(--white);padding:14px;}
+.app-preview.document .line{height:6px;background:var(--light-gray);border-radius:3px;margin-bottom:6px;}
+.app-preview.document .line.short{width:60%;}
+.app-preview.social{background:linear-gradient(160deg,var(--purple),var(--deep));padding:14px;display:flex;flex-direction:column;justify-content:flex-end;}
+.app-preview.social .t{font-family:var(--disp);color:var(--white);font-size:12px;text-transform:uppercase;line-height:1.3;}
+
+.footnote{font-size:12.5px;color:var(--muted);margin-top:36px;padding:16px 18px;background:var(--light-gray);border-radius:var(--radius-sm);border-left:3px solid var(--wm-red);}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--wm-black);color:var(--wm-offwhite);font-family:var(--wm-font);font-size:13px;font-weight:600;padding:10px 18px;border-radius:100px;
+  opacity:0;pointer-events:none;transition:all .2s ease;z-index:50;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media print{
+  .sidebar{position:static;height:auto;}
+  section{break-inside:avoid;padding:32px;}
+}
+@media (max-width:1100px){
+  .sidebar{display:none;}
+  section{padding:48px 24px;}
+  .hero-grid,.dataviz-row,.layout-cols{grid-template-columns:1fr;}
+  .swatch-grid,.principle-grid,.comp-grid,.icon-grid,.app-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="agency-tag"><span class="rule"></span><span>Watermelon Branding</span></div>
+    <div class="logo-row">
+      <img class="logo-mark" src="assets/emara-logo.png" alt="Emara Logistics mark">
+      <div class="logo-word">emara</div>
+    </div>
+    <div class="logo-sub">LOGISTICS</div>
+
+    <div class="dls-title">Design Language System</div>
+    <span class="dls-version">v 1.0</span>
+
+    <ul class="nav-list">
+      <li><a href="#foundation"><span class="n">01</span>Foundation</a></li>
+      <li><a href="#colors"><span class="n">02</span>Colors</a></li>
+      <li><a href="#typography"><span class="n">03</span>Typography</a></li>
+      <li><a href="#layout"><span class="n">04</span>Layout System</a></li>
+      <li><a href="#components"><span class="n">05</span>Components</a></li>
+      <li><a href="#icons"><span class="n">06</span>Iconography</a></li>
+      <li><a href="#imagery"><span class="n">07</span>Imagery</a></li>
+      <li><a href="#dataviz"><span class="n">08</span>Data Visualization</a></li>
+      <li><a href="#motion"><span class="n">09</span>Motion</a></li>
+      <li><a href="#applications"><span class="n">10</span>Applications</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <strong>Moving What Matters.</strong><br>Delivering Excellence.
+    </div>
+    <div class="agency-credit">Prepared by <b>Watermelon Branding</b><br>watermelonbranding.in</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- 01 FOUNDATION -->
+    <section id="foundation">
+      <div class="eyebrow"><span class="dot"></span>01 · Foundation</div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-headline">Delivering <span class="accent">Beyond</span><br>Boundaries<span class="dot-accent">.</span></h1>
+          <p class="hero-desc">Emara Logistics connects businesses to opportunities across the world with intelligent solutions, reliable networks, and a commitment to excellence.</p>
+          <div class="principle-grid">
+            <div class="principle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>
+              <h4>Reliable</h4><p>Trust is delivered in every promise.</p>
+            </div>
+            <div class="principle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M9.5 10.5L5.5 7M14.5 10.5l4-3.5M9.5 13.5l-4 3.5M14.5 13.5l4 3.5"/></svg>
+              <h4>Connected</h4><p>Strong network. Seamless flow.</p>
+            </div>
+            <div class="principle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 11-14h-7l0-6z"/></svg>
+              <h4>Efficient</h4><p>Smart solutions for a faster tomorrow.</p>
+            </div>
+            <div class="principle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5L12 2z"/></svg>
+              <h4>Excellence</h4><p>Committed to the highest standard.</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/emara-logo.png" alt="Emara Logistics mark" style="width:52%;height:auto;object-fit:contain;">
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 COLORS -->
+    <section id="colors">
+      <div class="eyebrow"><span class="dot"></span>02 · Colors</div>
+      <h2 class="section-title">Palette</h2>
+      <div class="swatch-grid">
+        <div class="swatch" data-hex="#6A1FAD"><div class="chip" style="background:#6A1FAD"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Primary Purple</div><div class="hex">#6A1FAD</div></div></div>
+        <div class="swatch" data-hex="#350F65"><div class="chip" style="background:#350F65"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Deep Purple</div><div class="hex">#350F65</div></div></div>
+        <div class="swatch" data-hex="#FBDE04"><div class="chip" style="background:#FBDE04"><span class="copy-hint" style="color:#350F65">copy</span></div><div class="meta"><div class="name">Accent Yellow</div><div class="hex">#FBDE04</div></div></div>
+        <div class="swatch" data-hex="#F5F6F8"><div class="chip" style="background:#F5F6F8;border-bottom:1px solid #E7E3ED"><span class="copy-hint" style="color:#726C7D">copy</span></div><div class="meta"><div class="name">Light Gray</div><div class="hex">#F5F6F8</div></div></div>
+        <div class="swatch" data-hex="#FFFFFF"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #E7E3ED"><span class="copy-hint" style="color:#726C7D">copy</span></div><div class="meta"><div class="name">White</div><div class="hex">#FFFFFF</div></div></div>
+        <div class="swatch" data-hex="#1A1A1A"><div class="chip" style="background:#1A1A1A"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Dark Gray</div><div class="hex">#1A1A1A</div></div></div>
+      </div>
+      <div class="usage-bar">
+        <span style="width:55%;background:#6A1FAD"></span>
+        <span style="width:20%;background:#350F65"></span>
+        <span style="width:12%;background:#FBDE04"></span>
+        <span style="width:8%;background:#F5F6F8;border-right:1px solid #E7E3ED"></span>
+        <span style="width:5%;background:#1A1A1A"></span>
+      </div>
+      <div class="usage-labels">
+        <div><b>55%</b> Primary Purple</div>
+        <div><b>20%</b> Deep Purple</div>
+        <div><b>12%</b> Accent Yellow</div>
+        <div><b>8%</b> Light Gray / White</div>
+        <div><b>5%</b> Dark Gray</div>
+      </div>
+      <div class="semantic-grid">
+        <div class="semantic"><span class="dot" style="background:#1F9D64"></span>Success · #1F9D64</div>
+        <div class="semantic"><span class="dot" style="background:#C97B2E"></span>Warning · #C97B2E</div>
+        <div class="semantic"><span class="dot" style="background:#C33A3A"></span>Error · #C33A3A</div>
+        <div class="semantic"><span class="dot" style="background:#2E5C9E"></span>Info · #2E5C9E</div>
+      </div>
+    </section>
+
+    <!-- 03 TYPOGRAPHY -->
+    <section id="typography">
+      <div class="eyebrow"><span class="dot"></span>03 · Typography</div>
+      <h2 class="section-title">Type System</h2>
+      <div class="type-showcase">
+        <div class="type-card disp"><div class="big">Aa</div><h5>Prosto One</h5><p>Display &amp; headings. Bold, geometric, confident — used for H1–H4, buttons, wordmark.</p></div>
+        <div class="type-card body"><div class="big">Aa</div><h5>DM Sans</h5><p>Body &amp; UI text. Clean and highly legible across dashboards, forms, and documents.</p></div>
+      </div>
+      <table class="scale">
+        <thead><tr><th>Style</th><th>Typeface</th><th>Weight</th><th>Size / Line</th><th style="width:40%">Sample</th></tr></thead>
+        <tbody>
+          <tr><td>H1</td><td>Prosto One</td><td>Regular</td><td class="spec">64px / 72px</td><td class="sample" style="font-size:32px">Aa Emara</td></tr>
+          <tr><td>H2</td><td>Prosto One</td><td>Regular</td><td class="spec">48px / 56px</td><td class="sample" style="font-size:26px">Aa Emara</td></tr>
+          <tr><td>H3</td><td>Prosto One</td><td>Regular</td><td class="spec">32px / 40px</td><td class="sample" style="font-size:20px">Aa Emara</td></tr>
+          <tr><td>H4</td><td>DM Sans</td><td>Medium</td><td class="spec">20px / 28px</td><td style="font-family:var(--body);font-weight:500;font-size:18px">Aa Emara</td></tr>
+          <tr><td>Body</td><td>DM Sans</td><td>Regular</td><td class="spec">16px / 26px</td><td style="font-family:var(--body);font-size:16px">Delivering beyond boundaries.</td></tr>
+          <tr><td>Small</td><td>DM Sans</td><td>Regular</td><td class="spec">14px / 22px</td><td style="font-family:var(--body);font-size:14px;color:var(--muted)">Tracking ID · caption text</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 04 LAYOUT -->
+    <section id="layout">
+      <div class="eyebrow"><span class="dot"></span>04 · Layout System</div>
+      <h2 class="section-title">Grid &amp; Spacing</h2>
+      <div class="layout-cols">
+        <div>
+          <h5 style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 18px">Container Widths</h5>
+          <div class="container-row"><span class="label">XL</span><div class="track"><span style="width:100%"></span></div><span class="px">1440px</span></div>
+          <div class="container-row"><span class="label">LG</span><div class="track"><span style="width:83%"></span></div><span class="px">1200px</span></div>
+          <div class="container-row"><span class="label">MD</span><div class="track"><span style="width:66%"></span></div><span class="px">960px</span></div>
+          <div class="container-row"><span class="label">SM</span><div class="track"><span style="width:50%"></span></div><span class="px">720px</span></div>
+          <div class="spacing-row">
+            <div class="spacing-item"><div class="bar" style="height:4px"></div>4</div>
+            <div class="spacing-item"><div class="bar" style="height:8px"></div>8</div>
+            <div class="spacing-item"><div class="bar" style="height:16px"></div>16</div>
+            <div class="spacing-item"><div class="bar" style="height:24px"></div>24</div>
+            <div class="spacing-item"><div class="bar" style="height:32px"></div>32</div>
+            <div class="spacing-item"><div class="bar" style="height:48px"></div>48</div>
+            <div class="spacing-item"><div class="bar" style="height:64px"></div>64</div>
+          </div>
+        </div>
+        <div>
+          <h5 style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 18px">12-Column Grid · 24px gutter</h5>
+          <div class="grid-demo">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 COMPONENTS -->
+    <section id="components">
+      <div class="eyebrow"><span class="dot"></span>05 · Components</div>
+      <h2 class="section-title">UI Kit</h2>
+      <div class="comp-grid">
+        <div class="comp-block">
+          <h5>Buttons</h5>
+          <div class="btn-stack">
+            <button class="btn btn-primary">Primary Button →</button>
+            <button class="btn btn-secondary">Secondary Button →</button>
+            <button class="btn btn-ghost">Ghost Button →</button>
+            <button class="btn btn-text">Text Button →</button>
+          </div>
+          <h5 style="margin-top:28px">Status Badges</h5>
+          <div class="badge-stack">
+            <span class="badge transit"><span class="dot" style="background:#2E5C9E"></span>In Transit</span>
+            <span class="badge delivered"><span class="dot" style="background:#1F9D64"></span>Delivered</span>
+            <span class="badge delayed"><span class="dot" style="background:#C97B2E"></span>Delayed</span>
+            <span class="badge pending"><span class="dot" style="background:#726C7D"></span>Pending</span>
+            <span class="badge cancelled"><span class="dot" style="background:#C33A3A"></span>Cancelled</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h5>Card</h5>
+          <div class="card-demo">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 11-14h-7l0-6z"/></svg></div>
+            <h4>Smart Solutions</h4>
+            <p>Technology-driven logistics solutions designed to simplify complex supply chains.</p>
+            <span class="link">Learn More →</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h5>Input Fields</h5>
+          <div class="field"><label>Label</label><input type="text" placeholder="Enter text here"></div>
+          <div class="field"><label>Select Option</label><select><option>Choose an option</option></select></div>
+          <div class="field error"><label>Tracking ID</label><input type="text" value="EM-2201X"><div class="helper">Format must be EM-####</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 ICONS -->
+    <section id="icons">
+      <div class="eyebrow"><span class="dot"></span>06 · Iconography</div>
+      <h2 class="section-title">Icon Set</h2>
+      <p class="lede" style="margin-bottom:28px">24px grid · 1.6px stroke · rounded caps &amp; joins · Primary Purple on transparent.</p>
+      <div class="icon-grid">
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>package</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 8h11v8H2zM13 11h4l4 3v2h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span>truck</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M3 12l18-8-8 18-2-8-8-2z"/></svg><span>air</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M3 15l2 4h14l2-4M5 15l1-6h12l1 6M9 9V5h6v4"/></svg><span>sea</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg><span>location</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg><span>warehouse</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>schedule</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 2l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-4z"/></svg><span>secure</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="11" rx="2"/><path d="M18 10h2l2 3v5h-4"/><circle cx="8" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span>fleet</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg><span>global</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H8l-4 4z"/><path d="M8 10h8M8 7h8"/></svg><span>support</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/><path d="M15 3v5h5M9 13h6M9 17h6"/></svg><span>document</span></div>
+      </div>
+    </section>
+
+    <!-- 07 IMAGERY -->
+    <section id="imagery">
+      <div class="eyebrow"><span class="dot"></span>07 · Imagery Style</div>
+      <h2 class="section-title">Visual Direction</h2>
+      <div class="imagery-hero"><span>Moving what matters.</span></div>
+      <div class="imagery-strip">
+        <div class="tile" style="background:linear-gradient(135deg,#350F65,#6A1FAD)"><svg viewBox="0 0 24 24" fill="none" stroke="#FBDE04" stroke-width="1.4" style="top:30%;left:28%"><path d="M2 8h11v8H2zM13 11h4l4 3v2h-8z"/></svg></div>
+        <div class="tile" style="background:linear-gradient(135deg,#6A1FAD,#8B3FD1)"><svg viewBox="0 0 24 24" fill="none" stroke="#FBDE04" stroke-width="1.4" style="top:30%;left:28%"><path d="M3 12l18-8-8 18-2-8-8-2z"/></svg></div>
+        <div class="tile" style="background:linear-gradient(135deg,#350F65,#1A1A1A)"><svg viewBox="0 0 24 24" fill="none" stroke="#FBDE04" stroke-width="1.4" style="top:30%;left:28%"><path d="M3 15l2 4h14l2-4M5 15l1-6h12l1 6M9 9V5h6v4"/></svg></div>
+      </div>
+      <div class="dos-donts">
+        <div class="col do"><h5>Do</h5><ul>
+          <li>Wide, low-angle shots of ports, highways, and terminals</li>
+          <li>Cool purple duotone grading with a warm yellow highlight</li>
+          <li>Subtle motion blur to convey speed and momentum</li>
+        </ul></div>
+        <div class="col dont"><h5>Don't</h5><ul>
+          <li>Busy, cluttered stock photography</li>
+          <li>Full-color, unfiltered photography</li>
+          <li>Static, front-on product shots</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- 08 DATA VIZ -->
+    <section id="dataviz">
+      <div class="eyebrow"><span class="dot"></span>08 · Data Visualization</div>
+      <h2 class="section-title">Charts</h2>
+      <div class="dataviz-row">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 42 42" width="200" height="200">
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#E7E3ED" stroke-width="6"></circle>
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#6A1FAD" stroke-width="6" stroke-dasharray="42 58" stroke-dashoffset="25" transform="rotate(-90 21 21)"></circle>
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#350F65" stroke-width="6" stroke-dasharray="28 72" stroke-dashoffset="-17" transform="rotate(-90 21 21)"></circle>
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#FBDE04" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-45" transform="rotate(-90 21 21)"></circle>
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#C9C4D2" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-65" transform="rotate(-90 21 21)"></circle>
+          </svg>
+          <div class="center"><div class="num">24,680</div><div class="lbl">Total Shipments</div></div>
+        </div>
+        <div class="legend">
+          <div class="legend-row"><span class="sw" style="background:#6A1FAD"></span>By Air<span class="val">42%</span></div>
+          <div class="legend-row"><span class="sw" style="background:#350F65"></span>By Sea<span class="val">28%</span></div>
+          <div class="legend-row"><span class="sw" style="background:#FBDE04"></span>By Road<span class="val">20%</span></div>
+          <div class="legend-row"><span class="sw" style="background:#C9C4D2"></span>Other<span class="val">10%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 MOTION -->
+    <section id="motion">
+      <div class="eyebrow"><span class="dot"></span>09 · Motion Principles</div>
+      <h2 class="section-title">Interaction &amp; Motion</h2>
+      <div class="motion-grid">
+        <div class="motion-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-6 6 6 9 0s6-6 9 0"/></svg><h4>Smooth &amp; Purposeful</h4><p>Transitions should feel smooth and intentional, never abrupt.</p></div>
+        <div class="motion-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="12" rx="2"/><path d="M8 9V6a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-3"/></svg><h4>Elevate with Depth</h4><p>Use subtle motion and shadow to guide attention and hierarchy.</p></div>
+        <div class="motion-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 11-14h-7l0-6z"/></svg><h4>Consistent &amp; Fast</h4><p>Keep interactions consistent with quick, clear feedback.</p></div>
+      </div>
+    </section>
+
+    <!-- 10 APPLICATIONS -->
+    <section id="applications">
+      <div class="eyebrow"><span class="dot"></span>10 · Applications</div>
+      <h2 class="section-title">In Practice</h2>
+      <div class="app-grid">
+        <div class="app-card">
+          <div class="app-preview website">
+            <div class="t">Delivering<br>Beyond<br>Boundaries.</div>
+            <span class="btn-mini">Get Started</span>
+          </div>
+          <div class="cap">Website</div>
+        </div>
+        <div class="app-card">
+          <div class="app-preview mobile">
+            <div style="font-size:9px;font-weight:700;margin-bottom:8px">Shipment Tracking</div>
+            <div class="bar"><span class="d"></span>In Transit — Dubai, UAE</div>
+            <div class="bar"><span class="d" style="background:#1F9D64"></span>Departed — Mumbai</div>
+          </div>
+          <div class="cap">Mobile App</div>
+        </div>
+        <div class="app-card">
+          <div class="app-preview dashboard">
+            <div class="stat">24,680</div><div class="stat-lbl">Total Shipments</div>
+            <svg viewBox="0 0 100 30" fill="none" stroke="#6A1FAD" stroke-width="2"><polyline points="0,25 15,15 30,20 45,8 60,14 75,4 100,10"/></svg>
+          </div>
+          <div class="cap">Dashboard</div>
+        </div>
+        <div class="app-card">
+          <div class="app-preview document">
+            <div style="font-size:9px;font-weight:700;margin-bottom:10px">Emara Logistics</div>
+            <div class="line"></div><div class="line"></div><div class="line short"></div>
+            <div class="line" style="margin-top:14px"></div><div class="line short"></div>
+          </div>
+          <div class="cap">Document</div>
+        </div>
+        <div class="app-card">
+          <div class="app-preview social">
+            <div class="t">Connecting Businesses<br>to Global Opportunities.</div>
+          </div>
+          <div class="cap">Social Media</div>
+        </div>
+      </div>
+      <div class="footnote">This document defines the visual foundations of the Emara Logistics brand for web and product use. Apply these tokens consistently across all client-facing surfaces. Final logo artwork to be supplied as vector (SVG) for production use.</div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+  // scrollspy
+  const links = document.querySelectorAll('.nav-list a');
+  const sections = [...links].map(l => document.querySelector(l.getAttribute('href')));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = '#' + e.target.id;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => s && io.observe(s));
+
+  // copy hex
+  document.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', async () => {
+      const hex = sw.getAttribute('data-hex');
+      try { await navigator.clipboard.writeText(hex); } catch (e) {}
+      const toast = document.getElementById('toast');
+      toast.textContent = hex + ' copied';
+      toast.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toast.classList.remove('show'), 1400);
+    });
+  });
+</script>
+
+</body>
+</html>
