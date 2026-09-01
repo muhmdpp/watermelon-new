@@ -8,9 +8,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Prosto+One&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap');
 
 :root{
-  --purple:#6A1FAD;
-  --deep:#350F65;
-  --yellow:#FBDE04;
+  --purple:#07228D;
+  --deep:#041145;
+  --yellow:#00F87D;
   --white:#FFFFFF;
   --light-gray:#F5F6F8;
   --dark-gray:#1A1A1A;
@@ -67,7 +67,7 @@ a{color:inherit;}
 .agency-tag{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
 .agency-tag img{height:16px;width:auto;display:block;}
 .agency-tag span{font-family:var(--wm-font);font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#999;padding-left:9px;border-left:1px solid var(--wm-line);}
-.logo-mark{width:44px;height:44px;flex-shrink:0;}
+.logo-mark{width:44px;height:44px;flex-shrink:0;border-radius:10px;object-fit:cover;}
 .logo-row{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
 .logo-word{font-family:var(--disp);font-size:20px;line-height:1;letter-spacing:.5px;}
 .logo-sub{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:2.5px;color:var(--purple);margin-left:56px;margin-top:2px;margin-bottom:28px;}
@@ -102,7 +102,7 @@ p.lede{font-size:17px;line-height:1.7;color:var(--muted);max-width:640px;}
 /* ---- Foundation ---- */
 #foundation{padding-top:64px;background:var(--light-gray);}
 .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
-.hero-headline{font-family:var(--disp);font-size:54px;line-height:1.12;margin:0 0 20px;text-transform:uppercase;}
+.hero-headline{font-family:var(--disp);font-size:54px;line-height:1.12;margin:0 0 20px;}
 .hero-headline .accent{color:var(--purple);}
 .hero-headline .dot-accent{color:var(--yellow);}
 .hero-desc{font-size:16px;line-height:1.75;color:var(--muted);max-width:480px;margin-bottom:36px;}
@@ -114,7 +114,7 @@ p.lede{font-size:17px;line-height:1.7;color:var(--muted);max-width:640px;}
 .hero-visual{
   position:relative;aspect-ratio:1/1.05;border-radius:var(--radius-lg);overflow:hidden;
   background:
-    radial-gradient(circle at 30% 20%, rgba(251,222,4,.35), transparent 45%),
+    radial-gradient(circle at 30% 20%, rgba(0,248,125,.3), transparent 45%),
     linear-gradient(150deg,var(--purple), var(--deep) 70%);
   display:flex;align-items:center;justify-content:center;
 }
@@ -209,7 +209,7 @@ table.scale tr:last-child td{border-bottom:none;}
 /* ---- Imagery ---- */
 .imagery-hero{
   border-radius:var(--radius-lg);overflow:hidden;position:relative;height:220px;margin-bottom:20px;
-  background:linear-gradient(120deg,var(--deep) 0%,var(--purple) 55%, #8B3FD1 100%);
+  background:linear-gradient(120deg,var(--deep) 0%,var(--purple) 55%, #1450C4 100%);
   display:flex;align-items:flex-end;padding:28px;
 }
 .imagery-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(60deg, rgba(255,255,255,.05) 0 2px, transparent 2px 40px);}
@@ -345,7 +345,7 @@ table.scale tr:last-child td{border-bottom:none;}
           </div>
         </div>
         <div class="hero-visual">
-          <img src="/assets/dls/emara/assets/emara-logo.png" alt="Emara Logistics mark" style="width:52%;height:auto;object-fit:contain;">
+          <img src="/assets/dls/emara/assets/emara-logo.png" alt="Emara Logistics mark" style="width:100%;height:100%;object-fit:cover;">
         </div>
       </div>
     </section>
@@ -355,24 +355,24 @@ table.scale tr:last-child td{border-bottom:none;}
       <div class="eyebrow"><span class="dot"></span>02 · Colors</div>
       <h2 class="section-title">Palette</h2>
       <div class="swatch-grid">
-        <div class="swatch" data-hex="#6A1FAD"><div class="chip" style="background:#6A1FAD"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Primary Purple</div><div class="hex">#6A1FAD</div></div></div>
-        <div class="swatch" data-hex="#350F65"><div class="chip" style="background:#350F65"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Deep Purple</div><div class="hex">#350F65</div></div></div>
-        <div class="swatch" data-hex="#FBDE04"><div class="chip" style="background:#FBDE04"><span class="copy-hint" style="color:#350F65">copy</span></div><div class="meta"><div class="name">Accent Yellow</div><div class="hex">#FBDE04</div></div></div>
+        <div class="swatch" data-hex="#07228D"><div class="chip" style="background:#07228D"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Primary Navy</div><div class="hex">#07228D</div></div></div>
+        <div class="swatch" data-hex="#041145"><div class="chip" style="background:#041145"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Deep Navy</div><div class="hex">#041145</div></div></div>
+        <div class="swatch" data-hex="#00F87D"><div class="chip" style="background:#00F87D"><span class="copy-hint" style="color:#041145">copy</span></div><div class="meta"><div class="name">Accent Green</div><div class="hex">#00F87D</div></div></div>
         <div class="swatch" data-hex="#F5F6F8"><div class="chip" style="background:#F5F6F8;border-bottom:1px solid #E7E3ED"><span class="copy-hint" style="color:#726C7D">copy</span></div><div class="meta"><div class="name">Light Gray</div><div class="hex">#F5F6F8</div></div></div>
         <div class="swatch" data-hex="#FFFFFF"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #E7E3ED"><span class="copy-hint" style="color:#726C7D">copy</span></div><div class="meta"><div class="name">White</div><div class="hex">#FFFFFF</div></div></div>
         <div class="swatch" data-hex="#1A1A1A"><div class="chip" style="background:#1A1A1A"><span class="copy-hint">copy</span></div><div class="meta"><div class="name">Dark Gray</div><div class="hex">#1A1A1A</div></div></div>
       </div>
       <div class="usage-bar">
-        <span style="width:55%;background:#6A1FAD"></span>
-        <span style="width:20%;background:#350F65"></span>
-        <span style="width:12%;background:#FBDE04"></span>
+        <span style="width:55%;background:#07228D"></span>
+        <span style="width:20%;background:#041145"></span>
+        <span style="width:12%;background:#00F87D"></span>
         <span style="width:8%;background:#F5F6F8;border-right:1px solid #E7E3ED"></span>
         <span style="width:5%;background:#1A1A1A"></span>
       </div>
       <div class="usage-labels">
-        <div><b>55%</b> Primary Purple</div>
-        <div><b>20%</b> Deep Purple</div>
-        <div><b>12%</b> Accent Yellow</div>
+        <div><b>55%</b> Primary Navy</div>
+        <div><b>20%</b> Deep Navy</div>
+        <div><b>12%</b> Accent Green</div>
         <div><b>8%</b> Light Gray / White</div>
         <div><b>5%</b> Dark Gray</div>
       </div>
@@ -479,7 +479,7 @@ table.scale tr:last-child td{border-bottom:none;}
     <section id="icons">
       <div class="eyebrow"><span class="dot"></span>06 · Iconography</div>
       <h2 class="section-title">Icon Set</h2>
-      <p class="lede" style="margin-bottom:28px">24px grid · 1.6px stroke · rounded caps &amp; joins · Primary Purple on transparent.</p>
+      <p class="lede" style="margin-bottom:28px">24px grid · 1.6px stroke · rounded caps &amp; joins · Primary Navy on transparent.</p>
       <div class="icon-grid">
         <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>package</span></div>
         <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 8h11v8H2zM13 11h4l4 3v2h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span>truck</span></div>
@@ -502,14 +502,14 @@ table.scale tr:last-child td{border-bottom:none;}
       <h2 class="section-title">Visual Direction</h2>
       <div class="imagery-hero"><span>Moving what matters.</span></div>
       <div class="imagery-strip">
-        <div class="tile" style="background:linear-gradient(135deg,#350F65,#6A1FAD)"><svg viewBox="0 0 24 24" fill="none" stroke="#FBDE04" stroke-width="1.4" style="top:30%;left:28%"><path d="M2 8h11v8H2zM13 11h4l4 3v2h-8z"/></svg></div>
-        <div class="tile" style="background:linear-gradient(135deg,#6A1FAD,#8B3FD1)"><svg viewBox="0 0 24 24" fill="none" stroke="#FBDE04" stroke-width="1.4" style="top:30%;left:28%"><path d="M3 12l18-8-8 18-2-8-8-2z"/></svg></div>
-        <div class="tile" style="background:linear-gradient(135deg,#350F65,#1A1A1A)"><svg viewBox="0 0 24 24" fill="none" stroke="#FBDE04" stroke-width="1.4" style="top:30%;left:28%"><path d="M3 15l2 4h14l2-4M5 15l1-6h12l1 6M9 9V5h6v4"/></svg></div>
+        <div class="tile" style="background:linear-gradient(135deg,#041145,#07228D)"><svg viewBox="0 0 24 24" fill="none" stroke="#00F87D" stroke-width="1.4" style="top:30%;left:28%"><path d="M2 8h11v8H2zM13 11h4l4 3v2h-8z"/></svg></div>
+        <div class="tile" style="background:linear-gradient(135deg,#07228D,#1450C4)"><svg viewBox="0 0 24 24" fill="none" stroke="#00F87D" stroke-width="1.4" style="top:30%;left:28%"><path d="M3 12l18-8-8 18-2-8-8-2z"/></svg></div>
+        <div class="tile" style="background:linear-gradient(135deg,#041145,#1A1A1A)"><svg viewBox="0 0 24 24" fill="none" stroke="#00F87D" stroke-width="1.4" style="top:30%;left:28%"><path d="M3 15l2 4h14l2-4M5 15l1-6h12l1 6M9 9V5h6v4"/></svg></div>
       </div>
       <div class="dos-donts">
         <div class="col do"><h5>Do</h5><ul>
           <li>Wide, low-angle shots of ports, highways, and terminals</li>
-          <li>Cool purple duotone grading with a warm yellow highlight</li>
+          <li>Cool navy duotone grading with a bright green highlight</li>
           <li>Subtle motion blur to convey speed and momentum</li>
         </ul></div>
         <div class="col dont"><h5>Don't</h5><ul>
@@ -528,17 +528,17 @@ table.scale tr:last-child td{border-bottom:none;}
         <div class="donut-wrap">
           <svg viewBox="0 0 42 42" width="200" height="200">
             <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#E7E3ED" stroke-width="6"></circle>
-            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#6A1FAD" stroke-width="6" stroke-dasharray="42 58" stroke-dashoffset="25" transform="rotate(-90 21 21)"></circle>
-            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#350F65" stroke-width="6" stroke-dasharray="28 72" stroke-dashoffset="-17" transform="rotate(-90 21 21)"></circle>
-            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#FBDE04" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-45" transform="rotate(-90 21 21)"></circle>
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#07228D" stroke-width="6" stroke-dasharray="42 58" stroke-dashoffset="25" transform="rotate(-90 21 21)"></circle>
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#041145" stroke-width="6" stroke-dasharray="28 72" stroke-dashoffset="-17" transform="rotate(-90 21 21)"></circle>
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#00F87D" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-45" transform="rotate(-90 21 21)"></circle>
             <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#C9C4D2" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-65" transform="rotate(-90 21 21)"></circle>
           </svg>
           <div class="center"><div class="num">24,680</div><div class="lbl">Total Shipments</div></div>
         </div>
         <div class="legend">
-          <div class="legend-row"><span class="sw" style="background:#6A1FAD"></span>By Air<span class="val">42%</span></div>
-          <div class="legend-row"><span class="sw" style="background:#350F65"></span>By Sea<span class="val">28%</span></div>
-          <div class="legend-row"><span class="sw" style="background:#FBDE04"></span>By Road<span class="val">20%</span></div>
+          <div class="legend-row"><span class="sw" style="background:#07228D"></span>By Air<span class="val">42%</span></div>
+          <div class="legend-row"><span class="sw" style="background:#041145"></span>By Sea<span class="val">28%</span></div>
+          <div class="legend-row"><span class="sw" style="background:#00F87D"></span>By Road<span class="val">20%</span></div>
           <div class="legend-row"><span class="sw" style="background:#C9C4D2"></span>Other<span class="val">10%</span></div>
         </div>
       </div>
@@ -578,7 +578,7 @@ table.scale tr:last-child td{border-bottom:none;}
         <div class="app-card">
           <div class="app-preview dashboard">
             <div class="stat">24,680</div><div class="stat-lbl">Total Shipments</div>
-            <svg viewBox="0 0 100 30" fill="none" stroke="#6A1FAD" stroke-width="2"><polyline points="0,25 15,15 30,20 45,8 60,14 75,4 100,10"/></svg>
+            <svg viewBox="0 0 100 30" fill="none" stroke="#07228D" stroke-width="2"><polyline points="0,25 15,15 30,20 45,8 60,14 75,4 100,10"/></svg>
           </div>
           <div class="cap">Dashboard</div>
         </div>
