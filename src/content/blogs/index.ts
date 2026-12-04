@@ -1,3 +1,5 @@
+import { newPosts } from './newPosts'
+
 export interface ContentBlock {
   type: 'h2' | 'h3' | 'paragraph' | 'bulletList' | 'quote' | 'callout'
   text?: string
@@ -34,7 +36,7 @@ export interface BlogPost {
   relatedServices: RelatedService[]
 }
 
-export const blogPosts: BlogPost[] = [
+const originalPosts: BlogPost[] = [
   {
     id: '01',
     slug: 'tech-startup-brand-architecture-conversions',
@@ -352,3 +354,6 @@ export const blogPosts: BlogPost[] = [
     ]
   }
 ]
+
+// Newest posts first
+export const blogPosts: BlogPost[] = [...newPosts, ...originalPosts]
