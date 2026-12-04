@@ -1,4 +1,4 @@
-import { Compass, PenTool, BookOpen, Globe, TrendingUp, Layers } from 'lucide-react'
+import { StrategyIcon, IdentityIcon, PrintIcon, WebIcon, GrowthIcon, SystemIcon } from './ServiceIcons'
 import './ServicesDark.css'
 
 // Same WhatsApp number the contact form uses
@@ -10,17 +10,17 @@ const whatsappLink = (service: string) =>
   )}`
 
 const SERVICES = [
-  { title: 'Brand Strategy', icon: Compass, color: '#8AFF24',
+  { title: 'Brand Strategy', icon: StrategyIcon, color: '#1E8FFF',
     text: 'The strategic foundation: positioning, naming and voice that set you up to lead your market.' },
-  { title: 'Logo & Identity', icon: PenTool, color: '#C9FF96',
+  { title: 'Logo & Identity', icon: IdentityIcon, color: '#8AFF24',
     text: 'Distinctive marks and complete identity systems that scale from a favicon to a billboard.' },
-  { title: 'Print & Editorial', icon: BookOpen, color: '#FFFFFF',
+  { title: 'Print & Editorial', icon: PrintIcon, color: '#FFC531',
     text: 'Brochures, annual reports and itineraries designed to be read, kept and remembered.' },
-  { title: 'Web Experiences', icon: Globe, color: '#8AFF24',
+  { title: 'Web Experiences', icon: WebIcon, color: '#8B5CF6',
     text: 'High-performance websites and digital products built around frictionless journeys.' },
-  { title: 'Digital Marketing & Social', icon: TrendingUp, color: '#C9FF96',
+  { title: 'Digital Marketing & Social', icon: GrowthIcon, color: '#14B87A',
     text: 'Data-driven campaigns, social growth and conversion funnels that move real numbers.' },
-  { title: 'Design Systems', icon: Layers, color: '#FFFFFF',
+  { title: 'Design Systems', icon: SystemIcon, color: '#FF5A36',
     text: 'Guidelines and component libraries that keep every touchpoint consistent as you grow.' },
 ]
 
@@ -41,9 +41,9 @@ export default function ServicesDark() {
             rel="noreferrer"
             className="svc-card"
             aria-label={`${title}: start a project on WhatsApp`}
-            style={{ '--tilt': `${[-2, 1.5, -1, 2, -1.5, 1][i]}deg` } as React.CSSProperties}
+            style={{ '--tilt': `${[-2, 1.5, -1, 2, -1.5, 1][i]}deg`, '--accent': color } as React.CSSProperties}
           >
-            <span className="svc-card__icon" style={{ color }}><Icon size={30} strokeWidth={2.2} /></span>
+            <span className="svc-card__icon"><Icon color={color} size={60} /></span>
             <h3 className="svc-card__title">{title}</h3>
             <p className="svc-card__text">{text}</p>
             <span className="svc-card__link">Start a project on WhatsApp →</span>
