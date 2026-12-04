@@ -1,6 +1,13 @@
-import { Link } from 'react-router-dom'
 import { Compass, PenTool, BookOpen, Globe, TrendingUp, Layers } from 'lucide-react'
 import './ServicesDark.css'
+
+// Same WhatsApp number the contact form uses
+const WHATSAPP_NUMBER = '916282021848'
+
+const whatsappLink = (service: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hi Watermelon! I'm interested in ${service}. Can we talk about a project?`
+  )}`
 
 const SERVICES = [
   { title: 'Brand Strategy', icon: Compass, color: '#8AFF24',
@@ -27,12 +34,20 @@ export default function ServicesDark() {
 
       <div className="svc__grid">
         {SERVICES.map(({ title, icon: Icon, color, text }, i) => (
-          <article key={title} className="svc-card" style={{ '--tilt': `${[-2, 1.5, -1, 2, -1.5, 1][i]}deg` } as React.CSSProperties}>
+          <a
+            key={title}
+            href={whatsappLink(title)}
+            target="_blank"
+            rel="noreferrer"
+            className="svc-card"
+            aria-label={`${title}: start a project on WhatsApp`}
+            style={{ '--tilt': `${[-2, 1.5, -1, 2, -1.5, 1][i]}deg` } as React.CSSProperties}
+          >
             <span className="svc-card__icon" style={{ color }}><Icon size={30} strokeWidth={2.2} /></span>
             <h3 className="svc-card__title">{title}</h3>
             <p className="svc-card__text">{text}</p>
-            <Link to="/#contact" className="svc-card__link">Start a project →</Link>
-          </article>
+            <span className="svc-card__link">Start a project on WhatsApp →</span>
+          </a>
         ))}
       </div>
     </section>
