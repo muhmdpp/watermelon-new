@@ -6,9 +6,6 @@ const logoModules = import.meta.glob<string>(
   { query: '?url', import: 'default', eager: true }
 )
 
-// Logos that are white/very light and vanish on a white tile
-const LIGHT_LOGOS = ['emara', 'govt', 'asli-malabari', 'fm', 'rb-logo']
-
 const LOGOS = Object.entries(logoModules).map(([path, src]) => {
   const file = path.split('/').pop() || ''
   const base = file.replace(/\.[^/.]+$/, '')
@@ -19,27 +16,32 @@ const LOGOS = Object.entries(logoModules).map(([path, src]) => {
   }
 })
 
+// Split the logos across rows that drift in alternating directions
+const ROW_COUNT = 3
+const ROWS = Array.from({ length: ROW_COUNT }, (_, r) => LOGOS.filter((_, i) => i % ROW_COUNT === r))
+
 export default function BrandWall() {
   return (
     <section className="brands" aria-labelledby="brands-title">
-      <header className="brands__head">
-        <span className="wm-eyebrow">The brands in the room</span>
-        <h2 id="brands-title" className="brands__title">
-          Trusted by founders,<br />governments and growing teams.
-        </h2>
-      </header>
+      <h2 id="brands-title" className="brands__title">The brands in the room</h2>
 
-      <ul className="brands__grid">
-        {LOGOS.map((l, i) => (
-          <li
-            key={l.base}
-            className={`brands__tile${LIGHT_LOGOS.includes(l.base) ? ' brands__tile--dark' : ''}`}
-            style={{ '--d': `${(i % 6) * 60}ms` } as React.CSSProperties}
-          >
-            <img src={l.src} alt={l.name} loading="lazy" />
-          </li>
+      <div className="brands__rows">
+        {ROWS.map((row, r) => (
+          <div key={r} className={`brands__row${r % 2 ? ' brands__row--reverse' : ''}`}>
+            {/* Two copies so the loop is seamless; the second is hidden from screen readers */}
+            {[0, 1].map((copy) => (
+              <ul key={copy} className="brands__track" aria-hidden={copy === 1}>
+                {/* each row repeats twice so it is wider than any screen */}
+                {[...row, ...row].map((l, i) => (
+                  <li key={`${l.base}-${i}`} className="brands__item">
+                    <img src={l.src} alt={copy === 0 && i < row.length ? l.name : ''} loading="lazy" />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   )
 }
