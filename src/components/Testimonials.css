@@ -50,7 +50,7 @@
 
 .testimonial-img-wrapper.is-active {
   filter: grayscale(0%);
-  border-color: var(--wm-red);
+  border-color: var(--wm-accent);
   opacity: 1;
   transform: scale(1.05);
   box-shadow: 0 15px 35px rgba(0,0,0,0.12);
@@ -142,7 +142,7 @@
 }
 
 .testimonial-card__stars {
-  color: var(--wm-red);
+  color: var(--wm-accent);
   font-size: 20px;
   display: flex;
   gap: 4px;
@@ -212,7 +212,7 @@
   .testimonial-img-wrapper.is-active {
     opacity: 1;
     filter: grayscale(0%);
-    border-color: var(--wm-red);
+    border-color: var(--wm-accent);
     transform: scale(1.08);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   }

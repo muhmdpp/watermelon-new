@@ -24,7 +24,7 @@
   display: inline-block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--wm-red);
+  color: var(--wm-accent);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 1rem;
@@ -204,7 +204,7 @@
 .works-page__card-id {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--wm-red);
+  color: var(--wm-accent);
   font-family: monospace;
 }
 
@@ -256,7 +256,7 @@
 }
 
 .works-page__card:hover .works-page__card-link {
-  color: var(--wm-red);
+  color: var(--wm-accent);
 }
 
 /* Responsive */

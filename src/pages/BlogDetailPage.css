@@ -194,7 +194,7 @@
 .blog-detail__callout {
   background: #f8f9fa;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  border-left: 4px solid var(--wm-red, #ff3b30);
+  border-left: 4px solid var(--wm-accent);
   border-radius: 8px;
   padding: 24px;
   margin: 36px 0;
@@ -216,7 +216,7 @@
   gap: 6px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--wm-red, #ff3b30);
+  color: var(--wm-accent);
   text-decoration: none;
   transition: opacity 0.2s ease;
 }

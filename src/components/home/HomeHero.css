@@ -1,0 +1,197 @@
+.home-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px var(--container-padding) 36px;
+  background: var(--wm-white);
+  overflow: hidden;
+}
+
+.home-hero__title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(54px, 10.4vw, 176px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--wm-black);
+  margin: 0 auto;
+  width: min(100%, 1400px);
+}
+
+.home-hero__line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  animation: homeHeroLine 1s var(--ease-out) both;
+}
+
+.home-hero__line--1 { padding-left: 14%; animation-delay: 0.05s; }
+.home-hero__line--2 { padding-left: 4%;  animation-delay: 0.15s; }
+.home-hero__line--3 { padding-left: 22%; animation-delay: 0.25s; }
+
+@keyframes homeHeroLine {
+  from { opacity: 0; transform: translateY(0.4em); }
+  to   { opacity: 1; transform: none; }
+}
+
+.home-hero__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.home-hero__sticker {
+  width: 0.42em;
+  height: auto;
+  align-self: flex-start;
+  margin-top: 0.06em;
+  animation: homeHeroSpin 10s linear infinite;
+}
+
+@keyframes homeHeroSpin {
+  to { transform: rotate(360deg); }
+}
+
+.home-hero__dot {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.05em;
+  border-radius: 0.04em;
+  background: var(--wm-lime);
+}
+
+/* Inline media pill that later grows to fill the screen */
+.home-hero__media {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  width: 2.3em;
+  height: 0.82em;
+  border-radius: 0.14em;
+  overflow: hidden;
+  background: var(--wm-gray-100);
+  box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.08);
+  will-change: transform;
+}
+
+.home-hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.6s ease, transform 1.8s ease;
+}
+
+.home-hero__media img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Bottom row */
+.home-hero__foot {
+  position: absolute;
+  z-index: 2;
+  left: var(--container-padding);
+  right: var(--container-padding);
+  bottom: 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  animation: homeHeroLine 1s 0.4s var(--ease-out) both;
+}
+
+.home-hero__intro {
+  max-width: 330px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--wm-gray-700);
+}
+
+.home-hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wm-black);
+}
+
+.home-hero__scroll svg {
+  animation: homeHeroBob 1.6s ease-in-out infinite;
+}
+
+@keyframes homeHeroBob {
+  50% { transform: translateY(4px); }
+}
+
+/* Caption that appears once the media fills the screen */
+.home-hero__reveal {
+  position: absolute;
+  z-index: 4;
+  left: var(--container-padding);
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.home-hero__reveal span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wm-lime);
+}
+
+.home-hero__reveal strong {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .home-hero__line--1 { padding-left: 0; }
+  .home-hero__line--2 { padding-left: 0; }
+  .home-hero__line--3 { padding-left: 0; }
+
+  .home-hero__title {
+    font-size: clamp(48px, 15vw, 96px);
+  }
+
+  .home-hero__media {
+    width: 1.7em;
+  }
+
+  .home-hero__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__line,
+  .home-hero__foot,
+  .home-hero__sticker,
+  .home-hero__scroll svg {
+    animation: none;
+  }
+}

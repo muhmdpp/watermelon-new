@@ -5,13 +5,14 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import Navbar from '../components/Navbar'
-import Hero from '../components/Hero'
-import Works from '../components/Works'
-import Marquee from '../components/Marquee'
-import About from '../components/About'
-import Services from '../components/Services'
-import Testimonials from '../components/Testimonials'
-import Journal from '../components/Journal'
+import HomeHero from '../components/home/HomeHero'
+import StatsPinned from '../components/home/StatsPinned'
+import Story from '../components/home/Story'
+import WorkStack from '../components/home/WorkStack'
+import BrandWall from '../components/home/BrandWall'
+import ServicesDark from '../components/home/ServicesDark'
+import Voices from '../components/home/Voices'
+import JournalDark from '../components/home/JournalDark'
 import FAQ from '../components/FAQ'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
@@ -60,16 +61,16 @@ export default function HomePage() {
   return (
     <main>
       <Navbar />
-      <Hero />
-      <Works />
-      <Marquee />
-      <About />
-      <Services />
-      <Testimonials />
-      <Contact />
-      <Journal />
+      <HomeHero />
+      <StatsPinned />
+      <Story />
+      <WorkStack />
+      <BrandWall />
+      <ServicesDark />
+      <Voices />
+      <JournalDark />
       <FAQ />
-      
+      <Contact />
       <Footer />
     </main>
   )

@@ -28,7 +28,7 @@
   display: inline-block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--wm-red);
+  color: var(--wm-accent);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 1rem;
@@ -98,7 +98,7 @@
 }
 
 .faq__item--open .faq__question {
-  color: var(--wm-red);
+  color: var(--wm-accent);
 }
 
 .faq__icon {

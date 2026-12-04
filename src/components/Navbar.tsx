@@ -47,17 +47,18 @@ export default function Navbar() {
           {/* Left — Logo */}
           <Link to="/" className="navbar__logo" aria-label="Watermelon Branding" onClick={closeMobileMenu}>
             <img
-              src="/logo-www26.png"
-              alt="Watermelon Branding"
+              src="/logo-mark.png"
+              alt=""
               className="navbar__logo-img"
             />
+            <span className="navbar__logo-word">watermelon</span>
           </Link>
 
           {/* Center — Nav items */}
           <nav className="navbar__nav" aria-label="Main navigation">
             <ul>
               <li>
-                <Link to="/portfolio" className="navbar__link">Portfolio</Link>
+                <Link to="/portfolio" className="navbar__link">Work</Link>
               </li>
               <li>
                 <Link to="/#services" className="navbar__link">Services</Link>
@@ -101,7 +102,7 @@ export default function Navbar() {
         <div className={`navbar__mobile-menu${mobileMenuOpen ? ' navbar__mobile-menu--open' : ''}`}>
           <ul className="navbar__mobile-links">
             <li>
-              <Link to="/portfolio" className="navbar__mobile-link" onClick={closeMobileMenu}>Portfolio</Link>
+              <Link to="/portfolio" className="navbar__mobile-link" onClick={closeMobileMenu}>Work</Link>
             </li>
             <li>
               <Link to="/#services" className="navbar__mobile-link" onClick={closeMobileMenu}>Services</Link>

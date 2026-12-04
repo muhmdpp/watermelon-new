@@ -199,7 +199,7 @@
 }
 
 .blog-card__title a:hover {
-  color: var(--wm-red, #ff3b30);
+  color: var(--wm-accent);
 }
 
 .blog-card__summary {
@@ -236,5 +236,5 @@
 }
 
 .blog-card__link:hover {
-  color: var(--wm-red, #ff3b30);
+  color: var(--wm-accent);
 }

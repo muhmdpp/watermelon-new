@@ -15,10 +15,11 @@ img, video {
 
 :root {
   /* Brand Colors */
-  --wm-red: #E8272A;
-  --wm-green: #2D5A27;
-  --wm-green-light: #3A7A32;
-  --wm-cream: #F5F0E8;
+  --wm-lime: #8AFF24;        /* primary brand — logo mark */
+  --wm-lime-deep: #74E00E;   /* hover / pressed */
+  --wm-lime-soft: #EEFFDC;   /* tints & washes */
+  --wm-accent: #2F7A00;      /* lime-family accent that stays readable on white */
+  --wm-cream: #F3F5EE;
   --wm-black: #0D0D0D;
   --wm-white: #FFFFFF;
   --wm-off-white: #FAFAF8;
@@ -30,6 +31,7 @@ img, video {
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
 
   /* Spacing */
   --section-padding: clamp(60px, 10vw, 120px);
@@ -105,11 +107,84 @@ body {
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--wm-red);
+  background: var(--wm-lime-deep);
 }
 
 /* Selection */
 ::selection {
-  background: var(--wm-red);
-  color: var(--wm-white);
+  background: var(--wm-lime);
+  color: var(--wm-black);
+}
+
+/* ===========================
+   TYPE — display headings use Bricolage Grotesque site-wide
+   =========================== */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.03em;
+}
+
+/* Small uppercase section label, e.g. "What we've built so far" */
+.wm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wm-gray-700);
+}
+
+.wm-eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wm-lime);
+  box-shadow: 0 0 0 4px rgba(138, 255, 36, 0.22);
+}
+
+/* Pill buttons */
+.wm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 100px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--wm-black);
+  border: 1px solid rgba(13, 13, 13, 0.18);
+  background: transparent;
+  cursor: pointer;
+  transition: gap 0.3s var(--ease-out), background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
+}
+
+.wm-btn:hover {
+  gap: 14px;
+}
+
+.wm-btn--lime {
+  background: var(--wm-lime);
+  border-color: var(--wm-lime);
+}
+
+.wm-btn--lime:hover {
+  background: var(--wm-lime-deep);
+  border-color: var(--wm-lime-deep);
+}
+
+.wm-btn--ghost-light {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.wm-btn--ghost-light:hover {
+  border-color: var(--wm-lime);
+  color: var(--wm-lime);
 }

@@ -62,7 +62,7 @@
 }
 
 .case-study__back-link:hover {
-  color: var(--wm-red);
+  color: var(--wm-accent);
 }
 
 .case-study__id-badge {
@@ -70,7 +70,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--wm-red);
+  color: var(--wm-accent);
   font-family: monospace;
 }
 
@@ -166,9 +166,9 @@
 .case-study__result-num {
   font-size: 0.85rem;
   font-weight: 800;
-  color: var(--wm-red);
+  color: var(--wm-accent);
   font-family: monospace;
-  background-color: rgba(232, 39, 42, 0.08);
+  background-color: rgba(138, 255, 36, 0.08);
   padding: 0.3rem 0.6rem;
   border-radius: 6px;
   flex-shrink: 0;
@@ -206,7 +206,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--wm-red);
+  color: var(--wm-accent);
   margin-bottom: 0.75rem;
 }
 

@@ -26,7 +26,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--wm-red);
+  color: var(--wm-accent);
   margin-bottom: 8px;
 }
 
@@ -48,7 +48,7 @@
 }
 
 .journal__view-all:hover {
-  color: var(--wm-red);
+  color: var(--wm-accent);
 }
 
 /* ---- 4-Column Grid ---- */
@@ -100,7 +100,7 @@
 }
 
 .journal-card__title a:hover {
-  color: var(--wm-red);
+  color: var(--wm-accent);
 }
 
 /* Date Layout */

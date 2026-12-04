@@ -1,135 +1,182 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import AsciiBackground from './AsciiBackground'
 import './Hero.css'
 
-const servicesList = [
-  'Brand Strategists',
-  'Web Architects',
-  'Creative Studio',
-  'Growth Partners',
-  'Digital Creators'
-]
+const HERO_WORD = 'watermelon'
+
+// Client logos shown in the strip under the headline
+const HERO_CLIENTS = ['aislar', 'orama', 'akonia', 'teacheristic', 'matco', 'suyog']
+
+// Letters rise above the horizon to meet the pointer, then sink back.
+const MAX_RISE = 0.34      // how far a letter can rise, in em of the word size
+const REACH = 0.55         // pointer influence radius, in em
+const SINK_ON_SCROLL = 0.35 // how far the word sinks as the hero scrolls away, in em
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const textRef = useRef<HTMLDivElement>(null)
-  const wordsRef = useRef<HTMLSpanElement>(null)
-  
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [animationClass, setAnimationClass] = useState('word-active')
+  const stageRef = useRef<HTMLDivElement>(null)
+  const wordRef = useRef<HTMLHeadingElement>(null)
+  const letterRefs = useRef<HTMLSpanElement[]>([])
+  const sizeRef = useRef(100)
 
-  const currentService = servicesList[currentIndex]
-  const [part1, part2] = currentService.split(' ')
-
-  // Responsive Auto-fit function for headline text
+  // Scale the headline so it always spans the full width of the stage
   useEffect(() => {
-    const container = containerRef.current
-    const text = textRef.current
-    const words = wordsRef.current
+    const stage = stageRef.current
+    const word = wordRef.current
+    if (!stage || !word) return
 
-    if (!container || !text || !words) return
-
-    const fitText = () => {
-      const isMobile = window.innerWidth <= 768
-
-      if (isMobile) {
-        text.style.fontSize = ''
-        words.style.fontSize = '100px'
-        
-        const containerWidth = container.clientWidth
-        const subwordSpans = words.querySelectorAll('.hero__subword')
-        let maxWordWidth = 0
-        
-        subwordSpans.forEach((span) => {
-          const w = span.getBoundingClientRect().width || (span as HTMLElement).scrollWidth
-          if (w > maxWordWidth) maxWordWidth = w
-        })
-
-        if (maxWordWidth > 0) {
-          const scale = containerWidth / maxWordWidth
-          const calculatedFontSize = Math.min(72, Math.max(32, 100 * scale * 0.92))
-          words.style.fontSize = `${calculatedFontSize}px`
-        }
-      } else {
-        words.style.fontSize = ''
-        text.style.fontSize = '100px'
-        
-        const containerWidth = container.clientWidth
-        const textWidth = text.scrollWidth || text.getBoundingClientRect().width
-        
-        if (textWidth > 0) {
-          const scale = containerWidth / textWidth
-          const calculatedFontSize = Math.min(130, Math.max(36, 100 * scale * 0.98))
-          text.style.fontSize = `${calculatedFontSize}px`
-        }
+    const fit = () => {
+      word.style.fontSize = '100px'
+      const w = word.scrollWidth
+      if (w > 0) {
+        const size = (stage.clientWidth / w) * 100
+        sizeRef.current = size
+        word.style.fontSize = `${size}px`
+        // Show only the top of the letters; the client strip "cuts" the rest
+        stage.style.setProperty('--word-size', `${size}px`)
       }
     }
 
-    fitText()
-    window.addEventListener('resize', fitText)
+    fit()
+    document.fonts?.ready.then(fit)
+    const ro = new ResizeObserver(fit)
+    ro.observe(stage)
+    return () => ro.disconnect()
+  }, [])
+
+  // "Surfacing" letters: spring physics driven by pointer, idle wave and scroll
+  useEffect(() => {
+    const hero = heroRef.current
+    const letters = letterRefs.current
+    if (!hero || letters.length === 0) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const n = letters.length
+    const pos = new Float32Array(n)   // 0 = resting, 1 = fully risen
+    const vel = new Float32Array(n)
+    let pointerX: number | null = null
+    let lastActive = -Infinity
+    let raf = 0
+    let visible = true
+    const start = performance.now()
+
+    const setPointer = (clientX: number) => {
+      pointerX = clientX
+      lastActive = performance.now()
+    }
+    const onPointerMove = (e: PointerEvent) => setPointer(e.clientX)
+    const onTouch = (e: TouchEvent) => { if (e.touches[0]) setPointer(e.touches[0].clientX) }
+    const onLeave = () => { pointerX = null }
+
+    hero.addEventListener('pointermove', onPointerMove)
+    hero.addEventListener('pointerleave', onLeave)
+    hero.addEventListener('touchstart', onTouch, { passive: true })
+    hero.addEventListener('touchmove', onTouch, { passive: true })
+    hero.addEventListener('touchend', onLeave)
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !raf) raf = requestAnimationFrame(tick)
+    })
+    io.observe(hero)
+
+    function tick(now: number) {
+      raf = 0
+      if (!visible) return
+
+      const size = sizeRef.current
+      const t = (now - start) / 1000
+      const idle = pointerX === null || now - lastActive > 2500
+      // Entrance: letters surface one by one during the first second
+      const intro = Math.min(1, t / 1.4)
+      const heroRect = hero!.getBoundingClientRect()
+      const scrolled = Math.min(1, Math.max(0, -heroRect.top / heroRect.height))
+
+      for (let i = 0; i < n; i++) {
+        const el = letters[i]
+        let target: number
+        if (!idle && pointerX !== null) {
+          const r = el.getBoundingClientRect()
+          const dx = (pointerX - (r.left + r.width / 2)) / (size * REACH)
+          target = Math.exp(-dx * dx)
+        } else {
+          // Gentle travelling wave while nobody is interacting
+          const w = Math.sin(t * 1.1 - i * 0.55)
+          target = Math.pow(Math.max(0, w), 3) * 0.55
+        }
+        // Staggered intro: each letter pops fully, then settles to its target
+        const introPhase = Math.min(1, Math.max(0, intro * 1.8 - i * 0.08))
+        if (introPhase < 1) target = Math.max(target, Math.sin(introPhase * Math.PI))
+
+        vel[i] += (target - pos[i]) * 0.09
+        vel[i] *= 0.8
+        pos[i] += vel[i]
+
+        const p = Math.max(0, Math.min(1, pos[i]))
+        const y = (-pos[i] * MAX_RISE + scrolled * SINK_ON_SCROLL) * size
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`
+        el.style.setProperty('--p', p.toFixed(3))
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
 
     return () => {
-      window.removeEventListener('resize', fitText)
+      cancelAnimationFrame(raf)
+      io.disconnect()
+      hero.removeEventListener('pointermove', onPointerMove)
+      hero.removeEventListener('pointerleave', onLeave)
+      hero.removeEventListener('touchstart', onTouch)
+      hero.removeEventListener('touchmove', onTouch)
+      hero.removeEventListener('touchend', onLeave)
     }
-  }, [currentIndex])
-
-  // Rotating words interval animation
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setAnimationClass('word-exit')
-
-      setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % servicesList.length)
-        setAnimationClass('word-enter')
-
-        requestAnimationFrame(() => {
-          setTimeout(() => {
-            setAnimationClass('word-active')
-          }, 20)
-        })
-      }, 300)
-    }, 3200)
-
-    return () => clearInterval(timer)
   }, [])
 
   return (
     <section className="hero" ref={heroRef} id="hero">
-      {/* Interactive ASCII matrix background */}
-      <AsciiBackground />
+      <img src="/logo-mark.png" alt="" aria-hidden="true" className="hero__mark-bg" />
 
-      {/* Full-bleed headline with dynamic rotating services */}
-      <div className="hero__text-container" ref={containerRef}>
-        <div className="hero__text" ref={textRef}>
-          <span className="hero__word hero__prefix">We're</span>
-          <span className="hero__rotating-wrap">
-            <span
-              ref={wordsRef}
-              className={`hero__rotating-words ${animationClass}`}
-            >
-              <span className="hero__subword">{part1}</span>
-              {part2 && <span className="hero__subword">{part2}</span>}
-            </span>
-          </span>
-        </div>
+      <div className="hero__top">
+        <span className="hero__eyebrow">
+          <span className="hero__eyebrow-dot" />
+          Branding &amp; design studio
+        </span>
+        <span className="hero__eyebrow hero__eyebrow--right">Designing brands that grow</span>
       </div>
 
-      {/* Bottom row */}
-      <div className="hero__bottom">
-        <div className="hero__bottom-left">
-          <p className="hero__tagline">
-            Strategic branding &amp; design<br />
-            that makes you impossible to ignore.
-          </p>
-        </div>
+      <div className="hero__stage" ref={stageRef}>
+        <h1 className="hero__word" ref={wordRef} aria-label="Watermelon Branding">
+          {HERO_WORD.split('').map((ch, i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className="hero__letter"
+              ref={(el) => { if (el) letterRefs.current[i] = el }}
+            >
+              {ch}
+            </span>
+          ))}
+        </h1>
+      </div>
 
-        <div className="hero__bottom-right">
-          <Link to="/portfolio" className="hero__cta">
-            <span>View Portfolio</span>
+      <div className="hero__clients" aria-label="Selected clients">
+        {HERO_CLIENTS.map((name) => (
+          <img key={name} src={`/brand_logos/${name}.png`} alt={name} className="hero__client" loading="eager" />
+        ))}
+      </div>
+
+      <div className="hero__bottom">
+        <p className="hero__tagline">
+          Strategic branding &amp; design<br />
+          that makes you impossible to ignore.
+        </p>
+
+        <div className="hero__actions">
+          <Link to="/#contact" className="hero__btn hero__btn--primary">Start a project</Link>
+          <Link to="/portfolio" className="hero__btn">
+            <span>View portfolio</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
         </div>
@@ -137,9 +184,3 @@ export default function Hero() {
     </section>
   )
 }
-
-
-
-
-
-

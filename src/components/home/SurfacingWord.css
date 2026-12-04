@@ -1,0 +1,29 @@
+.surfacing {
+  --word-size: 18vw;
+  --rest-color: var(--wm-black);
+  --risen-color: var(--wm-lime);
+  position: relative;
+  width: 100%;
+  /* Only the upper part of the word shows; the bottom is cut by the horizon */
+  height: calc(var(--word-size) * 0.6);
+  clip-path: inset(-100% -10% 0 -10%);
+}
+
+.surfacing__word {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 96;
+  font-size: 100px; /* set by fit() */
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  padding-bottom: 0.06em;
+}
+
+.surfacing__letter {
+  --p: 0;
+  display: inline-block;
+  will-change: transform;
+  color: color-mix(in srgb, var(--risen-color) clamp(0%, (var(--p) - 0.45) * 300%, 100%), var(--rest-color));
+}
