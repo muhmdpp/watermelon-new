@@ -66,7 +66,7 @@ const originalPosts: BlogPost[] = [
       {
         type: 'callout',
         text: 'Looking to elevate your digital presence? Discover how our team builds conversion-focused brand ecosystems:',
-        linkUrl: '/#services',
+        linkUrl: '/services',
         linkText: 'Explore Watermelon Brand Strategy & Identity Services →'
       },
       {
@@ -100,7 +100,7 @@ const originalPosts: BlogPost[] = [
       {
         type: 'callout',
         text: 'See how we helped brands build distinct market identities:',
-        linkUrl: '/works',
+        linkUrl: '/portfolio',
         linkText: 'View Watermelon Selected Portfolio & Case Studies →'
       }
     ],
@@ -115,9 +115,9 @@ const originalPosts: BlogPost[] = [
       }
     ],
     relatedServices: [
-      { name: 'Brand Strategy & Identity', url: '/#services' },
-      { name: 'UI/UX & Digital Product Design', url: '/#services' },
-      { name: 'Portfolio & Case Studies', url: '/works' }
+      { name: 'Brand Strategy & Identity', url: '/services/brand-strategy' },
+      { name: 'UI/UX & Digital Product Design', url: '/services/web-design-and-development#ui-ux-design' },
+      { name: 'Portfolio & Case Studies', url: '/portfolio' }
     ]
   },
   {
@@ -179,7 +179,7 @@ const originalPosts: BlogPost[] = [
       {
         type: 'callout',
         text: 'Explore our tailored design packages and logo systems:',
-        linkUrl: '/#services',
+        linkUrl: '/services',
         linkText: 'View Watermelon Full Service Offerings →'
       }
     ],
@@ -194,8 +194,8 @@ const originalPosts: BlogPost[] = [
       }
     ],
     relatedServices: [
-      { name: 'Logo & Vector System Design', url: '/#services' },
-      { name: 'Brand Guidelines & IP Governance', url: '/#services' },
+      { name: 'Logo & Vector System Design', url: '/services/logo-and-brand-identity' },
+      { name: 'Brand Guidelines & IP Governance', url: '/services/design-systems' },
       { name: 'Direct WhatsApp Consultation (+91 9645682530)', url: 'https://wa.me/919645682530' }
     ]
   },
@@ -228,7 +228,7 @@ const originalPosts: BlogPost[] = [
       {
         type: 'callout',
         text: 'Examine our recent editorial publication projects:',
-        linkUrl: '/works/orama-travel-brochure',
+        linkUrl: '/portfolio/orama-travel-brochure',
         linkText: 'View Orama Holidays Travel Brochure Case Study →'
       },
       {
@@ -258,7 +258,7 @@ const originalPosts: BlogPost[] = [
       {
         type: 'callout',
         text: 'Explore our institutional report publication showcase:',
-        linkUrl: '/works/kerala-audit-report',
+        linkUrl: '/portfolio/kerala-audit-report',
         linkText: 'View Kerala State Audit Dept Annual Report Case Study →'
       }
     ],
@@ -273,9 +273,9 @@ const originalPosts: BlogPost[] = [
       }
     ],
     relatedServices: [
-      { name: 'Brochure & Catalog Design', url: '/#services' },
-      { name: 'Orama Travel Brochure Showcase', url: '/works/orama-travel-brochure' },
-      { name: 'Kerala Audit Annual Report', url: '/works/kerala-audit-report' }
+      { name: 'Brochure & Catalog Design', url: '/services/print-and-editorial-design#brochure-design' },
+      { name: 'Orama Travel Brochure Showcase', url: '/portfolio/orama-travel-brochure' },
+      { name: 'Kerala Audit Annual Report', url: '/portfolio/kerala-audit-report' }
     ]
   },
   {
@@ -348,8 +348,8 @@ const originalPosts: BlogPost[] = [
       }
     ],
     relatedServices: [
-      { name: 'Logo & Monogram Design', url: '/#services' },
-      { name: 'Responsive Brand Systems', url: '/#services' },
+      { name: 'Logo & Monogram Design', url: '/services/logo-and-brand-identity' },
+      { name: 'Responsive Brand Systems', url: '/services/design-systems' },
       { name: 'Contact Watermelon Team', url: '/#contact' }
     ]
   }

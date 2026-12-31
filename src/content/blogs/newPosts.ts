@@ -36,7 +36,7 @@ export const newPosts: BlogPost[] = [
       { question: 'How long does a rebrand take?', answer: 'A brand identity project typically takes 4 to 6 weeks, with rollout time on top depending on how many physical and digital touchpoints need updating.' },
     ],
     relatedServices: [
-      { name: 'Brand Strategy & Identity', url: '/#services' },
+      { name: 'Brand Strategy & Identity', url: '/services/brand-strategy' },
       { name: 'Portfolio & Case Studies', url: '/portfolio' },
     ],
   },
@@ -74,7 +74,7 @@ export const newPosts: BlogPost[] = [
       { question: 'Can you adapt an existing English logo for Arabic?', answer: 'Yes. We design a matching Arabic wordmark that follows the structure and weight of your existing logo, then build lockups and usage rules for both.' },
     ],
     relatedServices: [
-      { name: 'Logo & Identity Design', url: '/#services' },
+      { name: 'Logo & Identity Design', url: '/services/logo-and-brand-identity' },
       { name: 'Contact Watermelon Team', url: '/#contact' },
     ],
   },
@@ -109,8 +109,8 @@ export const newPosts: BlogPost[] = [
       { question: 'What should a restaurant branding package include?', answer: 'Typically a logo system, colour palette, typography, packaging design, menu layouts, signage guidelines and social media templates.' },
     ],
     relatedServices: [
-      { name: 'Logo & Identity Design', url: '/#services' },
-      { name: 'Print & Packaging', url: '/#services' },
+      { name: 'Logo & Identity Design', url: '/services/logo-and-brand-identity' },
+      { name: 'Print & Packaging', url: '/services/print-and-editorial-design' },
     ],
   },
   {
@@ -145,8 +145,8 @@ export const newPosts: BlogPost[] = [
       { question: 'What should brand guidelines include?', answer: 'At minimum: logo usage, colour palette, typography, imagery style, tone of voice and templates for your most common materials.' },
     ],
     relatedServices: [
-      { name: 'Design Systems', url: '/#services' },
-      { name: 'Brand Strategy & Identity', url: '/#services' },
+      { name: 'Design Systems', url: '/services/design-systems' },
+      { name: 'Brand Strategy & Identity', url: '/services/brand-strategy' },
     ],
   },
   {
@@ -181,8 +181,8 @@ export const newPosts: BlogPost[] = [
       { question: 'How many colours should a brand palette have?', answer: 'Most effective palettes have one primary colour, two or three neutrals and one or two accents. More than that becomes hard to apply consistently.' },
     ],
     relatedServices: [
-      { name: 'Brand Strategy & Identity', url: '/#services' },
-      { name: 'Logo & Identity Design', url: '/#services' },
+      { name: 'Brand Strategy & Identity', url: '/services/brand-strategy' },
+      { name: 'Logo & Identity Design', url: '/services/logo-and-brand-identity' },
     ],
   },
 ]

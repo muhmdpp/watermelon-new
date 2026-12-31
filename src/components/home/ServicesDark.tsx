@@ -1,13 +1,7 @@
 import { StrategyIcon, IdentityIcon, PrintIcon, WebIcon, GrowthIcon, SystemIcon } from './BrandIcons'
+import { Link } from 'react-router-dom'
+import { whatsappLink } from '../../data/servicesData'
 import './ServicesDark.css'
-
-// Same WhatsApp number the contact form uses
-const WHATSAPP_NUMBER = '916282021848'
-
-const whatsappLink = (service: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Watermelon! I'm interested in ${service}. Can we talk about a project?`
-  )}`
 
 const SERVICES = [
   { title: 'Brand Strategy', icon: StrategyIcon, color: '#1E8FFF',
@@ -49,6 +43,8 @@ export default function ServicesDark() {
           </a>
         ))}
       </div>
+
+      <Link to="/services" className="svc__all">See everything we do</Link>
     </section>
   )
 }

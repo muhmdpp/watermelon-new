@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { SERVICES } from '../data/servicesData'
 import SurfacingWord from './home/SurfacingWord'
 import './Footer.css'
 
@@ -22,18 +23,14 @@ export default function Footer() {
           <div className="footer__col">
             <span className="footer__label">Explore</span>
             <Link to="/portfolio">Work</Link>
-            <Link to="/#services">Services</Link>
+            <Link to="/services">Services</Link>
             <Link to="/#about">About</Link>
             <Link to="/journal">Journal</Link>
             <Link to="/#contact">Contact</Link>
           </div>
           <div className="footer__col">
             <span className="footer__label">Services</span>
-            <Link to="/#services">Brand Strategy</Link>
-            <Link to="/#services">Logo &amp; Identity</Link>
-            <Link to="/#services">Print &amp; Editorial</Link>
-            <Link to="/#services">Web Experiences</Link>
-            <Link to="/#services">Digital Marketing</Link>
+            {SERVICES.map((s) => <Link key={s.slug} to={`/services/${s.slug}`}>{s.name}</Link>)}
           </div>
           <div className="footer__col">
             <span className="footer__label">Follow</span>

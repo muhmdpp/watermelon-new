@@ -1,5 +1,7 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/works", "destination": "/portfolio", "permanent": true },
+    { "source": "/works/:slug", "destination": "/portfolio/:slug", "permanent": true }
   ]
 }
