@@ -1,5 +1,6 @@
 import { PROJECTS } from './data/projectsData'
 import { SERVICES, everyService, findService, WHATSAPP_NUMBER } from './data/servicesData'
+import { ADDRESS, AREAS, findArea } from './data/areasData'
 import { blogPosts } from './content/blogs'
 
 export const SITE = 'https://www.watermelonbranding.in'
@@ -22,7 +23,7 @@ const short = (text: string, max = 158) =>
   text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[\s,.;:—-]+$/, '')}…`
 
 const organization = {
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': ORG_ID,
   name: NAME,
   url: `${SITE}/`,
@@ -33,6 +34,13 @@ const organization = {
   foundingDate: '2020',
   email: 'hello@watermelonbranding.in',
   telephone: `+${WHATSAPP_NUMBER}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: `${ADDRESS.locality}, ${ADDRESS.district}`,
+    addressRegion: ADDRESS.region,
+    postalCode: ADDRESS.postcode,
+    addressCountry: 'IN',
+  },
   areaServed: ['India', 'United Arab Emirates', 'Qatar', 'Malaysia', 'China'].map((name) => ({ '@type': 'Country', name })),
   knowsAbout: SERVICES.flatMap((s) => s.items.map((i) => i.name)),
   sameAs: [
@@ -66,8 +74,8 @@ export function seoFor(pathname: string): Seo {
   const [, section, slug] = path.split('/')
 
   if (path === '/') {
-    return page('/', `${NAME} | Branding, Logo Design & Web Design Agency`,
-      'Watermelon Branding is a branding agency for logo design, brand identity, brochures, websites and digital marketing, with clients in India, the UAE, Qatar and Malaysia.',
+    return page('/', `${NAME} | Branding & Logo Design Agency in Kerala`,
+      'Watermelon Branding is a branding agency in Kerala, India for logo design, brand identity, brochures, websites and marketing, with clients in the UAE, Qatar and Malaysia.',
       [{ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: NAME, publisher: { '@id': ORG_ID } }])
   }
 
@@ -103,6 +111,19 @@ export function seoFor(pathname: string): Seo {
         },
       },
       faqPage(service.faqs),
+    ])
+  }
+
+  const area = !slug && findArea(section)
+  if (area) {
+    return page(path, area.metaTitle, area.metaDescription, [
+      trail([area.title, path]),
+      {
+        '@type': 'Service', '@id': `${url(path)}#service`, name: area.title, serviceType: 'Branding and logo design',
+        url: url(path), description: area.metaDescription, provider: { '@id': ORG_ID },
+        areaServed: area.places.map((name) => ({ '@type': 'Place', name })),
+      },
+      faqPage(area.faqs),
     ])
   }
 
@@ -149,6 +170,7 @@ export function seoFor(pathname: string): Seo {
 /** Every page that should be saved as readable HTML and listed in the sitemap */
 export const allPaths = () => [
   '/', '/services', ...SERVICES.map((s) => `/services/${s.slug}`),
+  ...AREAS.map((a) => `/${a.slug}`),
   '/portfolio', ...PROJECTS.map((p) => `/portfolio/${p.slug}`),
   '/journal', ...blogPosts.map((p) => `/journal/${p.slug}`),
 ]
@@ -174,12 +196,13 @@ export const jsonLdText = (seo: Seo) =>
 
 /** A plain summary of the business for AI assistants, served at /llms.txt */
 export const llmsText = () => [
-  `# ${NAME}`, '', `> ${organization.description} Founded in 2020. Clients in India, the UAE, Qatar, Malaysia and China.`, '',
+  `# ${NAME}`, '', `> ${organization.description} Founded in 2020 and based in ${ADDRESS.locality}, ${ADDRESS.district}, ${ADDRESS.region}, India. Clients in India, the UAE, Qatar, Malaysia and China.`, '',
   `Contact: ${organization.email}, WhatsApp ${organization.telephone}`, '',
   '## Services', '',
   ...SERVICES.flatMap((s) => [
     `- [${s.title}](${url(`/services/${s.slug}`)}): ${everyService(s).map((i) => i.name).join(', ')}`,
   ]), '',
+  '## Where we work', '', ...AREAS.map((a) => `- [${a.title}](${url(`/${a.slug}`)}): ${a.tagline}`), '',
   '## Selected work', '', ...PROJECTS.map((p) => `- [${p.client}](${url(`/portfolio/${p.slug}`)}): ${p.services.join(', ')}`), '',
   '## Journal', '', ...blogPosts.map((p) => `- [${p.title}](${url(`/journal/${p.slug}`)})`), '',
 ].join('\n')

@@ -9,6 +9,8 @@ import BlogListPage from './pages/BlogListPage'
 import BlogDetailPage from './pages/BlogDetailPage'
 import ServicesPage from './pages/ServicesPage'
 import ServicePage from './pages/ServicePage'
+import AreaPage from './pages/AreaPage'
+import { AREAS } from './data/areasData'
 import NotFoundPage from './pages/NotFoundPage'
 import ScrollToTop from './components/ScrollToTop'
 import PageHead from './components/PageHead'
@@ -28,6 +30,7 @@ export function AppRoutes() {
         <Route path="/portfolio/:slug" element={<PortfolioDetailPage />} />
         <Route path="/works" element={<WorksPage />} />
         <Route path="/works/:slug" element={<PortfolioDetailPage />} />
+        {AREAS.map((a) => <Route key={a.slug} path={`/${a.slug}`} element={<AreaPage area={a} />} />)}
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/journal" element={<BlogListPage />} />

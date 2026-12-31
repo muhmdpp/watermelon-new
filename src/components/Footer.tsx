@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { SERVICES } from '../data/servicesData'
+import { ADDRESS, AREAS } from '../data/areasData'
 import SurfacingWord from './home/SurfacingWord'
 import './Footer.css'
 
@@ -33,6 +34,10 @@ export default function Footer() {
             {SERVICES.map((s) => <Link key={s.slug} to={`/services/${s.slug}`}>{s.name}</Link>)}
           </div>
           <div className="footer__col">
+            <span className="footer__label">Where we work</span>
+            {AREAS.map((a) => <Link key={a.slug} to={`/${a.slug}`}>{a.name}</Link>)}
+          </div>
+          <div className="footer__col">
             <span className="footer__label">Follow</span>
             <a href="https://www.instagram.com/watermlonbranding.in" target="_blank" rel="noreferrer">Instagram</a>
             <a href="https://www.behance.net/watermelonbranding" target="_blank" rel="noreferrer">Behance</a>
@@ -42,7 +47,7 @@ export default function Footer() {
       </div>
 
       <div className="footer__legal">
-        <span>© {new Date().getFullYear()} Watermelon Branding. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} Watermelon Branding, {ADDRESS.locality}, {ADDRESS.district}, {ADDRESS.region} {ADDRESS.postcode}, India</span>
         <span className="footer__legal-links">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>

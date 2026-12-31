@@ -52,7 +52,7 @@
 
 .footer__cols {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, auto);
   gap: 24px;
 }
 
@@ -118,9 +118,13 @@
   .footer__top {
     grid-template-columns: 1fr;
   }
+
+  .footer__cols {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 620px) {
   .footer__cols {
     grid-template-columns: 1fr 1fr;
   }
