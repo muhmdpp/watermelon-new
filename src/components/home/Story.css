@@ -16,7 +16,7 @@
   font-size: clamp(36px, 5.6vw, 92px);
   font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: var(--wm-black);
 }
 

@@ -205,7 +205,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--wm-accent);
-  font-family: monospace;
+  font-family: var(--font-sans);
 }
 
 .works-page__card-year {

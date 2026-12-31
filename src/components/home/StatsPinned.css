@@ -115,7 +115,7 @@
   font-family: var(--font-display);
   font-size: clamp(64px, 8vw, 128px);
   font-weight: 700;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   color: #fff;
   animation: statsPop 0.6s var(--ease-out) both;
 }

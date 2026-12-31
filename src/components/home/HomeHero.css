@@ -20,7 +20,7 @@
   /* also capped by height so three lines clear the bottom row */
   font-size: clamp(54px, min(14.5vw, 23svh), 250px);
   line-height: 0.95;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   color: var(--wm-black);
   margin: 0 auto;
   width: min(100%, 1400px);

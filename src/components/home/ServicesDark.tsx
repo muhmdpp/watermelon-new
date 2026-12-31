@@ -29,7 +29,7 @@ export default function ServicesDark() {
     <section className="svc" id="services">
       <header className="svc__head">
         <span className="wm-eyebrow svc__eyebrow">What we offer</span>
-        <h2 className="svc__title">Everything a brand needs<br />to grow, under one roof.</h2>
+        <h2 className="svc__title">Everything a brand needs <br />to grow, under one roof.</h2>
       </header>
 
       <div className="svc__grid">

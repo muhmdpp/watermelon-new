@@ -13,7 +13,6 @@
   display: inline-block;
   font-family: var(--font-logo);
   font-weight: 700;
-  font-variation-settings: 'opsz' 96;
   font-size: 100px; /* set by fit() */
   line-height: 0.88;
   letter-spacing: -0.035em;
