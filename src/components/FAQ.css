@@ -24,16 +24,6 @@
   height: fit-content;
 }
 
-.faq__label {
-  display: inline-block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--wm-accent);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
 .faq__title {
   font-size: clamp(2.2rem, 4vw, 3.5rem);
   font-weight: 700;
@@ -79,14 +69,6 @@
   font-family: inherit;
   color: var(--wm-black);
   transition: color 0.2s ease;
-}
-
-.faq__number {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--wm-gray-400);
-  font-family: var(--font-sans);
-  min-width: 24px;
 }
 
 .faq__question {
@@ -162,11 +144,6 @@
   .faq__question-btn {
     padding: 1.25rem 0.5rem;
     gap: 1rem;
-  }
-
-  .faq__number {
-    min-width: 18px;
-    font-size: 0.75rem;
   }
 
   .faq__icon {

@@ -22,16 +22,6 @@
   flex-direction: column;
 }
 
-.contact__label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--wm-accent);
-  margin-bottom: 12px;
-}
-
 .contact__heading {
   font-size: clamp(36px, 4.5vw, 64px);
   font-weight: 800;
@@ -65,8 +55,6 @@
 .contact__info-label {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: #888888;
 }
 
@@ -103,8 +91,6 @@
 .contact__field label {
   font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--wm-black);
 }
 

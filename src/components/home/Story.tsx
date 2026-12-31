@@ -30,8 +30,6 @@ export default function Story() {
   return (
     <section className="story" ref={ref} id="about">
       <div className="story__inner">
-        <span className="wm-eyebrow">Our story</span>
-
         <p className="story__big">
           {BIG.split(' ').map((w, i) => (
             <span key={i} className={`w${/remember|trust|choose/.test(w) ? ' w--lime' : ''}`}>{w} </span>

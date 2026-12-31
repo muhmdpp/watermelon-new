@@ -1,4 +1,4 @@
-import { StrategyIcon, IdentityIcon, PrintIcon, WebIcon, GrowthIcon, SystemIcon } from './ServiceIcons'
+import { StrategyIcon, IdentityIcon, PrintIcon, WebIcon, GrowthIcon, SystemIcon } from './BrandIcons'
 import './ServicesDark.css'
 
 // Same WhatsApp number the contact form uses
@@ -28,7 +28,6 @@ export default function ServicesDark() {
   return (
     <section className="svc" id="services">
       <header className="svc__head">
-        <span className="wm-eyebrow svc__eyebrow">What we offer</span>
         <h2 className="svc__title">Everything a brand needs <br />to grow, under one roof.</h2>
       </header>
 

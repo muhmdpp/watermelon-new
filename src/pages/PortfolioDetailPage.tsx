@@ -106,7 +106,7 @@ export default function PortfolioDetailPage() {
 
               {(project.equation || project.equationImg) && (
                 <div className="detail-equation-card">
-                  <span className="detail-equation-label">CONCEPT FORMULA</span>
+                  <span className="detail-equation-label">Concept formula</span>
                   {project.equationImg ? (
                     <img src={project.equationImg} alt="Concept Formula" className="detail-equation-img" />
                   ) : (

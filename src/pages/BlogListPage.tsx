@@ -28,7 +28,6 @@ export default function BlogListPage() {
 
       <header className="blog-list__hero">
         <div className="blog-list__container">
-          <span className="blog-list__label">// Editorial &amp; Tech Journal</span>
           <h1 className="blog-list__title">
             Insights on Design,<br />Tech &amp; Brand Systems.
           </h1>

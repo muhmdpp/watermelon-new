@@ -153,14 +153,6 @@
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 
-.home-hero__reveal span {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--wm-lime);
-}
-
 .home-hero__reveal strong {
   font-family: var(--font-display);
   font-size: clamp(32px, 5vw, 72px);

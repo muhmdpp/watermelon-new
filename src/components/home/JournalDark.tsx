@@ -88,7 +88,6 @@ export default function JournalDark() {
     <section className="jd" id="journal">
       <div className="jd__head">
         <div>
-          <span className="wm-eyebrow jd__eyebrow">Journal</span>
           <h2 className="jd__title">Latest news &amp; insights</h2>
         </div>
         <div className="jd__arrows">

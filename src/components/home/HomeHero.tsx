@@ -111,7 +111,6 @@ export default function HomeHero() {
       </div>
 
       <div className="home-hero__reveal" aria-hidden="true">
-        <span>Selected work</span>
         <strong>Brands we helped grow</strong>
       </div>
     </section>

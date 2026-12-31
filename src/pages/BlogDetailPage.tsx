@@ -134,7 +134,6 @@ export default function BlogDetailPage() {
           {/* AI Overview / FAQ Section */}
           {post.faqs && post.faqs.length > 0 && (
             <div className="blog-detail__faq-block">
-              <span className="blog-detail__section-label">// AI Overview &amp; Key Questions</span>
               <h2 className="blog-detail__faq-heading">Frequently Asked Questions</h2>
 
               <div className="blog-detail__accordion">

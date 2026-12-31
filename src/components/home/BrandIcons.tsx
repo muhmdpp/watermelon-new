@@ -1,4 +1,6 @@
-// Bold, blocky geometric icons for the service cards (64×64, one solid colour each)
+// Watermelon's icon set. Rules: 64×64 grid, solid shapes, no outlines,
+// one colour plus its darker shade (the same colour at 55%).
+// Coloured on black, or black on a coloured card
 
 type IconProps = { color: string; size?: number }
 
@@ -62,5 +64,49 @@ export const SystemIcon = ({ color, size }: IconProps) => (
     <rect fill={color} x="36" y="6" width="22" height="22" opacity="0.55" />
     <rect fill={color} x="6" y="36" width="22" height="22" opacity="0.55" />
     <rect fill={color} x="38" y="38" width="18" height="18" transform="rotate(45 47 47)" />
+  </Svg>
+)
+
+/** Years: a calendar block with one day marked */
+export const YearsIcon = ({ color, size }: IconProps) => (
+  <Svg size={size}>
+    <path fill={color} d="M14 4h8v6h20V4h8v6h8v14H6V10h8z" />
+    <path fill={color} fillRule="evenodd" d="M6 28h52v30H6zm28 8v14h14V36z" opacity="0.55" />
+    <rect fill={color} x="34" y="36" width="14" height="14" />
+  </Svg>
+)
+
+/** Clients: two people side by side */
+export const ClientsIcon = ({ color, size }: IconProps) => (
+  <Svg size={size}>
+    <circle fill={color} cx="22" cy="17" r="11" />
+    <path fill={color} d="M4 58V48a16 16 0 0 1 16-16h4a16 16 0 0 1 16 16v10z" />
+    <circle fill={color} cx="47" cy="23" r="8" opacity="0.55" />
+    <path fill={color} d="M44 58V48a20 20 0 0 0-4-12 14 14 0 0 1 6-1h2a12 12 0 0 1 12 12v11z" opacity="0.55" />
+  </Svg>
+)
+
+/** Projects: finished pieces stacked up */
+export const ProjectsIcon = ({ color, size }: IconProps) => (
+  <Svg size={size}>
+    <path fill={color} d="M32 4l28 15-28 15L4 19z" />
+    <path fill={color} d="M4 28l28 15 28-15v8L32 51 4 36z" opacity="0.55" />
+    <path fill={color} d="M4 41l28 15 28-15v4L32 60 4 45z" />
+  </Svg>
+)
+
+/** Countries: a globe cut into solid slices */
+export const CountriesIcon = ({ color, size }: IconProps) => (
+  <Svg size={size}>
+    <path fill={color} fillRule="evenodd" opacity="0.55" d="M32 4a28 28 0 1 0 0 56 28 28 0 0 0 0-56zM32 4a15 28 0 1 1 0 56 15 28 0 0 1 0-56z" />
+    <path fill={color} d="M21 30a11 24 0 0 1 22 0zM21 34a11 24 0 0 0 22 0z" />
+  </Svg>
+)
+
+/** Rating: a star folded down the middle */
+export const RatingIcon = ({ color, size }: IconProps) => (
+  <Svg size={size}>
+    <path fill={color} d="M32 3v46L14 60l5-21L3 25l21-2z" />
+    <path fill={color} d="M32 3v46l18 11-5-21 16-14-21-2z" opacity="0.55" />
   </Svg>
 )

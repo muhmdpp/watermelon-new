@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { YearsIcon, ClientsIcon, ProjectsIcon, CountriesIcon, RatingIcon } from './BrandIcons'
 import './StatsPinned.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const STATS = [
-  { label: 'Years', value: '06', note: 'Building brands since 2020, one disciplined system at a time.', img: '/office.png' },
-  { label: 'Clients', value: '50+', note: 'Founders and teams who trusted us with their name.', img: '/portfolio/akonia.jpg' },
-  { label: 'Projects', value: '100+', note: 'Identities, brochures, reports and websites shipped.', img: '/portfolio/orama-travel-brochure.jpg' },
-  { label: 'Countries', value: '5+', note: 'Clients across India, the UAE, Qatar, Malaysia and China.', img: '/portfolio/emara.jpg' },
-  { label: 'Rating', value: '4.9★', note: 'What clients say once the work is out in the world.', img: '/portfolio/wonderbee.jpg' },
+  { label: 'Years', value: '06', note: 'We opened in 2020 with one idea: design should earn its place. We have built brands that way ever since, from the first strategy talk to the final file.', icon: YearsIcon, color: '#1E8FFF' },
+  { label: 'Clients', value: '50+', note: 'Restaurants, logistics companies, travel agencies, schools and government departments have all trusted us with what matters most: their name.', icon: ClientsIcon, color: '#8AFF24' },
+  { label: 'Projects', value: '100+', note: 'Logos and full identities, brochures and annual reports, websites and campaigns. Different sizes, different industries, the same care in every one.', icon: ProjectsIcon, color: '#FF5A36' },
+  { label: 'Countries', value: '5+', note: 'Our clients are in India, the UAE, Qatar, Malaysia and China. We design across scripts and cultures, so a brand feels at home wherever it goes.', icon: CountriesIcon, color: '#8B5CF6' },
+  { label: 'Rating', value: '4.9', note: 'The average score from our clients, given once the work is out in the world and doing its job. Of all the numbers here, this one matters most to us.', icon: RatingIcon, color: '#FFC531' },
 ]
 
 export default function StatsPinned() {
@@ -44,8 +45,6 @@ export default function StatsPinned() {
         <span /><span /><span /><span />
       </div>
 
-      <span className="wm-eyebrow stats__eyebrow">What we've built so far</span>
-
       <div className="stats__row">
         <div className="stats__labels">
           {STATS.map((s, i) => (
@@ -56,9 +55,9 @@ export default function StatsPinned() {
         <div className="stats__center">
           <span className="stats__ghost stats__ghost--prev" aria-hidden="true">{prev?.value ?? ''}</span>
 
-          <div className="stats__card">
-            {STATS.map((s, i) => (
-              <img key={s.img} src={s.img} alt="" className={i === active ? 'is-active' : ''} />
+          <div className="stats__card" style={{ background: STATS[active].color }}>
+            {STATS.map(({ label, icon: Icon }, i) => (
+              <span key={label} className={`stats__icon${i === active ? ' is-active' : ''}`}><Icon color="#0D0D0D" /></span>
             ))}
             <span className="stats__value" key={active}>{STATS[active].value}</span>
           </div>

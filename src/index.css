@@ -135,28 +135,6 @@ h1, h2, h3, h4 {
   letter-spacing: -0.03em;
 }
 
-/* Small uppercase section label, e.g. "What we've built so far" */
-.wm-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--wm-gray-700);
-}
-
-.wm-eyebrow::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--wm-lime);
-  box-shadow: 0 0 0 4px rgba(138, 255, 36, 0.22);
-}
-
 /* Pill buttons */
 .wm-btn {
   display: inline-flex;

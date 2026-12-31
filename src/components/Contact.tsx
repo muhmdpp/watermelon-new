@@ -35,7 +35,6 @@ export default function Contact() {
         
         {/* Left Column — Heading & Direct Info */}
         <div className="contact__left">
-          <span className="contact__label">// Get in Touch</span>
           <h2 className="contact__heading">Let's build<br />something great.</h2>
 
           <p className="contact__subtext">
@@ -85,7 +84,7 @@ export default function Contact() {
           ) : (
             <form className="contact__form" onSubmit={handleSubmit}>
               <div className="contact__field">
-                <label htmlFor="name">YOUR NAME</label>
+                <label htmlFor="name">Your name</label>
                 <input 
                   type="text" 
                   id="name" 
@@ -97,7 +96,7 @@ export default function Contact() {
               </div>
 
               <div className="contact__field">
-                <label htmlFor="email">EMAIL ADDRESS</label>
+                <label htmlFor="email">Email address</label>
                 <input 
                   type="email" 
                   id="email" 
@@ -109,7 +108,7 @@ export default function Contact() {
               </div>
 
               <div className="contact__field">
-                <label htmlFor="message">PROJECT DETAILS</label>
+                <label htmlFor="message">Project details</label>
                 <textarea 
                   id="message" 
                   rows={4}
