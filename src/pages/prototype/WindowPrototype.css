@@ -1,0 +1,72 @@
+/* Track length sets how much scrolling the whole move takes */
+.wproto {
+  position: relative;
+  height: 500vh;
+}
+
+.wproto__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #1b1e1c;
+}
+
+.wproto__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wproto__head {
+  position: absolute;
+  inset: 0;
+  padding: 32px var(--container-padding);
+  color: #fff;
+  pointer-events: none;
+}
+
+.wproto__logo {
+  width: 190px;
+  height: auto;
+}
+
+.wproto__head h1 {
+  position: absolute;
+  left: var(--container-padding);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(44px, 6.4vw, 110px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.wproto__lime {
+  position: absolute;
+  inset: 0;
+  background: var(--wm-lime);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Test readout only, not part of the design */
+.wproto__hud {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .wproto__head h1 {
+    top: 120px;
+    transform: none;
+  }
+}
