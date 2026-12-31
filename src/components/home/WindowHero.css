@@ -1,7 +1,18 @@
 /* The height of the track sets how much scrolling the whole move takes */
 .whero {
   position: relative;
+  z-index: 1;
   height: 500vh;
+}
+
+/* The real hero waits behind the last frame */
+.whero-after {
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+.whero--still + .whero-after {
+  margin-top: 0;
 }
 
 .whero--still {
@@ -30,9 +41,19 @@
   object-fit: cover;
 }
 
-/* A pixel taller, so rounding never shows the dark stage under the lime */
+/* A pixel taller, so rounding never shows the dark stage at the end */
 .whero__canvas {
   height: calc(100% + 1px);
+}
+
+/* The live hero on the iMac screen, moved with a matrix as the camera moves */
+.whero__page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Film grain, added here because it would make every frame a much bigger download */
@@ -61,14 +82,14 @@
   pointer-events: none;
 }
 
-.whero__head h1 {
+.whero__head p {
   position: absolute;
   left: var(--container-padding);
   top: 50%;
   transform: translateY(-50%);
   font-size: clamp(44px, 6.4vw, 124px);
   font-weight: 600;
-  line-height: 1;
+  line-height: 0.84;
   letter-spacing: -0.035em;
 }
 
@@ -91,7 +112,7 @@
 }
 
 @media (max-aspect-ratio: 4/5) {
-  .whero__head h1 {
+  .whero__head p {
     top: 17%;
     transform: none;
     font-size: clamp(48px, 14vw, 96px);

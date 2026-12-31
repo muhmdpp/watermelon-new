@@ -5,39 +5,49 @@ import './HomeHero.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Work that cycles inside the inline media pill
+// Work that cycles inside the inline media pill, each with the colour around its edge
 const REEL = [
-  '/portfolio/emara.jpg',
-  '/portfolio/akonia.jpg',
-  '/portfolio/orama-travel-brochure.jpg',
-  '/portfolio/krispi.jpg',
-  '/portfolio/wonderbee.jpg',
-  '/portfolio/asli-malabari.jpg',
+  { src: '/portfolio/emara.jpg', paper: '#101a3f' },
+  { src: '/portfolio/cards/rajab.webp', paper: '#36447a' },
+  { src: '/portfolio/cards/orama-travel-brochure.webp', paper: '#052f6c' },
+  { src: '/portfolio/cards/krispi.webp', paper: '#dc2434' },
+  { src: '/portfolio/cards/wonderbee.webp', paper: '#22386f' },
+  { src: '/portfolio/cards/asli-malabari.webp', paper: '#4d0a0f' },
 ]
 
-export default function HomeHero() {
+// Read from the clock, so both copies of the hero always show the same picture
+const reelFrame = () => Math.floor(Date.now() / 1800) % REEL.length
+
+/** copy: the same hero shown on the iMac in the film. It never pins, and is hidden from screen readers */
+export default function HomeHero({ copy = false }: { copy?: boolean }) {
   const heroRef = useRef<HTMLElement>(null)
   const mediaRef = useRef<HTMLSpanElement>(null)
-  const [frame, setFrame] = useState(0)
+  const [frame, setFrame] = useState(reelFrame)
 
   // Cycle the reel
   useEffect(() => {
-    const id = setInterval(() => setFrame((f) => (f + 1) % REEL.length), 1800)
+    const id = setInterval(() => setFrame(reelFrame()), 100)
     return () => clearInterval(id)
+  }, [])
+
+  // Turn the logo in step with the other copy, so nothing jumps when the film hands over
+  useEffect(() => {
+    heroRef.current?.querySelector('.home-hero__sticker')?.getAnimations().forEach((a) => { a.startTime = 0 })
   }, [])
 
   // Pin the hero and grow the media pill until it fills the screen
   useEffect(() => {
     const hero = heroRef.current
     const media = mediaRef.current
-    if (!hero || !media) return
+    if (!hero || !media || copy) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const ctx = gsap.context(() => {
-      const rel = () => {
+      // Where the pill sits inside the hero
+      const pill = () => {
         const h = hero.getBoundingClientRect()
         const m = media.getBoundingClientRect()
-        return { h, m, cx: m.left - h.left + m.width / 2, cy: m.top - h.top + m.height / 2 }
+        return { h, m, left: m.left - h.left, top: m.top - h.top }
       }
 
       const tl = gsap.timeline({
@@ -57,13 +67,17 @@ export default function HomeHero() {
         ease: 'power1.in',
         duration: 0.5,
       }, 0)
-        .to(media, {
-          x: () => { const r = rel(); return r.h.width / 2 - r.cx },
-          y: () => { const r = rel(); return window.innerHeight / 2 - r.cy },
-          scale: () => {
-            const { m, h } = rel()
-            return Math.max(h.width / m.width, window.innerHeight / m.height) * 1.02
-          },
+        // Grows by real size, not scale, so the picture stays sharp and refits itself to the screen
+        .fromTo('.home-hero__reel', {
+          left: 0,
+          top: 0,
+          width: () => pill().m.width,
+          height: () => pill().m.height,
+        }, {
+          left: () => -pill().left,
+          top: () => -pill().top,
+          width: () => pill().h.width,
+          height: () => pill().h.height,
           borderRadius: 0,
           ease: 'power2.inOut',
           duration: 1,
@@ -72,11 +86,13 @@ export default function HomeHero() {
     }, hero)
 
     return () => ctx.revert()
-  }, [])
+  }, [copy])
+
+  const Title = copy ? 'div' : 'h1'
 
   return (
-    <section className="home-hero" ref={heroRef} id="hero">
-      <h1 className="home-hero__title" aria-label="Fresh to the core.">
+    <section className={`home-hero${copy ? ' home-hero--copy' : ''}`} ref={heroRef} aria-hidden={copy || undefined}>
+      <Title className="home-hero__title" aria-label="Fresh to the core.">
         <span className="home-hero__line home-hero__line--1">
           <span className="home-hero__word">Fresh</span>
           <img src="/logo-mark.png" alt="" className="home-hero__sticker" />
@@ -84,9 +100,13 @@ export default function HomeHero() {
 
         <span className="home-hero__line home-hero__line--2">
           <span className="home-hero__media" ref={mediaRef} aria-hidden="true">
-            {REEL.map((src, i) => (
-              <img key={src} src={src} alt="" className={i === frame ? 'is-active' : ''} />
-            ))}
+            <span className="home-hero__reel">
+              {REEL.map(({ src, paper }, i) => (
+                <span key={src} className={`home-hero__slide${i === frame ? ' is-active' : (i + 1) % REEL.length === frame ? ' is-last' : ''}`} style={{ background: paper }}>
+                  <img src={src} alt="" />
+                </span>
+              ))}
+            </span>
           </span>
           <span className="home-hero__word">to the</span>
         </span>
@@ -96,7 +116,7 @@ export default function HomeHero() {
             core<span className="home-hero__dot" />
           </span>
         </span>
-      </h1>
+      </Title>
 
       <div className="home-hero__foot">
         <p className="home-hero__intro">

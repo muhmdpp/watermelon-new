@@ -292,7 +292,7 @@ box(1.7, .09, .03, .25, .68, -.8, OAK)
 SZ = SCREEN['z']
 box(SCREEN['w'] + .03, SCREEN['h'] + .03, .012, 0, SCREEN['y'], SZ + .0085, BLACK, .005); box(SCREEN['w'] + .034, SCREEN['h'] + .034, .012, 0, SCREEN['y'], SZ + .019, ALU, .006)
 box(.13, .24, .01, 0, .9, SZ + .055, ALU, .004); box(.22, .008, .19, 0, .777, SZ + .03, ALU, .004)
-sheet(SCREEN['w'], SCREEN['h'], 0, SCREEN['y'], SZ, glow('Screen', '#8AFF24', 1.4), math.pi)
+sheet(SCREEN['w'], SCREEN['h'], 0, SCREEN['y'], SZ, glow('Screen', '#FFFFFF', 1.1), math.pi)
 box(.42, .012, .12, -.02, .78, -.73, ALU, .005)
 KEY = plain('Key', '#b9b9b4', .5)
 for r in range(5):
@@ -564,7 +564,7 @@ corners = [V(sx * SCREEN['w'] / 2, SCREEN['y'] + sy * SCREEN['h'] / 2, SCREEN['z
 for name, p in jobs:
     pose(p); bpy.context.view_layer.update()
     path = os.path.join(args.out, name)
-    # Screen corners, so the exact brand lime and logo can be placed on it afterwards
+    # Screen corners, so the site can place the live home hero on it
     q = [world_to_camera_view(scene, co, c) for c in corners]
     facing = co.location.y > -SCREEN['z'] + .01
     json.dump({'p': p, 'screen': [[c.x * W_, (1 - c.y) * H_] for c in q] if facing and all(c.z > .001 for c in q) else None}, open(path + '.json', 'w'))

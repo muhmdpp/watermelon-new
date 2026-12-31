@@ -22,9 +22,9 @@ export default function Navbar({ overScene = false }: { overScene?: boolean }) {
       }
 
       if (overScene) {
-        // The scene turns lime just before it ends, so go back to the solid bar a little early
+        // The iMac page fills the view just before the scene ends, so go back to the solid bar a little early
         const hero = document.getElementById('hero')
-        setClear(Boolean(hero && hero.getBoundingClientRect().bottom > window.innerHeight * 1.5))
+        setClear(Boolean(hero && hero.getBoundingClientRect().bottom > window.innerHeight * 1.25))
       }
 
       lastScrollY.current = currentScrollY

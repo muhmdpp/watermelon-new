@@ -5,7 +5,6 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import Navbar from '../components/Navbar'
-import HomeHero from '../components/home/HomeHero'
 import WindowHero from '../components/home/WindowHero'
 import StatsPinned from '../components/home/StatsPinned'
 import Story from '../components/home/Story'
@@ -18,8 +17,7 @@ import FAQ from '../components/FAQ'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 
-/** windowHero: opens with the rendered window-to-iMac scene instead of the current hero */
-export default function HomePage({ windowHero = false }: { windowHero?: boolean }) {
+export default function HomePage() {
   useEffect(() => {
     // Disable native scroll restoration on refresh/reload
     if ('scrollRestoration' in window.history) {
@@ -51,6 +49,10 @@ export default function HomePage({ windowHero = false }: { windowHero?: boolean 
     // Refresh ScrollTrigger positions after Lenis init to prevent section pinning overlaps
     const timer = setTimeout(() => {
       ScrollTrigger.refresh()
+      // Arriving from another page on a link like /#services: go straight there,
+      // since the refresh above cancels a smooth scroll and the film is long to scroll past
+      const { hash } = window.location
+      if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
     }, 150)
 
     return () => {
@@ -62,8 +64,8 @@ export default function HomePage({ windowHero = false }: { windowHero?: boolean 
 
   return (
     <main>
-      <Navbar overScene={windowHero} />
-      {windowHero ? <WindowHero /> : <HomeHero />}
+      <Navbar overScene />
+      <WindowHero />
       <StatsPinned />
       <Story />
       <WorkStack />
