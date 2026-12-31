@@ -47,11 +47,10 @@ export default function Navbar() {
           {/* Left — Logo */}
           <Link to="/" className="navbar__logo" aria-label="Watermelon Branding" onClick={closeMobileMenu}>
             <img
-              src="/logo-mark.png"
+              src="/logo-full-dark.png"
               alt=""
               className="navbar__logo-img"
             />
-            <span className="navbar__logo-word">watermelon</span>
           </Link>
 
           {/* Center — Nav items */}

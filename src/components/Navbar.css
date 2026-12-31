@@ -51,16 +51,8 @@
   opacity: 0.7;
 }
 
-.navbar__logo-word {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
 .navbar__logo-img {
-  height: 22px;
+  height: 42px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -297,7 +289,7 @@
   }
 
   .navbar__logo-img {
-    height: 28px;
+    height: 36px;
   }
 
   .navbar__toggle {

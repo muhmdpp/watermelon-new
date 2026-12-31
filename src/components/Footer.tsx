@@ -10,6 +10,7 @@ export default function Footer() {
     <footer className="footer" ref={footerRef}>
       <div className="footer__top">
         <div className="footer__connect">
+          <img src="/logo-full-light.png" alt="Watermelon Branding" className="footer__logo" />
           <h2 className="footer__headline">Let’s grow<br />something together.</h2>
           <a href="mailto:hello@watermelonbranding.in" className="footer__email">hello@watermelonbranding.in</a>
           <a href="https://wa.me/916282021848" target="_blank" rel="noreferrer" className="wm-btn wm-btn--lime">
