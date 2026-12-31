@@ -1,3 +1,6 @@
+/* Everything pinned is lvh tall: the screen with a phone's browser bar tucked away.
+   At svh the next section showed underneath as soon as the bar shrank. */
+
 /* The height of the track sets how much scrolling the whole move takes */
 .whero {
   position: relative;
@@ -8,7 +11,7 @@
 /* The real hero waits behind the last frame */
 .whero-after {
   margin-top: -100vh;
-  margin-top: -100svh;
+  margin-top: -100lvh;
 }
 
 .whero--still + .whero-after {
@@ -23,7 +26,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   overflow: hidden;
   background: #131c1c;
 }
@@ -96,7 +99,7 @@
 .whero__skip {
   position: absolute;
   right: var(--container-padding);
-  bottom: 28px;
+  bottom: calc(28px + 100lvh - 100svh); /* clear of the browser bar */
   padding: 8px 0;
   border: 0;
   background: none;

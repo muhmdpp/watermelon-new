@@ -1,6 +1,7 @@
 .home-hero {
   position: relative;
-  height: 100svh;
+  height: 100vh;
+  height: 100lvh; /* same as the film in front of it */
   min-height: 600px;
   display: flex;
   flex-direction: column;
@@ -134,7 +135,7 @@
   z-index: 2;
   left: var(--container-padding);
   right: var(--container-padding);
-  bottom: 32px;
+  bottom: calc(32px + 100lvh - 100svh); /* clear of a phone's browser bar */
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -170,7 +171,7 @@
   position: absolute;
   z-index: 4;
   left: var(--container-padding);
-  bottom: 48px;
+  bottom: calc(48px + 100lvh - 100svh);
   display: flex;
   flex-direction: column;
   gap: 6px;

@@ -126,8 +126,12 @@ export default function WindowHero() {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio, 2)
-      canvas.width = canvas.clientWidth * dpr
-      canvas.height = canvas.clientHeight * dpr
+      const w = Math.round(canvas.clientWidth * dpr)
+      const h = Math.round(canvas.clientHeight * dpr)
+      // A phone's browser bar fires this while scrolling; setting the size again would blank the picture
+      if (canvas.width === w && canvas.height === h) return
+      canvas.width = w
+      canvas.height = h
       drawn = -1
     }
 
