@@ -13,6 +13,16 @@ img, video {
   height: auto;
 }
 
+/* Logo lettering. Uses the copy installed on this computer only: the Qurova demo is
+   personal-use, so its file must not ship with the site. Once licensed for web, put the
+   file in public/fonts/ and add url('/fonts/<file>.woff2') format('woff2') to src.
+   Until then, visitors without the font see the fallback in --font-logo. */
+@font-face {
+  font-family: 'Qurova Logo';
+  src: local('Qurova Bold'), local('Qurova-Bold'), local('Qurova DEMO Bold'), local('QurovaDEMO-Bold');
+  font-weight: 700;
+}
+
 :root {
   /* Brand Colors */
   --wm-lime: #8AFF24;        /* primary brand — logo mark */
@@ -32,6 +42,7 @@ img, video {
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-logo: 'Qurova Logo', 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
 
   /* Spacing */
   --section-padding: clamp(60px, 10vw, 120px);
