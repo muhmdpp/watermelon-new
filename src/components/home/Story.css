@@ -15,7 +15,7 @@
   font-family: var(--font-display);
   font-size: clamp(36px, 5.6vw, 92px);
   font-weight: 600;
-  line-height: 1.02;
+  line-height: 0.95;
   letter-spacing: -0.035em;
   color: var(--wm-black);
 }
@@ -37,14 +37,14 @@
   font-style: italic;
   font-size: clamp(24px, 2.6vw, 38px);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
 .story__body {
   font-size: clamp(15px, 1.2vw, 18px);
-  line-height: 1.7;
+  line-height: 1.4;
   color: var(--wm-gray-700);
 }
 

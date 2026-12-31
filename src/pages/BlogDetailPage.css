@@ -74,14 +74,14 @@
   font-size: clamp(28px, 4vw, 50px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 0.95;
   color: var(--wm-black);
   margin-bottom: 20px;
 }
 
 .blog-detail__lead {
   font-size: clamp(16px, 1.4vw, 20px);
-  line-height: 1.6;
+  line-height: 1.3;
   color: #444;
   margin-bottom: 32px;
 }
@@ -157,7 +157,7 @@
 
 .blog-detail__p {
   font-size: 17px;
-  line-height: 1.75;
+  line-height: 1.4;
   color: #333;
   margin-bottom: 24px;
 }
@@ -172,14 +172,14 @@
 
 .blog-detail__bullets li {
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.3;
   color: #333;
 }
 
 .blog-detail__quote {
   font-size: 20px;
   font-style: italic;
-  line-height: 1.6;
+  line-height: 1.3;
   color: var(--wm-black);
   border-left: 4px solid var(--wm-black);
   padding: 16px 0 16px 24px;
@@ -281,7 +281,7 @@
 .blog-detail__faq-answer {
   padding: 0 24px 20px 24px;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.4;
   color: #444;
 }
 
