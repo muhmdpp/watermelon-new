@@ -141,7 +141,7 @@ export default function Hero() {
           <span className="hero__eyebrow-dot" />
           Branding &amp; design studio
         </span>
-        <span className="hero__eyebrow hero__eyebrow--right">Designing brands that grow</span>
+        <span className="hero__eyebrow hero__eyebrow--right">Fresh to the core.</span>
       </div>
 
       <div className="hero__stage" ref={stageRef}>

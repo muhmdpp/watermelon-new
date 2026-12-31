@@ -76,9 +76,9 @@ export default function HomeHero() {
 
   return (
     <section className="home-hero" ref={heroRef} id="hero">
-      <h1 className="home-hero__title" aria-label="Designing brands that grow">
+      <h1 className="home-hero__title" aria-label="Fresh to the core.">
         <span className="home-hero__line home-hero__line--1">
-          <span className="home-hero__word">Designing</span>
+          <span className="home-hero__word">Fresh</span>
           <img src="/logo-mark.png" alt="" className="home-hero__sticker" />
         </span>
 
@@ -88,12 +88,12 @@ export default function HomeHero() {
               <img key={src} src={src} alt="" className={i === frame ? 'is-active' : ''} />
             ))}
           </span>
-          <span className="home-hero__word">brands</span>
+          <span className="home-hero__word">to the</span>
         </span>
 
         <span className="home-hero__line home-hero__line--3">
           <span className="home-hero__word">
-            that grow<span className="home-hero__dot" />
+            core<span className="home-hero__dot" />
           </span>
         </span>
       </h1>
