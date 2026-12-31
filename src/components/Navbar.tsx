@@ -2,7 +2,9 @@ import { useEffect, useState, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import './Navbar.css'
 
-export default function Navbar() {
+/** overScene: the bar starts clear with white text while the dark window hero is behind it */
+export default function Navbar({ overScene = false }: { overScene?: boolean }) {
+  const [clear, setClear] = useState(overScene)
   const [minimized, setMinimized] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const lastScrollY = useRef(0)
@@ -19,12 +21,18 @@ export default function Navbar() {
         setMinimized(false)
       }
 
+      if (overScene) {
+        // The scene turns lime just before it ends, so go back to the solid bar a little early
+        const hero = document.getElementById('hero')
+        setClear(Boolean(hero && hero.getBoundingClientRect().bottom > window.innerHeight * 1.5))
+      }
+
       lastScrollY.current = currentScrollY
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [overScene])
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -41,13 +49,13 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`navbar${minimized ? ' navbar--minimized' : ''}${mobileMenuOpen ? ' navbar--mobile-open' : ''}`}>
+      <header className={`navbar${minimized ? ' navbar--minimized' : ''}${clear && !mobileMenuOpen ? ' navbar--clear' : ''}${mobileMenuOpen ? ' navbar--mobile-open' : ''}`}>
         <div className="navbar__inner">
 
           {/* Left — Logo */}
           <Link to="/" className="navbar__logo" aria-label="Watermelon Branding" onClick={closeMobileMenu}>
             <img
-              src="/logo-full-dark.png"
+              src={clear && !mobileMenuOpen ? '/logo-full-light.png' : '/logo-full-dark.png'}
               alt=""
               className="navbar__logo-img"
             />

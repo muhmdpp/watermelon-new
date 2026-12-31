@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/home/HomeHero'
+import WindowHero from '../components/home/WindowHero'
 import StatsPinned from '../components/home/StatsPinned'
 import Story from '../components/home/Story'
 import WorkStack from '../components/home/WorkStack'
@@ -17,7 +18,8 @@ import FAQ from '../components/FAQ'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 
-export default function HomePage() {
+/** windowHero: opens with the rendered window-to-iMac scene instead of the current hero */
+export default function HomePage({ windowHero = false }: { windowHero?: boolean }) {
   useEffect(() => {
     // Disable native scroll restoration on refresh/reload
     if ('scrollRestoration' in window.history) {
@@ -60,8 +62,8 @@ export default function HomePage() {
 
   return (
     <main>
-      <Navbar />
-      <HomeHero />
+      <Navbar overScene={windowHero} />
+      {windowHero ? <WindowHero /> : <HomeHero />}
       <StatsPinned />
       <Story />
       <WorkStack />

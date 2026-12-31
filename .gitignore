@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Poly Haven scans, fetched by blender/fetch_assets.py
+blender/assets/
+blender/production.json
+blender/__pycache__/

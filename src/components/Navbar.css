@@ -25,6 +25,17 @@
   transform: none;
 }
 
+.navbar--clear {
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.navbar--clear .navbar__link {
+  color: #fff;
+}
+
 /* Flex layout: logo | nav (centered) | cta */
 .navbar__inner {
   display: flex;
@@ -182,6 +193,15 @@
 
 .navbar__toggle--active .navbar__toggle-bar:nth-child(3) {
   transform: translateY(-8px) rotate(-45deg);
+}
+
+.navbar--clear .navbar__toggle {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: transparent;
+}
+
+.navbar--clear .navbar__toggle-bar {
+  background-color: #fff;
 }
 
 /* ---- Mobile Menu Drawer (hidden by default) ---- */

@@ -25,6 +25,7 @@ function App() {
           <Route path="/works/:slug" element={<PortfolioDetailPage />} />
           <Route path="/journal" element={<BlogListPage />} />
           <Route path="/journal/:slug" element={<BlogDetailPage />} />
+          <Route path="/prototype/room" element={<HomePage windowHero />} />
           <Route path="/prototype/window" element={<Suspense fallback={null}><WindowPrototype /></Suspense>} />
         </Routes>
       </Router>

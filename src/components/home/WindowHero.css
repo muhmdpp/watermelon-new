@@ -1,0 +1,99 @@
+/* The height of the track sets how much scrolling the whole move takes */
+.whero {
+  position: relative;
+  height: 500vh;
+}
+
+.whero--still {
+  height: auto;
+}
+
+.whero__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #131c1c;
+}
+
+.whero--still .whero__stage {
+  position: relative;
+}
+
+.whero__first,
+.whero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A pixel taller, so rounding never shows the dark stage under the lime */
+.whero__canvas {
+  height: calc(100% + 1px);
+}
+
+/* Film grain, added here because it would make every frame a much bigger download */
+.whero__grain {
+  position: absolute;
+  inset: -128px;
+  opacity: 0.16;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  animation: whero-grain 0.6s steps(1) infinite;
+}
+
+@keyframes whero-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-61px, 43px); }
+  40% { transform: translate(52px, -77px); }
+  60% { transform: translate(-90px, -35px); }
+  80% { transform: translate(74px, 88px); }
+}
+
+.whero__head {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  pointer-events: none;
+}
+
+.whero__head h1 {
+  position: absolute;
+  left: var(--container-padding);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(44px, 6.4vw, 124px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.whero__skip {
+  position: absolute;
+  right: var(--container-padding);
+  bottom: 28px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 500 15px/1 var(--font-sans);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.whero__skip[hidden],
+.whero--still .whero__skip {
+  display: none;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .whero__head h1 {
+    top: 17%;
+    transform: none;
+    font-size: clamp(48px, 14vw, 96px);
+  }
+}
