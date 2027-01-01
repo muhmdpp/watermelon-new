@@ -32,6 +32,8 @@ export default function HomePage() {
       smoothWheel: true,
       wheelMultiplier: 0.9,
       touchMultiplier: 1.5,
+      // Hold still while the film loads behind the logo
+      prevent: () => document.documentElement.classList.contains('film-loading'),
     })
 
     lenis.scrollTo(0, { immediate: true })

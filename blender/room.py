@@ -14,7 +14,9 @@ from bpy_extras.object_utils import world_to_camera_view
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', required=True)
 ap.add_argument('--stills', default='')
-ap.add_argument('--frames', type=int, default=0)
+ap.add_argument('--step', type=float, default=0, help='film: most the picture may move between two frames, as a share of its width')
+ap.add_argument('--span', default='0,1', help='film: just this stretch of the move')
+ap.add_argument('--only', default='', help='film: just these frame numbers, for tests')
 ap.add_argument('--start', type=int, default=0)
 ap.add_argument('--end', type=int, default=-1)
 ap.add_argument('--width', type=int, default=1600)
@@ -539,7 +541,7 @@ def pose(p):
     co.location = V(x, y, z); co.rotation_euler = (math.radians(90 + pitch), 0, math.radians(yaw))
     t = min(1, max(0, (p - .08) / .19)); o = .25 + .75 * t * t * (3 - 2 * t)
     for c in curtains: c.scale.x = 1 - o * .68
-    cam.dof.aperture_fstop = (1.6 if port else 1.1) + 1.7 * min(1, max(0, (p - .6) / .2))
+    cam.dof.aperture_fstop = (2.8 if port else 2.4) + .8 * min(1, max(0, (p - .6) / .2))
     if DAY: t = min(1, max(0, (p - .2) / .2)); scene.view_settings.exposure = -.5 + 1.45 * t * t * (3 - 2 * t)  # the eye adjusting to indoors
     cam.dof.focus_distance = focus(p) if p < .82 else SCREEN['z'] - z
     rain.location.z = -((p * 46) % RAINH) + 0; dust.location = (p * .5, p * -.3, p * .22)
@@ -557,16 +559,39 @@ if args.save: bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args.save))
 
 os.makedirs(args.out, exist_ok=True)
 jobs = [(f's_{int(float(p) * 100):03d}', float(p)) for p in args.stills.split(',') if p]
-if args.frames:
-    last = args.frames - 1 if args.end < 0 else args.end
-    jobs += [(f'f_{i:04d}', i / (args.frames - 1)) for i in range(args.start, last + 1)]
+if args.step:
+    # Frames sit close together where the picture moves fast (the turn) and further apart where it is calm
+    def moved(a, b):
+        A, B = ([sample(c, p) for c in range(1, 6)] for p in (a, b))
+        px = .5 / (math.tan(fov / 2) * aspect)  # one radian, as a share of the picture's width
+        turn = math.hypot(math.radians(B[3] - A[3]), math.radians(B[4] - A[4]))
+        return px * (turn + .45 * math.dist(A[:3], B[:3]) / max(.25, focus((a + b) / 2)))
+    P, run, last = [0], 0, 0
+    for i in range(1, 20001):
+        run += moved((i - 1) / 20000, i / 20000)
+        if run >= args.step or i / 20000 - last >= 1 / 130: P.append(i / 20000); run = 0; last = i / 20000
+    if P[-1] < 1: P.append(1)
+    end = len(P) - 1 if args.end < 0 else min(args.end, len(P) - 1)
+    jobs += [(f'f_{i:04d}', P[i]) for i in range(args.start, end + 1) if (not args.only or str(i) in args.only.split(',')) and float(args.span.split(',')[0]) <= P[i] <= float(args.span.split(',')[1])]
+    print('FILM', len(P), 'frames', flush=True)
+    # Keys on every frame, so the camera leaves real motion blur
+    for i, p in enumerate(P):
+        pose(p)
+        for o, paths in ((co, ('location', 'rotation_euler')), *((c, ('scale',)) for c in curtains)):
+            for d in paths: o.keyframe_insert(d, frame=i)
+    for o in (co, *curtains):
+        for k in o.animation_data.action.fcurves:
+            for q in k.keyframe_points: q.interpolation = 'LINEAR'
+    scene.frame_start, scene.frame_end = 0, len(P) - 1
+    r.use_motion_blur = True; r.motion_blur_shutter = .2; r.motion_blur_position = 'CENTER'
 corners = [V(sx * SCREEN['w'] / 2, SCREEN['y'] + sy * SCREEN['h'] / 2, SCREEN['z']) for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1))]  # as seen from the room: TL TR BR BL
 for name, p in jobs:
+    if name[0] == 'f': scene.frame_set(int(name[2:]))
     pose(p); bpy.context.view_layer.update()
     path = os.path.join(args.out, name)
     # Screen corners, so the site can place the live home hero on it
     q = [world_to_camera_view(scene, co, c) for c in corners]
     facing = co.location.y > -SCREEN['z'] + .01
     json.dump({'p': p, 'screen': [[c.x * W_, (1 - c.y) * H_] for c in q] if facing and all(c.z > .001 for c in q) else None}, open(path + '.json', 'w'))
-    if args.frames and os.path.exists(path + '.png'): continue
+    if args.step and os.path.exists(path + '.png'): continue
     r.filepath = path + '.png'; bpy.ops.render.render(write_still=True); print('DONE', name, flush=True)

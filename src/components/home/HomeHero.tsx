@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Work that cycles inside the inline media pill, each with the colour around its edge
 const REEL = [
-  { src: '/portfolio/emara.jpg', paper: '#101a3f' },
+  { src: '/portfolio/cards/emara-reel.webp', paper: '#101a3f' },
   { src: '/portfolio/cards/rajab.webp', paper: '#36447a' },
   { src: '/portfolio/cards/orama-travel-brochure.webp', paper: '#052f6c' },
   { src: '/portfolio/cards/krispi.webp', paper: '#dc2434' },
@@ -95,7 +95,7 @@ export default function HomeHero({ copy = false }: { copy?: boolean }) {
       <Title className="home-hero__title" aria-label="Fresh to the core.">
         <span className="home-hero__line home-hero__line--1">
           <span className="home-hero__word">Fresh</span>
-          <img src="/logo-mark.png" alt="" className="home-hero__sticker" />
+          <img src="/logo-mark-small.webp" alt="" className="home-hero__sticker" />
         </span>
 
         <span className="home-hero__line home-hero__line--2">
@@ -103,7 +103,7 @@ export default function HomeHero({ copy = false }: { copy?: boolean }) {
             <span className="home-hero__reel">
               {REEL.map(({ src, paper }, i) => (
                 <span key={src} className={`home-hero__slide${i === frame ? ' is-active' : (i + 1) % REEL.length === frame ? ' is-last' : ''}`} style={{ background: paper }}>
-                  <img src={src} alt="" />
+                  <img src={src} alt="" decoding="async" />
                 </span>
               ))}
             </span>
