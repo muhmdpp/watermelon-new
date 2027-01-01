@@ -106,7 +106,7 @@ export default function JournalDark() {
             <div className="jd-card__img">
               <img src={post.image} alt="" loading="lazy" draggable={false} />
               <span className="jd-card__tag">{post.category}</span>
-              <img src="/logo-mark.png" alt="" className="jd-card__mark" draggable={false} />
+              <img src="/logo-mark-small.webp" alt="" loading="lazy" className="jd-card__mark" draggable={false} />
             </div>
             <h3 className="jd-card__title">{post.title}</h3>
             <span className="jd-card__meta">

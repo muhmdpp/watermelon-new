@@ -9,11 +9,12 @@ import type { Area } from '../data/areasData'
 import './ServicePage.css'
 
 export default function AreaPage({ area }: { area: Area }) {
-  const { projects } = useDataContext()
+  const { projects, blogPosts } = useDataContext()
   const work = area.work
     .map((w) => projects.find((p) => p.slug === w))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
   const [lead, ...rest] = area.intro
+  const guides = blogPosts.filter((p) => area.guides?.includes(p.slug))
   const chat = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Watermelon! I’d like to talk about a project.')}`
 
   return (
@@ -51,6 +52,21 @@ export default function AreaPage({ area }: { area: Area }) {
           </div>
         </section>
 
+        {area.stories && (
+          <section className="service__more">
+            <h2>What we did for them</h2>
+            {area.stories.map((s) => (
+              <div key={s.slug} className="service-group service-group--reason">
+                <h3>{s.title}</h3>
+                <div>
+                  <p>{s.text}</p>
+                  <Link to={`/portfolio/${s.slug}`}>See the {s.client} project</Link>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
         <section className="service__more">
           <h2>What we help with</h2>
           {area.reasons.map((r) => (
@@ -60,6 +76,18 @@ export default function AreaPage({ area }: { area: Area }) {
             </div>
           ))}
         </section>
+
+        {area.steps && (
+          <section className="service__more">
+            <h2>How a project runs</h2>
+            {area.steps.map((s) => (
+              <div key={s.title} className="service-group service-group--reason">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </section>
+        )}
 
         <section className="service__faqs">
           <h2>Good to know</h2>
@@ -72,6 +100,13 @@ export default function AreaPage({ area }: { area: Area }) {
             ))}
           </div>
         </section>
+
+        {guides.length > 0 && (
+          <section className="service__guides">
+            <h2>Worth reading first</h2>
+            <div>{guides.map((g) => <Link key={g.slug} to={`/journal/${g.slug}`}>{g.title}</Link>)}</div>
+          </section>
+        )}
 
         <nav className="service__others" aria-label="Services">
           {SERVICES.map((s) => (

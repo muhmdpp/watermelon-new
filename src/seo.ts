@@ -19,6 +19,9 @@ export interface Seo {
 
 const url = (path: string) => (path === '/' ? `${SITE}/` : SITE + path)
 
+/** Some articles use a picture from another site */
+const full = (src: string) => (src.startsWith('http') ? src : SITE + src)
+
 const short = (text: string, max = 158) =>
   text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[\s,.;:—-]+$/, '')}…`
 
@@ -153,11 +156,11 @@ export function seoFor(pathname: string): Seo {
   const post = section === 'journal' && blogPosts.find((p) => p.slug === slug)
   if (post) {
     const date = new Date(`${post.day} ${post.monthYear} UTC`)
-    return page(path, `${post.title} | ${NAME}`, short(post.metaDescription), [
+    return page(path, `${post.searchTitle ?? post.title} | ${NAME}`, short(post.metaDescription), [
       trail(['Journal', '/journal'], [post.title, path]),
       {
         '@type': 'BlogPosting', headline: post.title, description: post.metaDescription, url: url(path),
-        image: SITE + post.image, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
+        image: full(post.image), author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
         ...(Number.isNaN(date.getTime()) ? {} : { datePublished: date.toISOString().slice(0, 10) }),
       },
       ...(post.faqs.length ? [faqPage(post.faqs)] : []),
@@ -165,6 +168,12 @@ export function seoFor(pathname: string): Seo {
   }
 
   return page(path, `Page not found | ${NAME}`, 'This page does not exist.', [], { noindex: true })
+}
+
+/** When an article came out, for the sitemap */
+export const dateOf = (path: string) => {
+  const post = blogPosts.find((p) => path === `/journal/${p.slug}`)
+  return post && new Date(`${post.day} ${post.monthYear} UTC`).toISOString().slice(0, 10)
 }
 
 /** Every page that should be saved as readable HTML and listed in the sitemap */
@@ -186,7 +195,7 @@ export function headTags(seo: Seo): { tag: 'meta' | 'link'; attrs: Record<string
     meta('property', 'og:title', seo.title),
     meta('property', 'og:description', seo.description),
     meta('property', 'og:url', url(seo.path)),
-    meta('property', 'og:image', SITE + seo.image),
+    meta('property', 'og:image', full(seo.image)),
     meta('name', 'twitter:card', 'summary_large_image'),
   ]
 }

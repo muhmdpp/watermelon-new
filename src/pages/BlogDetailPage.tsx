@@ -1,10 +1,20 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Clock, User, ChevronDown, MessageSquare } from 'lucide-react'
+import type { BlogPost } from '../content/blogs'
 import { useDataContext } from '../context/DataContext'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { WHATSAPP_NUMBER } from '../data/servicesData'
 import './BlogDetailPage.css'
+
+/** Three more articles: the same subject first, then the ones that follow in the list */
+function nextPosts(post: BlogPost, all: BlogPost[]) {
+  const at = all.findIndex((p) => p.slug === post.slug)
+  const rest = [...all.slice(at + 1), ...all.slice(0, at)]
+  return [...rest.filter((p) => p.category === post.category).slice(0, 1), ...rest]
+    .filter((p, i, list) => list.indexOf(p) === i).slice(0, 3)
+}
 
 export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -149,11 +159,9 @@ export default function BlogDetailPage() {
                       <span>{faq.question}</span>
                       <ChevronDown size={18} className="blog-detail__faq-icon" />
                     </button>
-                    {openFaqIndex === idx && (
-                      <div className="blog-detail__faq-answer">
-                        <p>{faq.answer}</p>
-                      </div>
-                    )}
+                    <div className="blog-detail__faq-answer" hidden={openFaqIndex !== idx}>
+                      <p>{faq.answer}</p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -180,6 +188,11 @@ export default function BlogDetailPage() {
             </div>
           )}
 
+          <nav className="blog-detail__next" aria-label="More articles">
+            <h2>Read next</h2>
+            {nextPosts(post, blogPosts).map((p) => <Link key={p.slug} to={`/journal/${p.slug}`}>{p.title}</Link>)}
+          </nav>
+
           {/* WhatsApp Direct CTA Banner */}
           <div className="blog-detail__cta-card">
             <div className="blog-detail__cta-content">
@@ -188,12 +201,12 @@ export default function BlogDetailPage() {
             </div>
             <div className="blog-detail__cta-action">
               <a
-                href="https://wa.me/919645682530"
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
                 className="blog-detail__whatsapp-btn"
               >
-                <MessageSquare size={18} /> Chat on WhatsApp (+91 9645682530)
+                <MessageSquare size={18} /> Chat on WhatsApp
               </a>
             </div>
           </div>

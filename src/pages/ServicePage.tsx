@@ -17,7 +17,7 @@ const Arrow = () => (
 
 export default function ServicePage() {
   const { slug } = useParams<{ slug: string }>()
-  const { projects } = useDataContext()
+  const { projects, blogPosts } = useDataContext()
   const service = findService(slug)
   if (!service) return <NotFoundPage />
 
@@ -25,6 +25,7 @@ export default function ServicePage() {
     .map((w) => projects.find((p) => p.slug === w))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
   const [lead, ...rest] = service.intro
+  const guides = blogPosts.filter((p) => p.relatedServices.some((r) => r.url.startsWith(`/services/${service.slug}`))).slice(0, 4)
 
   return (
     <>
@@ -106,6 +107,13 @@ export default function ServicePage() {
             ))}
           </div>
         </section>
+
+        {guides.length > 0 && (
+          <section className="service__guides">
+            <h2>Worth reading first</h2>
+            <div>{guides.map((g) => <Link key={g.slug} to={`/journal/${g.slug}`}>{g.title}</Link>)}</div>
+          </section>
+        )}
 
         <nav className="service__others" aria-label="Other services">
           {SERVICES.filter((s) => s.slug !== service.slug).map((s) => (

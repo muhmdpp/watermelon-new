@@ -39,7 +39,7 @@ await save('404.html', '/404')
 
 await writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((r) => `  <url><loc>${site.SITE}${r}</loc></url>`).join('\n')}
+${routes.map((r) => `  <url><loc>${site.SITE}${r}</loc>${site.dateOf(r) ? `<lastmod>${site.dateOf(r)}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `)
 await writeFile(path.join(DIST, 'robots.txt'), `# Search engines and AI assistants are welcome to read everything\nUser-agent: *\nAllow: /\n\nSitemap: ${site.SITE}/sitemap.xml\n`)

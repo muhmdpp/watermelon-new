@@ -5,6 +5,7 @@ export const newPosts: BlogPost[] = [
   {
     id: '09',
     slug: 'rebrand-without-losing-recognition',
+    searchTitle: 'How to Rebrand Without Losing Recognition',
     title: 'How to Rebrand Without Losing the Recognition You Already Earned',
     day: '27',
     monthYear: 'November 2026',
@@ -43,6 +44,7 @@ export const newPosts: BlogPost[] = [
   {
     id: '08',
     slug: 'bilingual-brand-identity-gcc',
+    searchTitle: 'Arabic and English Brand Identity for the GCC',
     title: 'Designing Bilingual Brand Identities for the GCC: Arabic and English in Harmony',
     day: '12',
     monthYear: 'November 2026',
@@ -81,6 +83,7 @@ export const newPosts: BlogPost[] = [
   {
     id: '07',
     slug: 'restaurant-brand-identity-memorable',
+    searchTitle: 'What Makes a Restaurant Brand Memorable',
     title: 'What Makes a Restaurant Brand Memorable (Beyond a Good Logo)',
     day: '22',
     monthYear: 'October 2026',
@@ -152,6 +155,7 @@ export const newPosts: BlogPost[] = [
   {
     id: '05',
     slug: 'choosing-brand-colours-strategy',
+    searchTitle: 'How to Choose Brand Colours',
     title: 'Choosing Brand Colours: Strategy Over Personal Taste',
     day: '10',
     monthYear: 'September 2026',

@@ -23,7 +23,7 @@ export default function Voices() {
           >
             <blockquote className="voice-card__quote">“{t.quote}”</blockquote>
             <figcaption className="voice-card__who">
-              <img src={t.image} alt="" />
+              <img src={t.image} alt="" loading="lazy" />
               <span>
                 <strong>{t.name}</strong>
                 <small>{t.role}</small>

@@ -17,6 +17,11 @@ export interface Area {
   /** Project slugs from projectsData */
   work: string[]
   faqs: { question: string; answer: string }[]
+  /** What we did in a few projects. Keep to facts from projectsData */
+  stories?: { slug: string; client: string; title: string; text: string }[]
+  steps?: { title: string; text: string }[]
+  /** Journal slugs */
+  guides?: string[]
 }
 
 export const ADDRESS = { locality: 'Valayam', district: 'Kozhikode', region: 'Kerala', postcode: '673517' }
@@ -42,9 +47,23 @@ export const AREAS: Area[] = [
       { title: 'Malayalam, English and Arabic', text: 'Lettering and layouts that feel natural in each language, for customers here and in the Gulf.' },
     ],
     work: ['asli-malabari', 'krispi', 'wonderbee'],
+    stories: [
+      { slug: 'asli-malabari', client: 'Asli Malabari', title: 'Malabar food, in Malaysia', text: 'Asli Malabari serves traditional Malabar food to guests in Malaysia. We drew a logo that looks like Kerala at first glance, with the roofline of a traditional house above the name, and designed the menu so dishes are easy to find for people who grew up with them and people who did not.' },
+      { slug: 'krispi', client: 'Krispi', title: 'A fried chicken brand with bite', text: 'Krispi needed to stand out on a busy street and in a delivery app. We cut the letters with sharp angles so the name itself looks crunchy, hid a chicken inside it, and carried the same look onto takeaway boxes, wrapping paper and the shop sign.' },
+      { slug: 'wonderbee', client: 'Wonderbee', title: 'A bee inside the letter മ', text: 'Wonderbee wanted a mark that felt Malayalam and friendly at the same time. After a month of sketches we found it: a small bee sitting inside the letter മ. It works as a full logo and as a single symbol.' },
+    ],
+    steps: [
+      { title: 'Talk', text: 'Message us on WhatsApp or meet us. We ask who your customers are, where they will see your name, and what has to be ready by opening day.' },
+      { title: 'Agree', text: 'You get a list of exactly what will be made, with a price, before any design starts.' },
+      { title: 'Design', text: 'You see the logo where people will really meet it: on a sign, a menu, a box or a phone screen. Then you give your comments and we refine it.' },
+      { title: 'Hand over', text: 'You receive files for your printer and sign maker, and for WhatsApp and Instagram, so you never have to ask for the logo again.' },
+    ],
+    guides: ['restaurant-brand-identity-memorable', 'choosing-brand-colours-strategy', 'rebrand-without-losing-recognition'],
     faqs: [
       { question: 'Where is Watermelon Branding located?', answer: 'Watermelon Branding is in Valayam, Kozhikode district, Kerala 673517. Please message on WhatsApp before you visit so the right person is there to meet you.' },
       { question: 'Do you work with businesses in Vatakara and Nadapuram?', answer: 'Yes. Both are close to us, so we can meet in person. We also work with clients in Kozhikode city and across Kerala.' },
+      { question: 'What should I have ready before we talk?', answer: 'Your business name, what you sell, who buys it and the date you need things by. Photos of your shop or product help. If you already have a logo, send it, even if you plan to change it.' },
+      { question: 'Can you design in Malayalam?', answer: 'Yes. We design logos, menus, signs and brochures in Malayalam, English and Arabic. The Wonderbee logo is built from the Malayalam letter മ.' },
       { question: 'How do I start a project?', answer: 'Send a WhatsApp message to +91 6282021848 with your business name and what you need. We will reply with a few questions, then a clear plan and price.' },
     ],
   },
@@ -68,9 +87,22 @@ export const AREAS: Area[] = [
       { title: 'Travel companies', text: 'Brochures and itineraries on one flexible layout, like the system we made for Orama Holidays.' },
     ],
     work: ['kerala-audit-report', 'cusat', 'wonderbee'],
+    stories: [
+      { slug: 'kerala-audit-report', client: 'Kerala State Audit', title: 'A state audit people can read', text: 'The Kerala State Audit Department’s annual report is full of figures and has to follow official rules. We kept every requirement and gave the pages a clear grid, open space and tidy tables, so a dense official document became one that is comfortable to read.' },
+      { slug: 'cusat', client: 'Anchorage ’26', title: 'A full print set before the fest', text: 'The Department of Ship Technology at CUSAT needed several pieces quickly for its annual fest, Anchorage ’26. We made a sponsorship brochure, an event guide and a formal alumni invitation in one shared maritime style, ready in time for the official release by V.D. Satheesan.' },
+      { slug: 'orama-travel-brochure', client: 'Orama Holidays', title: 'One layout, many destinations', text: 'Orama Holidays sells tours to many places and did not want to start a new brochure each time. We designed one calm layout for itineraries, photos and daily plans, then used the same system across dozens of tour packages.' },
+    ],
+    steps: [
+      { title: 'Understand', text: 'We start with your audience, your competitors and the approvals your organisation needs, so nothing has to be undone later.' },
+      { title: 'Agree', text: 'You get a written list of what will be made, the dates and the price before any design starts.' },
+      { title: 'Design', text: 'One team works on the identity, print and website together. You review real pages and real uses, not only a logo on white.' },
+      { title: 'Deliver', text: 'Print files are checked for the press, web files go to your developer or ours, and a guide shows your staff how to use everything.' },
+    ],
+    guides: ['complete-guide-brochure-design-marketing', 'brand-guidelines-teams-actually-use', 'rebrand-without-losing-recognition'],
     faqs: [
       { question: 'How do I choose a branding agency in Kerala?', answer: 'Look at finished work for businesses like yours, ask who will actually do the design, check that you will own the files, and make sure strategy, design and website can work together. A good agency will also tell you what you do not need.' },
       { question: 'How much does branding cost in Kerala?', answer: 'It depends on what is included. A single logo costs far less than a full identity with packaging, signs and a website. Tell us what you need and we will give you a price before any work begins.' },
+      { question: 'Do you work with government departments and colleges?', answer: 'Yes. Our work includes the annual report of the Kerala State Audit Department and the Anchorage ’26 print set for the Department of Ship Technology at CUSAT.' },
       { question: 'Do you only work with companies in Kozhikode?', answer: 'No. We are based in Kozhikode district and work with clients across Kerala, the rest of India and abroad, by video call and WhatsApp.' },
     ],
   },

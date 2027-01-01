@@ -103,7 +103,7 @@ export default function HomeHero({ copy = false }: { copy?: boolean }) {
             <span className="home-hero__reel">
               {REEL.map(({ src, paper }, i) => (
                 <span key={src} className={`home-hero__slide${i === frame ? ' is-active' : (i + 1) % REEL.length === frame ? ' is-last' : ''}`} style={{ background: paper }}>
-                  <img src={src} alt="" decoding="async" />
+                  <img src={src} alt="" decoding="async" fetchPriority="low" />
                 </span>
               ))}
             </span>

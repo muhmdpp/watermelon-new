@@ -22,6 +22,8 @@ export interface BlogPost {
   id: string
   slug: string
   title: string
+  /** Shorter title for search results, when the full one is too long */
+  searchTitle?: string
   day: string
   monthYear: string
   weekday: string
@@ -40,6 +42,7 @@ const originalPosts: BlogPost[] = [
   {
     id: '01',
     slug: 'tech-startup-brand-architecture-conversions',
+    searchTitle: 'Brand Architecture for Tech Startups',
     title: 'How Modern Brand Architecture & UI Design Drives Tech Startup Conversions',
     day: '14',
     monthYear: 'August 2026',
@@ -123,6 +126,7 @@ const originalPosts: BlogPost[] = [
   {
     id: '02',
     slug: 'ai-graphic-design-vs-human-art-direction',
+    searchTitle: 'AI Graphic Design vs Human Designers',
     title: 'Generative AI in Graphic Design vs Strategic Human Art Direction: Enterprise Guide 2026',
     day: '10',
     monthYear: 'August 2026',
@@ -196,12 +200,13 @@ const originalPosts: BlogPost[] = [
     relatedServices: [
       { name: 'Logo & Vector System Design', url: '/services/logo-and-brand-identity' },
       { name: 'Brand Guidelines & IP Governance', url: '/services/design-systems' },
-      { name: 'Direct WhatsApp Consultation (+91 9645682530)', url: 'https://wa.me/919645682530' }
+      { name: 'Ask us on WhatsApp', url: 'https://wa.me/916282021848' }
     ]
   },
   {
     id: '03',
     slug: 'complete-guide-brochure-design-marketing',
+    searchTitle: 'Brochure Design: The Complete Guide',
     title: 'The Complete Guide to Print & Digital Brochure Design for High-Conversion Marketing',
     day: '05',
     monthYear: 'August 2026',
@@ -281,6 +286,7 @@ const originalPosts: BlogPost[] = [
   {
     id: '04',
     slug: 'minimalist-vector-logo-systems-app-scalability',
+    searchTitle: 'Why Minimalist Logos Scale Best',
     title: 'Why Minimalist Visual Identity & Vector Systems Scale Best Across Multi-Platform Apps',
     day: '28',
     monthYear: 'July 2026',
@@ -333,8 +339,8 @@ const originalPosts: BlogPost[] = [
       {
         type: 'callout',
         text: 'Direct WhatsApp inquiry for logo design & brand architecture:',
-        linkUrl: 'https://wa.me/919645682530',
-        linkText: 'Chat on WhatsApp (+91 9645682530) →'
+        linkUrl: 'https://wa.me/916282021848',
+        linkText: 'Chat on WhatsApp (+91 6282021848) →'
       }
     ],
     faqs: [
