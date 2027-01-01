@@ -82,6 +82,7 @@ body {
   background-color: var(--wm-white);
   color: var(--wm-black);
   overflow-x: hidden;
+  overflow-x: clip; /* hidden can turn body into its own scroller, which stops sticky parts from sticking on iPhones */
   line-height: 1.3;
   /* Improve touch tap behavior on mobile */
   -webkit-tap-highlight-color: transparent;

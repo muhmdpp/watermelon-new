@@ -66,6 +66,7 @@ export default function WindowHero() {
     const page = pageRef.current
     if (!track || !canvas || !stage || !page) return
     const still = (why: unknown) => {
+      track.classList.remove('is-live')
       track.classList.add('whero--still')
       track.dataset.why = String(why) // for finding out what a visitor's device lacks
     }
@@ -75,6 +76,7 @@ export default function WindowHero() {
       return
     }
     track.classList.remove('whero--still')
+    track.classList.add('is-live')
     setOffer(false)
 
     let room: Room

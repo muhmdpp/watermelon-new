@@ -32,6 +32,13 @@
   background: #131c1c;
 }
 
+/* Once the script runs it holds the stage to the screen itself, and hides it at the end of the track */
+.whero.is-live .whero__stage {
+  position: fixed;
+  left: 0;
+  width: 100%;
+}
+
 .whero--still .whero__stage {
   position: relative;
 }
@@ -102,8 +109,11 @@
   to { opacity: 0; visibility: hidden; }
 }
 
-html.film-loading {
-  overflow: hidden;
+/* Touch screens are held by the script instead: on iPhones this lock broke the pinning */
+@media (hover: hover) and (pointer: fine) {
+  html.film-loading {
+    overflow: hidden;
+  }
 }
 
 .whero__head {
