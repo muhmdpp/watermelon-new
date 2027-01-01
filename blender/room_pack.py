@@ -1,5 +1,5 @@
 """Packs the baked room for the site:  python blender/room_pack.py BAKE_DIR public/room"""
-import gzip, json, os, sys
+import json, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
 src, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
@@ -32,7 +32,7 @@ for pic in sorted({p['picture'] for p in parts} - {'screen'}):  # the screen is 
         q.save(os.path.join(out, f), quality=82 if scale == 1 else 80, method=5); names.append(f); weights[f] = os.path.getsize(os.path.join(out, f))
     files[pic] = names
 raw = b''.join(V) + b''.join(I)
-with open(os.path.join(out, 'room.bin'), 'wb') as f: f.write(gzip.compress(raw, 9, mtime=0))
+with open(os.path.join(out, 'room.bin'), 'wb') as f: f.write(raw)  # the host compresses it on the way
 weights['room.bin'] = os.path.getsize(os.path.join(out, 'room.bin'))
 json.dump(dict(parts=parts, files=files, weights=weights), open(os.path.join(out, 'room.json'), 'w'), separators=(',', ':'))
 print('vertices', nv, 'triangles', ni // 3, {k: v // 1024 for k, v in weights.items()})

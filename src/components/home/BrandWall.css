@@ -74,9 +74,9 @@
   width: auto;
   height: auto;
   object-fit: contain;
-  /* one-ink look: every logo becomes a dark mark, so light logos stay visible */
-  filter: grayscale(1) brightness(0);
-  opacity: 0.72;
+  /* one-ink look: every logo becomes dark grey with a hint of green (#24341C) */
+  filter: brightness(0) invert(15%) sepia(1) saturate(1.75) hue-rotate(56deg);
+  opacity: 0.88;
   transition: opacity 0.3s, transform 0.4s var(--ease-out);
 }
 

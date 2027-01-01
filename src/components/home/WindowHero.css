@@ -124,7 +124,8 @@ html.film-loading {
   letter-spacing: -0.035em;
 }
 
-.whero__skip {
+.whero__skip,
+.whero__play {
   position: absolute;
   right: var(--container-padding);
   bottom: calc(28px + 100lvh - 100svh); /* clear of the browser bar */

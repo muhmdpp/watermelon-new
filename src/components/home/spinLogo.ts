@@ -16,7 +16,7 @@ const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10)
 
 export function spinLogo(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true })
-  if (!gl) return (_done?: boolean) => {}
+  if (!gl || gl.isContextLost()) return (_done?: boolean) => {}
   const { p, u } = program(gl, `
     layout(location=0) in vec3 at; layout(location=1) in vec3 normal;
     uniform mat4 view; uniform vec3 move; // sine, cosine, lift

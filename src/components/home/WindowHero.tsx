@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import HomeHero from './HomeHero'
 import { Room, type Quad } from './room'
 import { spinLogo } from './spinLogo'
@@ -19,7 +19,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n))
 
 type Connection = { saveData?: boolean; effectiveType?: string }
 
-/** Visitors who asked for less motion or less data get the opening picture only */
+/** Visitors who asked for less motion or less data get the opening picture, with a button that plays the move */
 function wantsStill() {
   const c = (navigator as Navigator & { connection?: Connection }).connection
   return matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -55,6 +55,9 @@ export default function WindowHero() {
   const stageRef = useRef<HTMLDivElement>(null)
   const pageRef = useRef<HTMLDivElement>(null)
   const logoRef = useRef<HTMLCanvasElement>(null)
+  const [asked, setAsked] = useState(false) // they pressed Play intro
+  const [offer, setOffer] = useState(false)
+  const [run, setRun] = useState(0) // starts the room again if the phone took its graphics memory back
 
   useEffect(() => {
     const track = trackRef.current
@@ -62,16 +65,23 @@ export default function WindowHero() {
     const stage = stageRef.current
     const page = pageRef.current
     if (!track || !canvas || !stage || !page) return
-    if (wantsStill()) {
+    const still = (why: unknown) => {
       track.classList.add('whero--still')
+      track.dataset.why = String(why) // for finding out what a visitor's device lacks
+    }
+    if (wantsStill() && !asked) {
+      still('less motion or data')
+      setOffer(true)
       return
     }
+    track.classList.remove('whero--still')
+    setOffer(false)
 
     let room: Room
     try {
       room = new Room(canvas)
-    } catch {
-      track.classList.add('whero--still')
+    } catch (e) {
+      still(e)
       return
     }
     const begun = performance.now()
@@ -122,7 +132,7 @@ export default function WindowHero() {
       const t = clamp(along / ARRIVE)
       stage.style.visibility = along >= 1 ? 'hidden' : ''
       p = Math.abs(t - p) < 0.0004 ? t : p + (t - p) * (1 - Math.exp(-dt * 14))
-      if (waiting && (room.ready || now - begun > WAIT || along > 0.02)) hold(false)
+      if (waiting && (room.ready || now - begun > WAIT || along > 0.1)) hold(false)
       if (room.ready && p !== drawn && along < 1) {
         room.draw(p)
         place(p)
@@ -139,13 +149,23 @@ export default function WindowHero() {
 
     hold(window.scrollY < 10 && !window.location.hash)
     resize()
-    room.open(matchMedia('(max-width: 900px)').matches).catch(() => {
+    room.open(matchMedia('(max-width: 900px)').matches).catch((e) => {
       if (gone) return
       hold(false)
-      track.classList.add('whero--still')
+      still(e)
     })
     raf = requestAnimationFrame(tick)
     window.addEventListener('resize', resize)
+    // Phones ignore the page's scroll lock, so a swipe would pass the room before it has loaded
+    const swipe = (e: TouchEvent) => { if (waiting && e.cancelable) e.preventDefault() }
+    window.addEventListener('touchmove', swipe, { passive: false })
+    const lost = (e: Event) => {
+      e.preventDefault()
+      canvas.style.visibility = ''
+    }
+    const back = () => setRun((r) => r + 1)
+    canvas.addEventListener('webglcontextlost', lost)
+    canvas.addEventListener('webglcontextrestored', back)
     return () => {
       gone = true
       room.close()
@@ -153,8 +173,11 @@ export default function WindowHero() {
       document.documentElement.classList.remove('film-loading')
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('touchmove', swipe)
+      canvas.removeEventListener('webglcontextlost', lost)
+      canvas.removeEventListener('webglcontextrestored', back)
     }
-  }, [])
+  }, [asked, run])
 
   const skip = () => {
     const track = trackRef.current
@@ -178,6 +201,7 @@ export default function WindowHero() {
           <p>Fresh to<br />the core.</p>
         </div>
         <button type="button" ref={skipRef} className="whero__skip" onClick={skip}>Skip intro</button>
+        {offer && <button type="button" className="whero__play" onClick={() => setAsked(true)}>Play intro</button>}
         <div className="whero__loader" aria-hidden="true">
           <canvas ref={logoRef} className="whero__logo" />
         </div>

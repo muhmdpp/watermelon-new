@@ -56,6 +56,19 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t)
 }
 
+/** Decoded off the main thread where the browser can, as a plain image where it can't */
+async function picture(blob: Blob) {
+  try {
+    return await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
+  } catch {
+    const image = new Image()
+    image.src = URL.createObjectURL(blob)
+    await image.decode()
+    URL.revokeObjectURL(image.src)
+    return image
+  }
+}
+
 export class Room {
   loaded = 0 // 0 to 1
   ready = false
@@ -104,7 +117,7 @@ export class Room {
     const files = Object.values(info.files).map((f) => f[which])
     const total = [...files, 'room.bin'].reduce((n, f) => n + info.weights[f], 0)
     let got = 0
-    const load = async (name: string) => {
+    const load = async (name: string, type = '') => {
       const reply = await fetch(`${DIR}/${name}`, { signal })
       if (!reply.ok) throw new Error(name)
       const reader = reply.body!.getReader()
@@ -116,16 +129,16 @@ export class Room {
         got += value.length
         this.loaded = Math.min(0.99, got / total)
       }
-      return new Blob(bits)
+      return new Blob(bits, { type })
     }
-    const mesh = load('room.bin').then((b) => new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+    const mesh = load('room.bin').then((b) => b.arrayBuffer())
     // One at a time onto the graphics card, so the logo keeps turning smoothly meanwhile
     let line = Promise.resolve()
     const pictures = Object.entries(info.files).map(async ([name, f]) => {
-      const bitmap = await createImageBitmap(await load(f[which]), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
+      const bitmap = await picture(await load(f[which], 'image/webp'))
       await (line = line.then(() => new Promise((next) => requestAnimationFrame(() => {
         if (!signal.aborted) this.art.set(name, this.texture(bitmap))
-        bitmap.close()
+        if ('close' in bitmap) bitmap.close()
         next()
       }))))
     })
@@ -144,7 +157,7 @@ export class Room {
     this.ready = true
   }
 
-  private texture(image: ImageBitmap) {
+  private texture(image: ImageBitmap | HTMLImageElement) {
     const { gl } = this
     const t = gl.createTexture()
     gl.bindTexture(gl.TEXTURE_2D, t)
