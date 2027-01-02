@@ -88,6 +88,7 @@ export default function BlogDetailPage() {
           <div className="blog-detail__img-wrap">
             <img src={post.image} alt={post.title} className="blog-detail__img" />
           </div>
+          {post.imageNote && <p className="blog-detail__img-note">{post.imageNote}</p>}
         </div>
       </section>
 

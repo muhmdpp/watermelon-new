@@ -118,16 +118,12 @@
 
 .blog-detail__img-wrap {
   width: 100%;
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 16 / 9;
   border-radius: 16px;
   overflow: hidden;
 }
 
-@media (max-width: 768px) {
-  .blog-detail__img-wrap {
-    aspect-ratio: 16 / 9;
-  }
-}
+.blog-detail__img-note { margin: 12px 0 0; font-size: 0.85rem; color: #666; }
 
 .blog-detail__img {
   width: 100%;

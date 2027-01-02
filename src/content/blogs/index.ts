@@ -31,6 +31,8 @@ export interface BlogPost {
   weekday: string
   category: string
   image: string
+  /** Small line shown under the cover picture */
+  imageNote?: string
   author: string
   readTime: string
   metaDescription: string
