@@ -58,7 +58,7 @@ export const AREAS: Area[] = [
       { title: 'Design', text: 'You see the logo where people will really meet it: on a sign, a menu, a box or a phone screen. Then you give your comments and we refine it.' },
       { title: 'Hand over', text: 'You receive files for your printer and sign maker, and for WhatsApp and Instagram, so you never have to ask for the logo again.' },
     ],
-    guides: ['logo-design-in-kozhikode-what-you-should-get', 'website-design-company-in-calicut-what-to-ask', 'restaurant-brand-identity-memorable', 'choosing-brand-colours-strategy', 'rebrand-without-losing-recognition'],
+    guides: ['logo-design-in-kozhikode-what-you-should-get', 'website-design-company-in-calicut-what-to-ask', 'get-your-kerala-business-on-google-maps', 'restaurant-brand-identity-memorable', 'choosing-brand-colours-strategy', 'rebrand-without-losing-recognition'],
     faqs: [
       { question: 'Where is Watermelon Branding located?', answer: 'Watermelon Branding is in Valayam, Kozhikode district, Kerala 673517. Please message on WhatsApp before you visit so the right person is there to meet you.' },
       { question: 'Do you work with businesses in Vatakara and Nadapuram?', answer: 'Yes. Both are close to us, so we can meet in person. We also work with clients in Kozhikode city and across Kerala.' },
@@ -98,7 +98,7 @@ export const AREAS: Area[] = [
       { title: 'Design', text: 'One team works on the identity, print and website together. You review real pages and real uses, not only a logo on white.' },
       { title: 'Deliver', text: 'Print files are checked for the press, web files go to your developer or ours, and a guide shows your staff how to use everything.' },
     ],
-    guides: ['how-to-choose-a-branding-agency-in-kerala', 'complete-guide-brochure-design-marketing', 'brand-guidelines-teams-actually-use', 'rebrand-without-losing-recognition'],
+    guides: ['how-to-choose-a-branding-agency-in-kerala', 'packaging-design-in-kerala-before-you-print', 'complete-guide-brochure-design-marketing', 'brand-guidelines-teams-actually-use', 'rebrand-without-losing-recognition'],
     faqs: [
       { question: 'How do I choose a branding agency in Kerala?', answer: 'Look at finished work for businesses like yours, ask who will actually do the design, check that you will own the files, and make sure strategy, design and website can work together. A good agency will also tell you what you do not need.' },
       { question: 'How much does branding cost in Kerala?', answer: 'It depends on what is included. A single logo costs far less than a full identity with packaging, signs and a website. Tell us what you need and we will give you a price before any work begins.' },
