@@ -1,4 +1,5 @@
 import { newPosts } from './newPosts'
+import { drafts } from './drafts'
 
 export interface ContentBlock {
   type: 'h2' | 'h3' | 'paragraph' | 'bulletList' | 'quote' | 'callout' | 'sources'
@@ -366,4 +367,4 @@ const originalPosts: BlogPost[] = [
 ]
 
 // Newest posts first
-export const blogPosts: BlogPost[] = [...newPosts, ...originalPosts]
+export const blogPosts: BlogPost[] = [...newPosts, ...(import.meta.env.DEV ? drafts : []), ...originalPosts]
