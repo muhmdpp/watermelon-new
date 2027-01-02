@@ -49,7 +49,7 @@ export default function Footer() {
       <div className="footer__legal">
         <span>© {new Date().getFullYear()} Watermelon Branding, {ADDRESS.locality}, {ADDRESS.district}, {ADDRESS.region} {ADDRESS.postcode}, India</span>
         <span className="footer__legal-links">
-          <a href="#">Privacy Policy</a>
+          <Link to="/privacy">Privacy Policy</Link>
           <a href="#">Terms of Service</a>
         </span>
       </div>

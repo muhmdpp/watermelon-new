@@ -170,6 +170,10 @@ export function seoFor(pathname: string): Seo {
     ], { image: post.image, type: 'article' })
   }
 
+  if (path === '/privacy') {
+    return page(path, titled('Privacy Policy'), 'What the Watermelon Branding website collects when you visit or write to us, how it is used, and how to turn it off.', [trail(['Privacy Policy', path])])
+  }
+
   return page(path, `Page not found | ${NAME}`, 'This page does not exist.', [], { noindex: true })
 }
 
@@ -185,6 +189,7 @@ export const allPaths = () => [
   ...AREAS.map((a) => `/${a.slug}`),
   '/portfolio', ...PROJECTS.map((p) => `/portfolio/${p.slug}`),
   '/journal', ...blogPosts.map((p) => `/journal/${p.slug}`),
+  '/privacy',
 ]
 
 /** The tags as data, so the browser and the build write exactly the same ones */

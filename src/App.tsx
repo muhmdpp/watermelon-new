@@ -11,6 +11,7 @@ import ServicesPage from './pages/ServicesPage'
 import ServicePage from './pages/ServicePage'
 import AreaPage from './pages/AreaPage'
 import { AREAS } from './data/areasData'
+import PrivacyPage from './pages/PrivacyPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ScrollToTop from './components/ScrollToTop'
 import PageHead from './components/PageHead'
@@ -35,6 +36,7 @@ export function AppRoutes() {
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/journal" element={<BlogListPage />} />
         <Route path="/journal/:slug" element={<BlogDetailPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/prototype/room" element={<Navigate to="/" replace />} />
         <Route path="/prototype/window" element={<Suspense fallback={null}><WindowPrototype /></Suspense>} />
         <Route path="*" element={<NotFoundPage />} />

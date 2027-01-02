@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, Check, MessageSquare } from 'lucide-react'
+import { trackContact } from '../analytics'
 import './Contact.css'
 
 export default function Contact() {
@@ -26,6 +27,7 @@ export default function Contact() {
 
     // Open WhatsApp URL with formatted pre-filled text
     window.open(whatsappUrl, '_blank')
+    trackContact('form')
     setSubmitted(true)
   }
 
