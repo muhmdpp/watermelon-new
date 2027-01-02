@@ -121,6 +121,18 @@ export default function BlogDetailPage() {
                 </blockquote>
               )
             }
+            if (block.type === 'sources' && block.links) {
+              return (
+                <div key={i} className="blog-detail__sources">
+                  <h2>{block.text}</h2>
+                  <ul>
+                    {block.links.map((l) => (
+                      <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.name}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
             if (block.type === 'callout') {
               return (
                 <div key={i} className="blog-detail__callout">

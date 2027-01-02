@@ -398,3 +398,10 @@
   transform: translateY(-2px);
   background: #20ba59;
 }
+
+/* Pages an article refers to */
+.blog-detail__sources { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+.blog-detail__sources h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 12px; }
+.blog-detail__sources ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.blog-detail__sources a { font-size: 0.95rem; line-height: 1.45; color: #444; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.blog-detail__sources a:hover { color: #0c0c0c; }

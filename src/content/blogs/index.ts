@@ -1,11 +1,13 @@
 import { newPosts } from './newPosts'
 
 export interface ContentBlock {
-  type: 'h2' | 'h3' | 'paragraph' | 'bulletList' | 'quote' | 'callout'
+  type: 'h2' | 'h3' | 'paragraph' | 'bulletList' | 'quote' | 'callout' | 'sources'
   text?: string
   items?: string[]
   linkUrl?: string
   linkText?: string
+  /** For 'sources': the pages an article refers to */
+  links?: { name: string; url: string }[]
 }
 
 export interface FAQItem {
