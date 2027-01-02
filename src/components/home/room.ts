@@ -143,19 +143,29 @@ export class Room {
     const files = Object.values(info.files).map((f) => f[which])
     const total = [...files, 'mesh.bin'].reduce((n, f) => n + info.weights[f], 0)
     let got = 0
-    const load = async (name: string, type = '') => {
-      const reply = await fetch(`${DIR}/${name}`, { signal })
-      if (!reply.ok) throw new Error(name)
-      const reader = reply.body!.getReader()
-      const bits: BlobPart[] = []
-      for (;;) {
-        const { done, value } = await reader.read()
-        if (done) break
-        bits.push(value)
-        got += value.length
-        this.loaded = Math.min(0.99, got / total)
+    const load = async (name: string, type = '', tries = 3): Promise<Blob> => {
+      let part = 0
+      try {
+        const reply = await fetch(`${DIR}/${name}`, { signal })
+        if (!reply.ok) throw new Error(name)
+        const reader = reply.body!.getReader()
+        const bits: BlobPart[] = []
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          bits.push(value)
+          part += value.length
+          got += value.length
+          this.loaded = Math.min(0.99, got / total)
+        }
+        return new Blob(bits, { type })
+      } catch (e) {
+        // Phone connections drop halfway through a file: wait a moment and ask again
+        if (signal.aborted || tries <= 1) throw e
+        got -= part
+        await new Promise((next) => setTimeout(next, 400))
+        return load(name, type, tries - 1)
       }
-      return new Blob(bits, { type })
     }
     const mesh = load('mesh.bin').then((b) => b.arrayBuffer())
     // One at a time onto the graphics card, so the logo keeps turning smoothly meanwhile
