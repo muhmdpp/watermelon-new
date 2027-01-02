@@ -60,7 +60,7 @@ export default function WorkStack() {
         ))}
       </div>
 
-      <Link to="/portfolio" className="work__all">See all work</Link>
+      <Link to="/portfolio" className="wm-line work__all"><span>See all work</span></Link>
     </section>
   )
 }

@@ -44,7 +44,7 @@ export default function ServicesDark() {
         ))}
       </div>
 
-      <Link to="/services" className="svc__all">See everything we do</Link>
+      <Link to="/services" className="wm-line svc__all"><span>See everything we do</span></Link>
     </section>
   )
 }

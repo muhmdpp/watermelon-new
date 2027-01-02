@@ -120,14 +120,7 @@
 }
 
 .work__all {
-  display: table;
   margin: clamp(56px, 7vw, 100px) auto 0;
-  padding-bottom: 4px;
-  font-size: clamp(20px, 1.9vw, 30px);
-  font-weight: 500;
-  color: var(--wm-black);
-  text-decoration: none;
-  border-bottom: 3px solid var(--wm-lime);
 }
 
 /* On phones the picture fills the top half and melts downwards instead */

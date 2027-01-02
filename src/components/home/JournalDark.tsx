@@ -117,7 +117,7 @@ export default function JournalDark() {
       </div>
 
       <div className="jd__foot">
-        <Link to="/journal" className="wm-btn wm-btn--ghost-light">View all posts →</Link>
+        <Link to="/journal" className="wm-line"><span>View all posts</span></Link>
       </div>
     </section>
   )

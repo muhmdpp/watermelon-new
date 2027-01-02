@@ -168,12 +168,62 @@ h1, h2, h3, h4 {
   border-color: var(--wm-lime-deep);
 }
 
-.wm-btn--ghost-light {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.3);
+@property --side {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
 }
 
-.wm-btn--ghost-light:hover {
-  border-color: var(--wm-lime);
-  color: var(--wm-lime);
+@property --top {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* The underline is the bottom of a box. Hovering draws the rest: up both sides, then
+   across the top until the two ends meet. Leaving undoes it in the opposite order. */
+.wm-line {
+  --line: linear-gradient(var(--wm-lime), var(--wm-lime));
+  position: relative;
+  display: table;
+  padding-bottom: 4px;
+  font-size: clamp(20px, 1.9vw, 30px);
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 3px solid var(--wm-lime);
+}
+
+.wm-line::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0 -3px;
+  background: var(--line) left bottom, var(--line) right bottom, var(--line) left top, var(--line) right top;
+  background-size: 3px var(--side), 3px var(--side), var(--top) 3px, var(--top) 3px;
+  background-repeat: no-repeat;
+  transition: --top 0.18s ease-in, --side 0.18s ease-out 0.18s;
+}
+
+/* The words step back a little, so the sides have room without the line getting longer */
+.wm-line span {
+  display: block;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.wm-line:is(:hover, :focus-visible, :active)::after {
+  --side: 100%;
+  --top: 51%;
+  transition: --side 0.18s ease-in, --top 0.32s ease-out 0.18s;
+}
+
+.wm-line:is(:hover, :focus-visible, :active) span {
+  transform: translateY(-4px) scale(var(--fit, 0.8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-line::after,
+  .wm-line:hover::after,
+  .wm-line span {
+    transition: none;
+  }
 }
