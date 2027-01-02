@@ -16,7 +16,17 @@ await build({
 const site = await import(pathToFileURL(path.join(TEMP, 'entry-server.js')).href)
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const template = (await readFile(path.join(DIST, 'index.html'), 'utf8')).replace(/\s*<meta name="description"[^>]*>/, '')
+// The styles go inside each page, so phones can draw it without waiting for a second file
+const page = (await readFile(path.join(DIST, 'index.html'), 'utf8')).replace(/\s*<meta name="description"[^>]*>/, '')
+const [link, sheet] = page.match(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/)
+const styles = await readFile(path.join(DIST, sheet), 'utf8')
+const template = page.replace(link, () => `<style>${styles}</style>`)
+
+// The home page asks for the 3D room as soon as the script has arrived, before it has run.
+// Not when WindowHero would show the still picture
+const room = JSON.parse(await readFile('src/components/home/room.json', 'utf8'))
+const files = [0, 1].map((n) => ['mesh.bin', ...Object.values(room.files).map((f) => f[n])])
+const early = `<script>(function(){var c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))return;var m=document.createElement('link');m.rel='modulepreload';m.crossOrigin='';m.href=document.querySelector('script[type=module]').src;m.onload=function(){${JSON.stringify(files)}[matchMedia('(max-width: 900px)').matches?1:0].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='';l.fetchPriority='low';l.href='/room/'+f;document.head.append(l)})};document.head.append(m)})()</script>`
 
 const save = async (file, route) => {
   const seo = site.seoFor(route)
@@ -29,6 +39,7 @@ const save = async (file, route) => {
   const html = template
     .replace(/<title>[^]*?<\/title>/, () => `<title>${esc(seo.title)}</title>\n    ${head}`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+    .replace('</head>', () => `${route === '/' ? `  ${early}\n  ` : ''}</head>`)
   await mkdir(path.dirname(path.join(DIST, file)), { recursive: true })
   await writeFile(path.join(DIST, file), html)
 }

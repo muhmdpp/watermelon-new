@@ -1,7 +1,9 @@
 {
   "trailingSlash": false,
   "headers": [
-    { "source": "/assets/dls/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/assets/dls/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/room/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/assets/:file([^/]+)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ],
   "redirects": [
     { "source": "/blog", "destination": "/journal", "permanent": true },

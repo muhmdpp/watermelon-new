@@ -1,7 +1,9 @@
-"""Packs the baked room for the site:  python blender/room_pack.py BAKE_DIR public/room"""
+"""Packs the baked room for the site:  python blender/room_pack.py BAKE_DIR public/room
+The list of parts goes to src/components/home/room.json. Visitors keep these files for a week, so give changed ones new names"""
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
+from squeeze import squeeze
 src, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
 Image.MAX_IMAGE_PIXELS = None
 parts, V, I, nv, ni = [], [], [], 0, 0
@@ -31,9 +33,9 @@ for pic in sorted({p['picture'] for p in parts} - {'screen'}):  # the screen is 
         f = f'{pic}{tag}.webp'; q = im if scale == 1 else im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
         q.save(os.path.join(out, f), quality=82 if scale == 1 else 80, method=5); names.append(f); weights[f] = os.path.getsize(os.path.join(out, f))
     files[pic] = names
-raw = b''.join(V) + b''.join(I)
-with open(os.path.join(out, 'room.bin'), 'wb') as f: f.write(raw)  # the host compresses it on the way
-weights['room.bin'] = os.path.getsize(os.path.join(out, 'room.bin'))
-json.dump(dict(parts=parts, files=files, weights=weights), open(os.path.join(out, 'room.json'), 'w'), separators=(',', ':'))
+raw = squeeze(b''.join(V) + b''.join(I), nv)
+with open(os.path.join(out, 'mesh.bin'), 'wb') as f: f.write(raw)  # the host compresses it on the way
+weights['mesh.bin'] = os.path.getsize(os.path.join(out, 'mesh.bin'))
+json.dump(dict(parts=parts, files=files, weights=weights), open(os.path.join(os.path.dirname(__file__), '../src/components/home/room.json'), 'w'), separators=(',', ':'))
 print('vertices', nv, 'triangles', ni // 3, {k: v // 1024 for k, v in weights.items()})
-print('big', sum(v for k, v in weights.items() if '-s.' not in k) // 1024, 'KB  small', sum(v for k, v in weights.items() if '-s.' in k or k == 'room.bin') // 1024, 'KB')
+print('big', sum(v for k, v in weights.items() if '-s.' not in k) // 1024, 'KB  small', sum(v for k, v in weights.items() if '-s.' in k or k == 'mesh.bin') // 1024, 'KB')

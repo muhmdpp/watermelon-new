@@ -1,4 +1,5 @@
 import { eye, lens, program, times, type Mat, type Vec } from './gl'
+import room from './room.json'
 
 // The studio, drawn live. blender/bake.py paints light and shadow into the pictures and
 // blender/room_pack.py packs the mesh, so each new view costs the visitor's device very little.
@@ -69,6 +70,31 @@ async function picture(blob: Blob) {
   }
 }
 
+/** Undoes blender/squeeze.py. Gives 16 bytes a vertex (place 3x16, spare 16, uv 2x16, light 4x8), and 32-bit indices */
+function unpack(d: Uint8Array, count: number) {
+  const points = new Uint8Array(count * 16)
+  const wide = new Uint16Array(points.buffer)
+  ;[0, 1, 2, 4, 5].forEach((to, k) => {
+    for (let i = 0, a = k * count, b = a + 5 * count, v = 0; i < count; i++) {
+      const z = d[a + i] | (d[b + i] << 8)
+      v += (z >> 1) ^ -(z & 1)
+      wide[i * 8 + to] = v
+    }
+  })
+  for (let k = 0; k < 3; k++) {
+    for (let i = 0, a = (10 + k) * count, v = 0; i < count; i++) points[i * 16 + 12 + k] = v += d[a + i]
+  }
+  for (let i = 0; i < count; i++) points[i * 16 + 15] = 255
+  const from = 13 * count
+  const n = (d.length - from) / 3
+  const corners = new Uint32Array(n)
+  for (let i = 0, v = 0; i < n; i++) {
+    const z = d[from + i] | (d[from + n + i] << 8) | (d[from + 2 * n + i] << 16)
+    corners[i] = v += (z >> 1) ^ -(z & 1)
+  }
+  return { points, corners }
+}
+
 export class Room {
   loaded = 0 // 0 to 1
   ready = false
@@ -112,10 +138,10 @@ export class Room {
 
   async open(small: boolean) {
     const { signal } = this.stop
-    const info: Info = await (await fetch(`${DIR}/room.json`, { signal })).json()
+    const info = room as unknown as Info
     const which = small ? 1 : 0
     const files = Object.values(info.files).map((f) => f[which])
-    const total = [...files, 'room.bin'].reduce((n, f) => n + info.weights[f], 0)
+    const total = [...files, 'mesh.bin'].reduce((n, f) => n + info.weights[f], 0)
     let got = 0
     const load = async (name: string, type = '') => {
       const reply = await fetch(`${DIR}/${name}`, { signal })
@@ -131,7 +157,7 @@ export class Room {
       }
       return new Blob(bits, { type })
     }
-    const mesh = load('room.bin').then((b) => b.arrayBuffer())
+    const mesh = load('mesh.bin').then((b) => b.arrayBuffer())
     // One at a time onto the graphics card, so the logo keeps turning smoothly meanwhile
     let line = Promise.resolve()
     const pictures = Object.entries(info.files).map(async ([name, f]) => {
@@ -142,8 +168,7 @@ export class Room {
         next()
       }))))
     })
-    const data = await mesh
-    await Promise.all(pictures)
+    const [data] = await Promise.all([mesh, ...pictures])
     if (signal.aborted) return
     this.build(info, data)
     this.info = info
@@ -171,13 +196,13 @@ export class Room {
     return t
   }
 
-  /** room.bin: 16 bytes a vertex (place 3x16, spare 16, uv 2x16, light 4x8), then 32-bit indices */
   private build(info: Info, data: ArrayBuffer) {
     const { gl } = this
     const count = info.parts.reduce((n, p) => Math.max(n, p.vertices[0] + p.vertices[1]), 0)
+    const { points: vertices, corners: indices } = unpack(new Uint8Array(data), count)
     const points = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, points)
-    gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data, 0, count * 16), gl.STATIC_DRAW)
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW)
     const corners = gl.createBuffer()
     for (const part of info.parts) {
       const vao = gl.createVertexArray()
@@ -193,7 +218,7 @@ export class Room {
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, corners)
       this.vao.set(part.name, vao)
     }
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(data, count * 16), gl.STATIC_DRAW)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW)
     const white = gl.createTexture() // the iMac's screen, round the page
     gl.bindTexture(gl.TEXTURE_2D, white)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4).fill(255))

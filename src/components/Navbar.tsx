@@ -55,7 +55,7 @@ export default function Navbar({ overScene = false }: { overScene?: boolean }) {
           {/* Left — Logo */}
           <Link to="/" className="navbar__logo" aria-label="Watermelon Branding" onClick={closeMobileMenu}>
             <img
-              src={clear && !mobileMenuOpen ? '/logo-full-light.png' : '/logo-full-dark.png'}
+              src={clear && !mobileMenuOpen ? '/logo-full-light.webp' : '/logo-full-dark.webp'}
               alt=""
               className="navbar__logo-img"
             />

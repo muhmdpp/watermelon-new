@@ -7,12 +7,12 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Work that cycles inside the inline media pill, each with the colour around its edge
 const REEL = [
-  { src: '/portfolio/cards/emara-reel.webp', paper: '#101a3f' },
-  { src: '/portfolio/cards/rajab.webp', paper: '#36447a' },
-  { src: '/portfolio/cards/orama-travel-brochure.webp', paper: '#052f6c' },
-  { src: '/portfolio/cards/krispi.webp', paper: '#dc2434' },
-  { src: '/portfolio/cards/wonderbee.webp', paper: '#22386f' },
-  { src: '/portfolio/cards/asli-malabari.webp', paper: '#4d0a0f' },
+  { src: '/portfolio/cards/emara-reel.webp', width: 1400, paper: '#101a3f' },
+  { src: '/portfolio/cards/rajab.webp', width: 1080, paper: '#36447a' },
+  { src: '/portfolio/cards/orama-travel-brochure.webp', width: 1500, paper: '#052f6c' },
+  { src: '/portfolio/cards/krispi.webp', width: 1500, paper: '#dc2434' },
+  { src: '/portfolio/cards/wonderbee.webp', width: 1500, paper: '#22386f' },
+  { src: '/portfolio/cards/asli-malabari.webp', width: 1500, paper: '#4d0a0f' },
 ]
 
 // Read from the clock, so both copies of the hero always show the same picture
@@ -101,9 +101,9 @@ export default function HomeHero({ copy = false }: { copy?: boolean }) {
         <span className="home-hero__line home-hero__line--2">
           <span className="home-hero__media" ref={mediaRef} aria-hidden="true">
             <span className="home-hero__reel">
-              {REEL.map(({ src, paper }, i) => (
+              {REEL.map(({ src, width, paper }, i) => (
                 <span key={src} className={`home-hero__slide${i === frame ? ' is-active' : (i + 1) % REEL.length === frame ? ' is-last' : ''}`} style={{ background: paper }}>
-                  <img src={src} alt="" decoding="async" fetchPriority="low" />
+                  <img src={src} srcSet={`${src.replace('.webp', '-s.webp')} 900w, ${src} ${width}w`} sizes="(max-width: 700px) 75vw, 100vw" alt="" decoding="async" fetchPriority="low" />
                 </span>
               ))}
             </span>

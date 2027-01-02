@@ -193,7 +193,7 @@ export default function WindowHero() {
       <div className="whero__stage" ref={stageRef}>
         <picture>
           <source media={TALL_QUERY} srcSet={`${TALL}/0000.webp`} />
-          <img src={`${WIDE}/0000.webp`} alt="" className="whero__first" fetchPriority="high" />
+          <img src={`${WIDE}/0000.webp`} alt="" className="whero__first" fetchPriority="low" />
         </picture>
         <canvas ref={canvasRef} className="whero__canvas" aria-hidden="true" />
         <div className="whero__page" ref={pageRef} aria-hidden="true">
