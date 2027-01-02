@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     color: '#1E8FFF',
     icon: 'strategy',
     tagline: 'Decide what you stand for before you decide what you look like.',
-    metaTitle: 'Brand Strategy Agency: Positioning, Naming & Messaging | Watermelon Branding',
+    metaTitle: 'Brand Strategy Agency: Positioning & Naming | Watermelon',
     metaDescription: 'Brand strategy services from Watermelon Branding: positioning, brand naming, messaging, tone of voice, brand architecture, audits and rebranding strategy.',
     intro: [
       'Watermelon Branding is a branding agency that helps new and growing businesses with brand strategy: positioning, naming, messaging, brand architecture and rebranding.',
@@ -67,7 +67,7 @@ export const SERVICES: Service[] = [
     icon: 'identity',
     tagline: 'A mark people recognise, and a whole look that backs it up.',
     metaTitle: 'Logo Design & Brand Identity Agency | Watermelon Branding',
-    metaDescription: 'Logo design and brand identity services: custom logos, visual identity systems, bilingual Arabic, English and Malayalam logos, packaging, brand guidelines and logo refreshes.',
+    metaDescription: 'Logo design and brand identity: custom logos, bilingual Arabic, English and Malayalam logos, packaging, brand guidelines and logo refreshes.',
     intro: [
       'Watermelon Branding is a logo design and brand identity agency that has worked with restaurants, logistics companies, travel agencies, schools and security firms in India, the UAE, Qatar, Malaysia and China.',
       'We design the logo and everything that has to live with it: colours, type, packaging, signage and social media. The result is an identity that holds together from a favicon to a shopfront.',
@@ -97,7 +97,7 @@ export const SERVICES: Service[] = [
     color: '#FFC531',
     icon: 'print',
     tagline: 'Pages people keep on the desk, not in the bin.',
-    metaTitle: 'Brochure, Annual Report & Print Design Agency | Watermelon Branding',
+    metaTitle: 'Brochure, Annual Report & Print Design Agency | Watermelon',
     metaDescription: 'Print and editorial design services: brochure design, annual reports, company profiles, catalogues, travel itineraries, menus, event print and magazine layout.',
     intro: [
       'Watermelon Branding designs print and editorial work, including brochures, annual reports, company profiles, catalogues and menus. Clients include the Kerala State Audit Department, Orama Holidays and the Department of Ship Technology at CUSAT.',
@@ -128,7 +128,7 @@ export const SERVICES: Service[] = [
     icon: 'web',
     tagline: 'Websites that load fast, read clearly and look like nobody else.',
     metaTitle: 'Web Design, Development & UI/UX Agency | Watermelon Branding',
-    metaDescription: 'Web design and development services: business websites, landing pages, online stores, UI/UX design, web applications, website redesign, speed and SEO setup, and support.',
+    metaDescription: 'Web design and development: business websites, landing pages, online stores, UI/UX design, web apps, website redesign, speed and SEO setup.',
     intro: [
       'Watermelon Branding designs and builds websites and digital products, including business websites, landing pages, online stores, UI/UX design and custom business applications.',
       'Because we are a branding agency first, your website grows out of your brand instead of a theme. We design it, build it, make sure people can find it and stay around after launch.',

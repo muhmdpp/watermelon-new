@@ -25,6 +25,9 @@ const full = (src: string) => (src.startsWith('http') ? src : SITE + src)
 const short = (text: string, max = 158) =>
   text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[\s,.;:—-]+$/, '')}…`
 
+/** Google cuts titles off at about 60 characters, so long ones get the short brand name */
+const titled = (text: string) => `${text} | ${text.length > 45 ? 'Watermelon' : NAME}`
+
 const organization = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': ORG_ID,
@@ -78,13 +81,13 @@ export function seoFor(pathname: string): Seo {
 
   if (path === '/') {
     return page('/', `${NAME} | Branding & Logo Design Agency in Kerala`,
-      'Watermelon Branding is a branding agency in Kerala, India for logo design, brand identity, brochures, websites and marketing, with clients in the UAE, Qatar and Malaysia.',
+      'Branding agency in Kerala, India for logo design, brand identity, brochures, websites and marketing, with clients in the UAE, Qatar and Malaysia.',
       [{ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: NAME, publisher: { '@id': ORG_ID } }])
   }
 
   if (path === '/services') {
     return page(path, `Branding, Design, Web & Marketing Services | ${NAME}`,
-      'All services from Watermelon Branding: brand strategy, logo and identity design, print and editorial design, web design and development, digital marketing and design systems.',
+      'Brand strategy, logo and identity design, print and editorial design, web design and development, digital marketing and design systems from one team.',
       [trail(['Services', path]), {
         '@type': 'ItemList',
         itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: url(`/services/${s.slug}`) })),
@@ -138,7 +141,7 @@ export function seoFor(pathname: string): Seo {
 
   const project = section === 'portfolio' && PROJECTS.find((p) => p.slug === slug)
   if (project) {
-    return page(path, `${project.title} | ${NAME}`, short(project.summary), [
+    return page(path, titled(project.title), short(project.summary), [
       trail(['Portfolio', '/portfolio'], [project.title, path]),
       {
         '@type': 'CreativeWork', name: project.title, url: url(path), description: project.summary,
@@ -156,12 +159,12 @@ export function seoFor(pathname: string): Seo {
   const post = section === 'journal' && blogPosts.find((p) => p.slug === slug)
   if (post) {
     const date = new Date(`${post.day} ${post.monthYear} UTC`)
-    return page(path, `${post.searchTitle ?? post.title} | ${NAME}`, short(post.metaDescription), [
+    return page(path, titled(post.searchTitle ?? post.title), short(post.metaDescription), [
       trail(['Journal', '/journal'], [post.title, path]),
       {
         '@type': 'BlogPosting', headline: post.title, description: post.metaDescription, url: url(path),
         image: full(post.image), author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
-        ...(Number.isNaN(date.getTime()) ? {} : { datePublished: date.toISOString().slice(0, 10) }),
+        ...(Number.isNaN(date.getTime()) ? {} : { datePublished: date.toISOString().slice(0, 10), dateModified: date.toISOString().slice(0, 10) }),
       },
       ...(post.faqs.length ? [faqPage(post.faqs)] : []),
     ], { image: post.image, type: 'article' })

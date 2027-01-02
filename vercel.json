@@ -1,5 +1,8 @@
 {
   "trailingSlash": false,
+  "headers": [
+    { "source": "/assets/dls/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "redirects": [
     { "source": "/blog", "destination": "/journal", "permanent": true },
     { "source": "/blog/:slug", "destination": "/journal/:slug", "permanent": true },
