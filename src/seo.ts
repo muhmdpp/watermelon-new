@@ -47,7 +47,7 @@ const organization = {
   areaServed: ['India', 'United Arab Emirates', 'Qatar', 'Malaysia', 'China'].map((name) => ({ '@type': 'Country', name })),
   knowsAbout: SERVICES.flatMap((s) => s.items.map((i) => i.name)),
   sameAs: [
-    'https://www.instagram.com/watermlonbranding.in',
+    'https://www.instagram.com/watermelonbranding.in',
     'https://www.behance.net/watermelonbranding',
     'https://www.linkedin.com/company/90711949/',
   ],

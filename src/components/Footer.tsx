@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
           <div className="footer__col">
             <span className="footer__label">Follow</span>
-            <a href="https://www.instagram.com/watermlonbranding.in" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://www.instagram.com/watermelonbranding.in" target="_blank" rel="noreferrer">Instagram</a>
             <a href="https://www.behance.net/watermelonbranding" target="_blank" rel="noreferrer">Behance</a>
             <a href="https://www.linkedin.com/company/90711949/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
